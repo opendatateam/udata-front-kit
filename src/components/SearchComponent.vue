@@ -56,16 +56,11 @@ const emits = defineEmits(['doSearch'])
 const query = ref('')
 
 const buildSearchQueryParams = (q: string) => {
-  return { ...props.searchEndpointParams, q }
+  return q ? { ...props.searchEndpointParams, q } : props.searchEndpointParams
 }
 
 const doSimpleSearch = (event: string) => {
-  // DsfrSearchBar's native form submit on Enter fires @search a second time, asynchronously
-  // and after our own reset below — reading the already-emptied value. A real search is
-  // never empty, so just ignore it rather than race that delayed, duplicate event.
-  if (!event) return
-
-  if (!props.isFilter) {
+  if (!props.isFilter && event) {
     trackSearchValidated(event, props.trackingSource)
   }
   router
@@ -99,11 +94,13 @@ const doSimpleSearch = (event: string) => {
   </search>
 
   <!-- FIXME: nested input needs a title attribute for a11y, but not supported by DsfrSearchBar -->
+  <!-- DsfrSearchBar emits @search on Enter keydown, prevent the native form submit from emitting it again -->
   <DsfrSearchBar
     v-else
     v-model="query"
     :label="searchLabel"
     :placeholder="placeholder"
+    @keydown.enter.prevent
     @search="doSimpleSearch"
   />
 </template>

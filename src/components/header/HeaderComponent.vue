@@ -159,12 +159,11 @@ const { logo, title_image, description, beta, search } = header
     }
   }
 }
+/* restore primary button colors, reset to transparent by DSFR inside .fr-header__tools-links */
 :deep(.custom-search) input + .fr-btn {
+  --hover: var(--background-action-high-blue-france-hover);
+  --active: var(--background-action-high-blue-france-active);
   background-color: var(--background-action-high-blue-france);
   color: var(--text-inverted-blue-france);
-
-  &:hover {
-    background-color: var(--hover-tint);
-  }
 }
 </style>
