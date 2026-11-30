@@ -34,6 +34,7 @@ const { logo, title_image, description, beta, search } = header
 </script>
 
 <template>
+  <!-- FIXME: upstream vue-dsfr bug, DsfrHeader moves focus to the close button when opening the mobile menu modal but not the search modal -->
   <DsfrHeader
     ref="headerRef"
     v-model="query"
