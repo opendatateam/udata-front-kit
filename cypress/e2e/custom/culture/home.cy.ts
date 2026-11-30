@@ -7,7 +7,7 @@ describe('Culture - Home Page', () => {
     cy.visit('/')
   })
 
-  describe('Hero search bar', () => {
+  describe('Hero search bar (SearchComponent)', () => {
     const searchBar = () => cy.get('.hero-search-wrapper .fr-search-bar')
 
     it('should list all datasets when searching with an empty query', () => {

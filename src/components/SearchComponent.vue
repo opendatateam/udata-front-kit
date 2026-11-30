@@ -1,11 +1,6 @@
 <script setup lang="ts">
 import VIconDsfr from '@/components/VIconDsfr.vue'
-import { trackSearchValidated } from '@/utils/tracking'
-import { ref } from 'vue'
-
-import { useRouter } from 'vue-router'
-
-const router = useRouter()
+import { useSimpleSearch } from '@/utils/search'
 
 const props = defineProps({
   searchLabel: {
@@ -51,28 +46,11 @@ const selectedQuery = defineModel({
   default: ''
 })
 
-const emits = defineEmits(['doSearch'])
-
-const query = ref('')
-
-const buildSearchQueryParams = (q: string) => {
-  return q ? { ...props.searchEndpointParams, q } : props.searchEndpointParams
-}
-
-const doSimpleSearch = (event: string) => {
-  if (!props.isFilter && event) {
-    trackSearchValidated(event, props.trackingSource)
-  }
-  router
-    .push({
-      path: props.searchEndpoint || router.resolve({ name: 'datasets' }).href,
-      query: buildSearchQueryParams(event)
-    })
-    .then(() => {
-      query.value = ''
-    })
-  emits('doSearch')
-}
+const { query, doSearch, preventEnterSubmit } = useSimpleSearch({
+  trackingSource: () => props.trackingSource,
+  endpoint: () => props.searchEndpoint,
+  endpointParams: () => props.searchEndpointParams
+})
 </script>
 
 <template>
@@ -94,14 +72,13 @@ const doSimpleSearch = (event: string) => {
   </search>
 
   <!-- FIXME: nested input needs a title attribute for a11y, but not supported by DsfrSearchBar -->
-  <!-- DsfrSearchBar emits @search on Enter keydown, prevent the native form submit from emitting it again -->
   <DsfrSearchBar
     v-else
     v-model="query"
     :label="searchLabel"
     :placeholder="placeholder"
-    @keydown.enter.prevent
-    @search="doSimpleSearch"
+    @keydown.enter="preventEnterSubmit"
+    @search="doSearch"
   />
 </template>
 
