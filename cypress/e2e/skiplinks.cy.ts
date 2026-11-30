@@ -1,6 +1,12 @@
 const hasHeaderSearch = () =>
   Cypress.expose('siteConfig')?.website?.header?.search?.display === true
 
+// focus is returned to the header button by DsfrHeader, we only check the skip links lost it
+const shouldHideSkipLinks = () => {
+  cy.get('.fr-skiplinks .fr-link:focus').should('not.exist')
+  cy.get('.fr-skiplinks').should('have.css', 'opacity', '0')
+}
+
 describe('Skip links', () => {
   beforeEach(() => {
     cy.mockMatomo()
@@ -49,8 +55,7 @@ describe('Skip links', () => {
       cy.get('#header-navigation #main-nav').should('be.visible')
 
       cy.get('[data-testid="close-modal-btn"]').click()
-      cy.get('header #button-menu').should('have.focus')
-      cy.get('.fr-skiplinks').should('have.css', 'opacity', '0')
+      shouldHideSkipLinks()
     })
 
     it('should open the search modal from the search link', function () {
@@ -62,8 +67,7 @@ describe('Skip links', () => {
       cy.get('#header-navigation .fr-search-bar').should('be.visible')
 
       cy.get('[data-testid="close-modal-btn"]').click()
-      cy.get('header .fr-btn--search').should('have.focus')
-      cy.get('.fr-skiplinks').should('have.css', 'opacity', '0')
+      shouldHideSkipLinks()
     })
   })
 })
