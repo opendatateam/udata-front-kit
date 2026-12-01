@@ -117,6 +117,8 @@ website:
     add_to_topic:
     harvest_backends_quality_warning: []
     show_extended_information_panel: false
+    # @datagouv/components-next ResourceExplorer, opt-in via a banner toggle
+    resources_explorer_enabled: true
   topics:
     can_add_topics:
       everyone: false

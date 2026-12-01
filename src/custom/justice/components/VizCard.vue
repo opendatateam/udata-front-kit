@@ -7,19 +7,25 @@ import {
 import { computed, onMounted, ref } from 'vue'
 
 import { loadDataset } from '@/custom/justice/utils/dataset'
+import { Tab } from '@/utils/tabs'
 
 const props = defineProps<{
   title?: string
   sourceId: string
   source?: string
   datasetId: string
+  resourceId: string
 }>()
 
 const dataset = ref<DatasetV2WithFullObject | null>(null)
 
 const datasetUrl = computed(() =>
   dataset.value
-    ? { name: 'datasets_detail', params: { item_id: dataset.value.slug } }
+    ? {
+        name: 'datasets_detail',
+        params: { item_id: dataset.value.slug, tab: Tab.FILES },
+        query: { resource_id: props.resourceId }
+      }
     : undefined
 )
 
