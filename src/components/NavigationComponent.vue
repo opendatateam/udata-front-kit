@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { trackEvent } from '@datagouv/components-next'
-import { computed } from 'vue'
+import { onClickOutside, onKeyStroke } from '@vueuse/core'
+import {
+  computed,
+  ref,
+  useTemplateRef,
+  watch,
+  type ComponentPublicInstance
+} from 'vue'
 import { useRoute } from 'vue-router'
 
 import config from '@/config'
@@ -27,12 +34,28 @@ const isActive = (link: string) => {
   })
 }
 
+const expandedId = ref<string | undefined>()
+const toggleMenu = (id: string) => {
+  expandedId.value = expandedId.value === id ? undefined : id
+}
+const closeMenu = () => (expandedId.value = undefined)
+// mirrors DsfrNavigation's own closing behavior, bypassed by our slot override
+onClickOutside(useTemplateRef<ComponentPublicInstance>('nav'), closeMenu)
+onKeyStroke('Escape', closeMenu)
+watch(() => route.path, closeMenu)
+
 const navItems = computed(() => {
   const menuConfig: MenuConfig[] = config.website.menu ?? []
   return menuConfig.map((item) => {
     return {
       ...item,
-      'aria-current': isActive(item.to) ? 'page' : undefined
+      active: isActive(item.to),
+      'aria-current': isActive(item.to) ? 'page' : undefined,
+      // exact match: a sub-link sharing its parent's prefix would match every page
+      links: item.links?.map((link) => ({
+        ...link,
+        'aria-current': route.path === link.to ? 'page' : undefined
+      }))
     }
   })
 })
@@ -40,7 +63,7 @@ const navItems = computed(() => {
 
 <template>
   <!-- pass a dummy nav-items to satisfy props check, we're overriding the slot anyway -->
-  <DsfrNavigation id="main-nav" :nav-items="[]">
+  <DsfrNavigation id="main-nav" ref="nav" :nav-items="[]">
     <DsfrNavigationItem v-for="(navItem, idx) of navItems" :key="idx">
       <a
         v-if="navItem.to && navItem.text && navItem.external"
@@ -50,6 +73,15 @@ const navItems = computed(() => {
         rel="noopener noreferrer"
         >{{ navItem.text }}</a
       >
+      <DsfrNavigationMenu
+        v-else-if="navItem.links?.length"
+        :id="`main-nav-menu-${idx}`"
+        :title="navItem.text"
+        :links="navItem.links"
+        :active="navItem.active"
+        :expanded-id="expandedId"
+        @toggle-id="toggleMenu"
+      />
       <DsfrNavigationMenuLink
         v-else-if="navItem.to && navItem.text"
         v-bind="navItem"

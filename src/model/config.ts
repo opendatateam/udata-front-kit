@@ -30,6 +30,8 @@ export interface MenuConfig {
   text: string
   to: string
   external?: boolean
+  // renders the entry as a dropdown of these links
+  links?: MenuConfig[]
 }
 
 export interface PageFilterValueConf {

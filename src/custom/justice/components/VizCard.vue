@@ -11,10 +11,12 @@ import { Tab } from '@/utils/tabs'
 
 const props = defineProps<{
   title?: string
+  // 2 when the card sits directly under a page title
+  level?: 2 | 3
   sourceId: string
   source?: string
-  datasetId: string
-  resourceId: string
+  datasetId?: string
+  resourceId?: string
 }>()
 
 const dataset = ref<DatasetV2WithFullObject | null>(null)
@@ -37,13 +39,15 @@ const datasetForCard = computed((): DatasetV2 | null => {
 })
 
 onMounted(async () => {
-  dataset.value = await loadDataset(props.datasetId)
+  if (props.datasetId) dataset.value = await loadDataset(props.datasetId)
 })
 </script>
 
 <template>
   <article class="panel fr-p-3w">
-    <h3 v-if="title">{{ title }}</h3>
+    <component :is="`h${level ?? 3}`" v-if="title" class="viz-title">
+      {{ title }}
+    </component>
     <slot />
     <div class="sources fr-pt-2w">
       <DsfrAccordion
@@ -76,7 +80,7 @@ onMounted(async () => {
   border: 1px solid var(--border-default-grey);
 }
 
-h3 {
+.viz-title {
   font-size: 1.25rem;
   text-wrap: balance;
 }

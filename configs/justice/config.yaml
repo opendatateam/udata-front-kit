@@ -77,6 +77,27 @@ website:
   menu:
     - text: Accueil
       to: /
+    - text: Thématiques
+      to: /thematiques
+      links:
+        - text: Toutes les thématiques
+          to: /thematiques
+        - text: Chiffres clés de la Justice
+          to: /thematiques/chiffres-cles
+        - text: Combien de temps faut-il pour être jugé ?
+          to: /thematiques/delais-de-jugement
+        - text: Que devient une affaire pénale, de la plainte à la peine ?
+          to: /thematiques/affaires-penales
+        - text: Comment la justice protège-t-elle les victimes ?
+          to: /thematiques/victimes
+        - text: Comment la justice prend-elle en charge les mineurs ?
+          to: /thematiques/mineurs
+        - text: Combien de personnes sont en prison, et dans quelles conditions ?
+          to: /thematiques/prison
+        - text: Comment prépare-t-on la sortie et prévient-on la récidive ?
+          to: /thematiques/recidive
+        - text: Quelle réponse judiciaire aux trafics de stupéfiants et aux violences ?
+          to: /thematiques/stupefiants-et-violences
     - text: Jeux de données
       to: /datasets
     - text: La démarche
@@ -174,3 +195,118 @@ pages:
             name: Infractions
           - id: juridictions
             name: Juridictions
+
+# justice.data.gouv.fr specific settings
+justice:
+  # one page per thématique, one dataviz per source
+  thematiques:
+    - slug: chiffres-cles
+      title: 'Chiffres clés de la Justice'
+      # TODO: placeholder
+      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      sources:
+        - title: 'Données budgétaires du ministère (Mds €)'
+        - title: 'Budget de la Justice par habitant (€)'
+        - title: 'Recettes pour les finances publiques (M €)'
+        - title: 'Taux de recouvrement des amendes (%)'
+        - title: 'Effectifs réels par métiers (nombre ETPT)'
+    - slug: delais-de-jugement
+      title: 'Combien de temps faut-il pour être jugé ?'
+      # TODO: placeholder
+      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      sources:
+        - title: "Nombre d'affaires nouvelles et terminées par année"
+          dataset: activite-des-conseils-de-prudhommes
+        - title: 'Délai moyen en mois de procédure des affaires par année'
+          dataset: activite-des-conseils-de-prudhommes
+        - title: 'Délai moyen en mois de procédure des affaires par année'
+          dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
+        - title: "Nombre d'affaires nouvelles et terminées par année"
+          dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
+        - title: "Nombre d'affaires nouvelles et terminées par année"
+          dataset: activite-civile-des-cours-dappel-fond
+        - title: 'Stocks en 1ère instance (nombre)'
+        - title: 'Stocks en appel (nombre)'
+        - title: 'Tribunal des affaires économiques en stocks (nombre)'
+        - title: 'Tribunaux de commerce en stocks (nombre)'
+        - title: 'Délais de jugement en première instance'
+        - title: 'Délais de jugement en appel'
+        - title: 'Tribunal des affaires économiques et délais (mois)'
+        - title: 'Tribunaux de commerce et délais (mois)'
+        - title: 'Affaires nouvelles et terminées'
+        - title: "Taux d'appel (%)"
+        - title: "Stocks de dossiers en cours d'enquête dans les parquets (volumes)"
+        - title: "Stocks d'affaires en attente de jugement - Correctionnel (volumes)"
+        - title: "Flux et stocks en attente de jugement (nombre d'affaires criminelles)"
+        - title: 'Délais moyens de jugement (mois)'
+        - title: 'Délais moyens de jugement : contentieux prioritaires (mois)'
+        - title: 'Instruction — Activité - durée'
+    - slug: affaires-penales
+      title: 'Que devient une affaire pénale, de la plainte à la peine ?'
+      # TODO: placeholder
+      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      sources:
+        - title: 'Nombre de condamnations par nature de peine et par année'
+          dataset: condamnations-selon-la-nature-de-la-peine-principale
+        - title: "Quantum moyen d'emprisonnement ferme (mois) (délictuel et criminel)"
+        - title: "Quantum moyen d'emprisonnement ferme : contentieux prioritaires (mois)"
+        - title: 'Affaires reçues par les parquets, taux de réponse pénale'
+    - slug: victimes
+      title: 'Comment la justice protège-t-elle les victimes ?'
+      # TODO: placeholder
+      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      sources:
+        - title: "Nombre d'affaires terminées par issue"
+          dataset: ordonnances-de-protection-dans-le-cadre-de-violences-intrafamiliales
+        - title: "Nombre d'affaires nouvelles, terminées et taux d'acceptation"
+          dataset: ordonnances-de-protection-dans-le-cadre-de-violences-intrafamiliales
+        - title: 'Ordonnances de protection (volumes)'
+        - title: 'Volume de dossiers indemnisés'
+        - title: "Montants alloués aux victimes d'infraction"
+        - title: 'Aide juridictionnelle — missions rétribuées (nombre) et montant total (M€)'
+        - title: 'Aide juridictionnelle — part des demandes en ligne et en papier (%)'
+    - slug: mineurs
+      title: 'Comment la justice prend-elle en charge les mineurs ?'
+      # TODO: placeholder
+      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      sources:
+        - title: 'Mineurs détenus - établissements / quartiers pour mineurs (nombre)'
+        - title: 'Mineurs condamnés (nombre)'
+        - title: 'Jeunes suivis au pénal en milieu ouvert (nombre)'
+        - title: 'Jeunes majeurs suivis au pénal (nombre et %)'
+        - title: 'Délai moyen de prise en charge après sanction (jours)'
+        - title: "Mesures d'assistance éducative (nombre)"
+        - title: 'Mineurs protégés (nombre)'
+        - title: 'Mesures nouvelles et mesures clôturées (nombre)'
+        - title: 'Mineurs en danger, assistance éducative'
+    - slug: prison
+      title: 'Combien de personnes sont en prison, et dans quelles conditions ?'
+      # TODO: placeholder
+      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      sources:
+        - title: "Nombre de personnes écrouées par situation d'écrou par année"
+          dataset: statistiques-de-ladministration-penitentiaire-milieu-ferme
+        - title: "Indicateurs annuels de l'administration pénitentiaire : milieu fermé"
+          dataset: statistiques-de-ladministration-penitentiaire-milieu-ferme
+        - title: 'Personnes écrouées détenues (nombre)'
+        - title: "Densité carcérale en maisons et quartiers maison d'arrêt (%)"
+        - title: 'Répartition de la population pénale par publics (%)'
+        - title: 'Places de prison nettes livrées (nombre)'
+        - title: 'Personnes condamnées écrouées — cinq principales infractions (nombre)'
+        - title: 'Densité carcérale'
+    - slug: recidive
+      title: 'Comment prépare-t-on la sortie et prévient-on la récidive ?'
+      # TODO: placeholder
+      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      sources:
+        - title: "Taux de récidivistes légaux et de réitérants, par nature d'infraction et par année"
+          dataset: evolution-du-taux-de-recidivistes-legaux-et-de-reiterants
+        - title: 'Personnes suivies en milieu ouvert (nombre)'
+        - title: 'Aménagements de peine'
+        - title: 'Récidive des condamnés et des sortants de prison'
+    - slug: stupefiants-et-violences
+      title: 'Quelle réponse judiciaire aux trafics de stupéfiants et aux violences ?'
+      # TODO: placeholder
+      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      sources:
+        - title: 'Déclinaison annuelle VIF violences sur mineurs stupéfiants (usage, trafic, mixte)'
