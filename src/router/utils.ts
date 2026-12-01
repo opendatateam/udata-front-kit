@@ -241,8 +241,12 @@ function buildSingleTypeConfig(
       baseArgs as Partial<Omit<DataserviceSearchConfig, 'class'>>
     )
   }
+  const geozoneLevels = pageConf.filters.find(
+    (f) => f.type === 'geozone'
+  )?.levels
   return getDefaultDatasetConfig({
     ...baseArgs,
+    ...(geozoneLevels?.length ? { geozoneLevels } : {}),
     sortOptions: [
       { value: '-created' as const, label: 'Date de création' },
       { value: '-last_update' as const, label: 'Dernière mise à jour' }
