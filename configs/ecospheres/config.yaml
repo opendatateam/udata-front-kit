@@ -426,6 +426,12 @@ pages:
       - id: geozone
         name: Couverture spatiale
         type: geozone
+        levels:
+          - country-group
+          - fr:region
+          - fr:departement
+          - fr:collectivite
+          - fr:commune
       - id: last_update_range
         name: Date de mise à jour
         type: last_update_range
