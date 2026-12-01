@@ -5,8 +5,8 @@ site_id: justice
 datagouvfr:
   # data.gouv.fr base URL
   base_url: https://demo.data.gouv.fr
-  # oauth settings — no dedicated client for this vertical
-  oauth_client_id:
+  # oauth settings — TODO: borrowed from ecospheres, register a dedicated client
+  oauth_client_id: 6ae2255fc8f9fa6f88af573f
   tabular_api_url: https://tabular-api.preprod.data.gouv.fr
 
 # UI customizations
@@ -115,7 +115,7 @@ website:
         route: '/accessibility'
         url: '/static/justice/pages/accessibility.md'
   show_quality_component: true
-  oauth_option: false
+  oauth_option: true
   notice:
     display: true
     content: ⚠️ Vous naviguez sur une version de démonstration de justice.data.gouv.fr ⚠️
