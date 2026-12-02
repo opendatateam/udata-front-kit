@@ -106,7 +106,16 @@ function render() {
             boxWidth: 12,
             boxHeight: 12,
             font: { family: FONT },
-            sort: (a, b) => (a.datasetIndex ?? 0) - (b.datasetIndex ?? 0)
+            sort: (a, b) => (a.datasetIndex ?? 0) - (b.datasetIndex ?? 0),
+            // tells which axis a right-axis series is read against
+            generateLabels: (instance) =>
+              Chart.defaults.plugins.legend.labels
+                .generateLabels(instance)
+                .map((label) =>
+                  props.series[label.datasetIndex ?? -1]?.axis === 'right'
+                    ? { ...label, text: `${label.text} (axe de droite)` }
+                    : label
+                )
           }
         },
         tooltip: {
