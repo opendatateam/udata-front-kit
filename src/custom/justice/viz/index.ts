@@ -9,6 +9,7 @@ export type VizEntry = {
 const PrisonIndicators = defineAsyncComponent(
   () => import('./PrisonIndicators.vue')
 )
+const CaseFlows = defineAsyncComponent(() => import('./CaseFlows.vue'))
 
 // thématique source viz, referenced by a source's `viz` key in the justice config
 export const vizComponents: Record<string, VizEntry> = {
@@ -41,5 +42,9 @@ export const vizComponents: Record<string, VizEntry> = {
   'etablissements-penitentiaires': {
     component: PrisonIndicators,
     props: { indicators: ['etablissements_penitenciaires'] }
+  },
+  'affaires-conseils-de-prudhommes': {
+    component: CaseFlows,
+    props: { jurisdiction: 'des conseils de prud’hommes' }
   }
 }

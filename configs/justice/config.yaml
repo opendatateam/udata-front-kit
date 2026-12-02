@@ -215,9 +215,10 @@ justice:
       # TODO: placeholder
       description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
       sources:
-        - title: "Nombre d'affaires nouvelles et terminées par année"
+        - title: "Nombre d'affaires nouvelles et terminées par année aux conseils de prud'hommes"
           dataset: activite-des-conseils-de-prudhommes
           resource: 84dcad63-7515-4275-8e50-280df2733583
+          viz: affaires-conseils-de-prudhommes
         - title: 'Délai moyen en mois de procédure des affaires par année'
           dataset: activite-des-conseils-de-prudhommes
           resource: 42411a41-a200-491f-88eb-4109791685ee
