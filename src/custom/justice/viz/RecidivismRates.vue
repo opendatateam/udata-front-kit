@@ -11,8 +11,9 @@ import {
 } from '@/custom/justice/utils/chartTheme'
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
 import {
-  asNumber,
   fetchResourceRows,
+  valuesByKeyAndYear,
+  yearsOf,
   type TabularRow
 } from '@/custom/justice/utils/tabular'
 
@@ -36,23 +37,19 @@ const SERIES = [
 
 const rows = ref<TabularRow[]>([])
 
-const years = computed(() =>
-  [...new Set(rows.value.map((row) => Number(row.annee)))].sort((a, b) => a - b)
-)
+const years = computed(() => yearsOf(rows.value, 'annee'))
 
-// rate per "status|nature" then per year
-const rates = computed(() => {
-  const bySeries = new Map<string, Map<number, number | null>>()
-  for (const row of rows.value) {
-    const status = STATUS_LABELS[String(row.statut_recidive)]
-    if (!status) continue
-    const key = `${status}|${row.nature_infraction}`
-    const perYear = bySeries.get(key) ?? new Map<number, number | null>()
-    perYear.set(Number(row.annee), asNumber(row.pourcentage_personnes))
-    bySeries.set(key, perYear)
-  }
-  return bySeries
-})
+// rate per "status|nature" then per year; unknown statuses are skipped
+const rates = computed(() =>
+  valuesByKeyAndYear(rows.value, {
+    year: 'annee',
+    value: 'pourcentage_personnes',
+    key: (row) => {
+      const status = STATUS_LABELS[String(row.statut_recidive)]
+      return status ? `${status}|${row.nature_infraction}` : undefined
+    }
+  })
+)
 
 const series = computed<ChartSeries[]>(() =>
   SERIES.map(({ status, nature, color }) => ({

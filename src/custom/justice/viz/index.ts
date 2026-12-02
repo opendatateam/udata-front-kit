@@ -7,5 +7,8 @@ export const vizComponents: Record<string, Component> = {
   ),
   'recidivistes-et-reiterants': defineAsyncComponent(
     () => import('./RecidivismRates.vue')
+  ),
+  'ordonnances-de-protection-par-issue': defineAsyncComponent(
+    () => import('./ProtectionOrderOutcomes.vue')
   )
 }

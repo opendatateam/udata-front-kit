@@ -5,8 +5,9 @@ import TimeSeriesChart from '@/custom/justice/components/TimeSeriesChart.vue'
 import { PALETTE, type ChartSeries } from '@/custom/justice/utils/chartTheme'
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
 import {
-  asNumber,
   fetchResourceRows,
+  valuesByKeyAndYear,
+  yearsOf,
   type TabularRow
 } from '@/custom/justice/utils/tabular'
 
@@ -31,32 +32,22 @@ const FIRST_YEAR = 2018
 
 const rows = ref<TabularRow[]>([])
 
-const years = computed(() =>
-  [...new Set(rows.value.map((row) => Number(row.annee)))]
-    .filter((year) => year >= FIRST_YEAR)
-    .sort((a, b) => a - b)
-)
+const years = computed(() => yearsOf(rows.value, 'annee', FIRST_YEAR))
 
-// sums detail rows per year and sentence type; an empty cell means the sentence didn't exist that year, so it counts as 0
-const totals = computed(() => {
-  const byType = new Map<string, Map<number, number>>()
-  for (const row of rows.value) {
-    const type = String(row.nature_peine)
-    const year = Number(row.annee)
-    const perYear = byType.get(type) ?? new Map<number, number>()
-    perYear.set(
-      year,
-      (perYear.get(year) ?? 0) + (asNumber(row.condamnations) ?? 0)
-    )
-    byType.set(type, perYear)
-  }
-  return byType
-})
+// detail rows are added up per sentence type
+const totals = computed(() =>
+  valuesByKeyAndYear(rows.value, {
+    year: 'annee',
+    value: 'condamnations',
+    key: (row) => String(row.nature_peine)
+  })
+)
 
 const series = computed<ChartSeries[]>(() =>
   SENTENCE_TYPES.map((type, index) => ({
     label: type,
     color: PALETTE[index],
+    // an empty cell means the sentence didn't exist that year, so it counts as 0
     data: years.value.map((year) => totals.value.get(type)?.get(year) ?? 0)
   }))
 )

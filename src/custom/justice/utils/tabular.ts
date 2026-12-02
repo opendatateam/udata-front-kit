@@ -74,3 +74,46 @@ export function cellNumber(
   if (!row) return null
   return asNumber(row[String(year)])
 }
+
+// year of a row, from an `annee` (2025) or `date` (2025-01-01) column
+function yearOf(row: TabularRow, column: string): number {
+  return Number(String(row[column]).slice(0, 4))
+}
+
+// distinct years found in a column, ascending, optionally from a first year
+export function yearsOf(
+  rows: TabularRow[],
+  column: string,
+  from?: number
+): number[] {
+  return [...new Set(rows.map((row) => yearOf(row, column)))]
+    .filter((year) => Number.isFinite(year) && (from == null || year >= from))
+    .sort((a, b) => a - b)
+}
+
+// long-format rows → value per key and year; rows sharing a key and year are added up, empty cells stay null
+export function valuesByKeyAndYear(
+  rows: TabularRow[],
+  {
+    year,
+    value,
+    key
+  }: {
+    year: string
+    value: string
+    key: (row: TabularRow) => string | undefined
+  }
+): Map<string, Map<number, number | null>> {
+  const byKey = new Map<string, Map<number, number | null>>()
+  for (const row of rows) {
+    const rowKey = key(row)
+    if (rowKey === undefined) continue
+    const perYear = byKey.get(rowKey) ?? new Map<number, number | null>()
+    const rowYear = yearOf(row, year)
+    const previous = perYear.get(rowYear) ?? null
+    const current = asNumber(row[value])
+    perYear.set(rowYear, previous == null ? current : previous + (current ?? 0))
+    byKey.set(rowKey, perYear)
+  }
+  return byKey
+}

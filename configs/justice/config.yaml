@@ -266,6 +266,7 @@ justice:
         - title: "Nombre d'affaires terminées par issue"
           dataset: ordonnances-de-protection-dans-le-cadre-de-violences-intrafamiliales
           resource: 409ef0d1-ae87-49ea-9885-7be93d198cfc
+          viz: ordonnances-de-protection-par-issue
         - title: "Nombre d'affaires nouvelles, terminées et taux d'acceptation"
           dataset: ordonnances-de-protection-dans-le-cadre-de-violences-intrafamiliales
           resource: 4d6e37a0-b81a-44ab-b1a0-e305ce6843d3
