@@ -12,7 +12,7 @@ useMeta({
 
 <template>
   <div class="fr-container">
-    <DsfrBreadcrumb class="fr-mb-0" :links="links" />
+    <DsfrBreadcrumb class="fr-mb-1v" :links="links" />
   </div>
   <div class="fr-container fr-pb-6w">
     <h1>Thématiques</h1>
