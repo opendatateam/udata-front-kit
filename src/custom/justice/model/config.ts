@@ -4,6 +4,8 @@ export interface ThematiqueSourceConf {
   title: string
   // dataset id or slug, when already published
   dataset?: string
+  // resource id within that dataset
+  resource?: string
 }
 
 export interface ThematiqueConf {

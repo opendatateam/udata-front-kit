@@ -46,6 +46,7 @@ useMeta({
             :level="2"
             :title="source.title"
             :dataset-id="source.dataset"
+            :resource-id="source.resource"
             :source-id="`sources-${thematique.slug}-${index}`"
           >
             <p class="fr-text--sm fr-mb-0">Visualisation à venir.</p>

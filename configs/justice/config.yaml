@@ -217,14 +217,19 @@ justice:
       sources:
         - title: "Nombre d'affaires nouvelles et terminées par année"
           dataset: activite-des-conseils-de-prudhommes
+          resource: 84dcad63-7515-4275-8e50-280df2733583
         - title: 'Délai moyen en mois de procédure des affaires par année'
           dataset: activite-des-conseils-de-prudhommes
+          resource: 42411a41-a200-491f-88eb-4109791685ee
         - title: 'Délai moyen en mois de procédure des affaires par année'
           dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
+          resource: 2cb8c1e5-fbf4-4c65-acb9-8e9862cf00a1
         - title: "Nombre d'affaires nouvelles et terminées par année"
           dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
+          resource: a7c90a47-20d0-477b-9d29-6b50084bd136
         - title: "Nombre d'affaires nouvelles et terminées par année"
           dataset: activite-civile-des-cours-dappel-fond
+          resource: 73260034-41ff-49a9-9ae1-db48a64b73b9
         - title: 'Stocks en 1ère instance (nombre)'
         - title: 'Stocks en appel (nombre)'
         - title: 'Tribunal des affaires économiques en stocks (nombre)'
@@ -248,6 +253,7 @@ justice:
       sources:
         - title: 'Nombre de condamnations par nature de peine et par année'
           dataset: condamnations-selon-la-nature-de-la-peine-principale
+          resource: 849da263-c504-4e68-aca0-5af5721af9aa
         - title: "Quantum moyen d'emprisonnement ferme (mois) (délictuel et criminel)"
         - title: "Quantum moyen d'emprisonnement ferme : contentieux prioritaires (mois)"
         - title: 'Affaires reçues par les parquets, taux de réponse pénale'
@@ -258,8 +264,10 @@ justice:
       sources:
         - title: "Nombre d'affaires terminées par issue"
           dataset: ordonnances-de-protection-dans-le-cadre-de-violences-intrafamiliales
+          resource: 409ef0d1-ae87-49ea-9885-7be93d198cfc
         - title: "Nombre d'affaires nouvelles, terminées et taux d'acceptation"
           dataset: ordonnances-de-protection-dans-le-cadre-de-violences-intrafamiliales
+          resource: 4d6e37a0-b81a-44ab-b1a0-e305ce6843d3
         - title: 'Ordonnances de protection (volumes)'
         - title: 'Volume de dossiers indemnisés'
         - title: "Montants alloués aux victimes d'infraction"
@@ -286,8 +294,10 @@ justice:
       sources:
         - title: "Nombre de personnes écrouées par situation d'écrou par année"
           dataset: statistiques-de-ladministration-penitentiaire-milieu-ferme
+          resource: 55da78b1-2f3c-4332-8712-9087743361ac
         - title: "Indicateurs annuels de l'administration pénitentiaire : milieu fermé"
           dataset: statistiques-de-ladministration-penitentiaire-milieu-ferme
+          resource: 7995b1d1-09d1-444b-a79d-667e4ab1fd2e
         - title: 'Personnes écrouées détenues (nombre)'
         - title: "Densité carcérale en maisons et quartiers maison d'arrêt (%)"
         - title: 'Répartition de la population pénale par publics (%)'
@@ -301,6 +311,7 @@ justice:
       sources:
         - title: "Taux de récidivistes légaux et de réitérants, par nature d'infraction et par année"
           dataset: evolution-du-taux-de-recidivistes-legaux-et-de-reiterants
+          resource: a7010e76-b8ea-4312-8777-ffba3f61ac2f
         - title: 'Personnes suivies en milieu ouvert (nombre)'
         - title: 'Aménagements de peine'
         - title: 'Récidive des condamnés et des sortants de prison'
