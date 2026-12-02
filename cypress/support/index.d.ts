@@ -25,6 +25,7 @@ declare global {
       mockGristRecord(resourceId: string, element: { id: number; [key: string]: unknown }): Chainable<void>
       mockGristRecords(resourceId: string, elements?: { id: number; [key: string]: unknown }[]): Chainable<void>
       mockGristRecordsByIds(resourceId: string, elements: { id: number; [key: string]: unknown }[]): Chainable<void>
+      mockHomePage(): Chainable<void>
       mockListApis(primaryType: 'datasets' | 'dataservices' | 'topics', primaryData?: object[]): Chainable<void>
       mockMatomo(): Chainable<void>
       mockMetricsApi(datasetId: string): Chainable<void>
