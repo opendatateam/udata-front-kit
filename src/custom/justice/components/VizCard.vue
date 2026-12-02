@@ -6,7 +6,8 @@ import {
 } from '@datagouv/components-next'
 import { computed, onMounted, ref } from 'vue'
 
-import { loadDataset } from '@/custom/justice/utils/dataset'
+import { fetchResource, loadDataset } from '@/custom/justice/utils/dataset'
+import { fromMarkdown } from '@/utils'
 import { Tab } from '@/utils/tabs'
 
 const props = defineProps<{
@@ -20,6 +21,10 @@ const props = defineProps<{
 }>()
 
 const dataset = ref<DatasetV2WithFullObject | null>(null)
+const resourceDescription = ref<string | null>(null)
+const descriptionHtml = computed(
+  () => fromMarkdown(resourceDescription.value).html
+)
 
 const datasetUrl = computed(() =>
   dataset.value
@@ -39,6 +44,16 @@ const datasetForCard = computed((): DatasetV2 | null => {
 })
 
 onMounted(async () => {
+  // without an explicit source text, falls back to the resource's own description
+  if (!props.source && props.resourceId) {
+    fetchResource(props.resourceId)
+      .then((meta) => {
+        resourceDescription.value = meta.resource?.description ?? null
+      })
+      .catch((err: unknown) =>
+        console.error('Failed to load resource description:', err)
+      )
+  }
   if (props.datasetId) dataset.value = await loadDataset(props.datasetId)
 })
 </script>
@@ -57,6 +72,8 @@ onMounted(async () => {
       >
         <slot name="source">
           <p v-if="source">{{ source }}</p>
+          <!-- eslint-disable-next-line vue/no-v-html -->
+          <div v-else-if="descriptionHtml" v-html="descriptionHtml" />
         </slot>
         <DatasetCard
           v-if="datasetForCard && datasetUrl"
