@@ -7,18 +7,26 @@ export type TabularRow = {
 
 type TabularResponse = {
   data: TabularRow[]
+  links?: { next?: string | null }
 }
 
+// follows `links.next` until the last page; 50 is api-tabular's default max page size
 export async function fetchResourceRows(
   resourceId: string
 ): Promise<TabularRow[]> {
-  const url = `${config.datagouvfr.tabular_api_url}/api/resources/${resourceId}/data/?page_size=100`
-  const response = await fetch(url)
-  if (!response.ok) {
-    throw new Error(`Tabular API ${response.status}`)
+  const rows: TabularRow[] = []
+  let url: string | null | undefined =
+    `${config.datagouvfr.tabular_api_url}/api/resources/${resourceId}/data/?page_size=50`
+  while (url) {
+    const response = await fetch(url)
+    if (!response.ok) {
+      throw new Error(`Tabular API ${response.status}`)
+    }
+    const body = (await response.json()) as TabularResponse
+    rows.push(...body.data)
+    url = body.links?.next
   }
-  const body = (await response.json()) as TabularResponse
-  return body.data
+  return rows
 }
 
 export function yearColumns(rows: TabularRow[]): number[] {
