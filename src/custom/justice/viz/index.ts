@@ -74,5 +74,9 @@ export const vizComponents: Record<string, VizEntry> = {
   'affaires-tribunaux-judiciaires': {
     component: CaseFlows,
     props: { jurisdiction: 'des tribunaux judiciaires et de proximité' }
+  },
+  'affaires-cours-d-appel': {
+    component: CaseFlows,
+    props: { jurisdiction: 'des cours d’appel, au fond' }
   }
 }

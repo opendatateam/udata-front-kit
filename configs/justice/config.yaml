@@ -230,9 +230,10 @@ justice:
           dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
           resource: 2cb8c1e5-fbf4-4c65-acb9-8e9862cf00a1
           viz: delais-tribunaux-judiciaires
-        - title: "Nombre d'affaires nouvelles et terminées par année"
+        - title: "Nombre d'affaires civiles au fond nouvelles et terminées par année aux cours d'appel"
           dataset: activite-civile-des-cours-dappel-fond
           resource: 73260034-41ff-49a9-9ae1-db48a64b73b9
+          viz: affaires-cours-d-appel
         - title: 'Stocks en 1ère instance (nombre)'
         - title: 'Stocks en appel (nombre)'
         - title: 'Tribunal des affaires économiques en stocks (nombre)'
