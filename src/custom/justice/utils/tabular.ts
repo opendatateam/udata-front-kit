@@ -10,13 +10,13 @@ type TabularResponse = {
   links?: { next?: string | null }
 }
 
-// follows `links.next` until the last page; 50 is api-tabular's default max page size
-export async function fetchResourceRows(
-  resourceId: string
-): Promise<TabularRow[]> {
+const pending = new Map<string, Promise<TabularRow[]>>()
+
+// follows `links.next` until the last page; 200 is api-tabular's max page size, the sort keeps pages stable
+async function fetchAllRows(resourceId: string): Promise<TabularRow[]> {
   const rows: TabularRow[] = []
   let url: string | null | undefined =
-    `${config.datagouvfr.tabular_api_url}/api/resources/${resourceId}/data/?page_size=50`
+    `${config.datagouvfr.tabular_api_url}/api/resources/${resourceId}/data/?page_size=200&__id__sort=asc`
   while (url) {
     const response = await fetch(url)
     if (!response.ok) {
@@ -27,6 +27,19 @@ export async function fetchResourceRows(
     url = body.links?.next
   }
   return rows
+}
+
+// shares one request between charts reading the same resource
+export function fetchResourceRows(resourceId: string): Promise<TabularRow[]> {
+  let promise = pending.get(resourceId)
+  if (!promise) {
+    promise = fetchAllRows(resourceId).catch((err: unknown) => {
+      pending.delete(resourceId)
+      throw err
+    })
+    pending.set(resourceId, promise)
+  }
+  return promise
 }
 
 export function yearColumns(rows: TabularRow[]): number[] {
@@ -44,7 +57,8 @@ export function latestYear(rows: TabularRow[]): number | null {
   return years.length ? years[years.length - 1] : null
 }
 
-function normalizeLabel(value: string): string {
+// apostrophes and non-breaking spaces vary between source files
+export function normalizeLabel(value: string): string {
   return value
     .replace(/\u00a0/g, ' ')
     .replace(/[’']/g, "'")
@@ -91,7 +105,7 @@ export function yearsOf(
     .sort((a, b) => a - b)
 }
 
-// long-format rows → value per key and year; rows sharing a key and year are added up, empty cells stay null
+// long-format rows → value per key and year; rows sharing a key and year are added up, empty cells stay null; keys are normalized, look them up with normalizeLabel
 export function valuesByKeyAndYear(
   rows: TabularRow[],
   {
@@ -106,8 +120,9 @@ export function valuesByKeyAndYear(
 ): Map<string, Map<number, number | null>> {
   const byKey = new Map<string, Map<number, number | null>>()
   for (const row of rows) {
-    const rowKey = key(row)
-    if (rowKey === undefined) continue
+    const rawKey = key(row)
+    if (rawKey === undefined) continue
+    const rowKey = normalizeLabel(rawKey)
     const perYear = byKey.get(rowKey) ?? new Map<number, number | null>()
     const rowYear = yearOf(row, year)
     const previous = perYear.get(rowYear) ?? null

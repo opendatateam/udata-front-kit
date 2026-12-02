@@ -7,6 +7,7 @@ import { PALETTE, type ChartSeries } from '@/custom/justice/utils/chartTheme'
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
 import {
   fetchResourceRows,
+  normalizeLabel,
   valuesByKeyAndYear,
   yearsOf,
   type TabularRow
@@ -49,7 +50,11 @@ const series = computed<ChartSeries[]>(() =>
     label: type,
     color: PALETTE[index],
     // an empty cell means the sentence didn't exist that year, so it counts as 0
-    data: years.value.map((year) => totals.value.get(type)?.get(year) ?? 0)
+    data: years.value.map((year) => {
+      const perYear = totals.value.get(normalizeLabel(type))
+      // a missing type stays empty so the total is flagged incomplete; a missing year is a structural 0
+      return perYear ? (perYear.get(year) ?? 0) : null
+    })
   }))
 )
 

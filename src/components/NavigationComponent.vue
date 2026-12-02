@@ -33,7 +33,9 @@ const navItems = computed(() => {
         links: links.map(({ to, text }) => ({
           to,
           text,
-          'aria-current': route.path === to ? 'page' : undefined
+          'aria-current': route.path === to ? 'page' : undefined,
+          onClick: () =>
+            trackEvent('Navigation principale', 'Clic onglet', text)
         }))
       }
     }

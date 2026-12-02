@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { computed } from 'vue'
-import { useRoute } from 'vue-router'
+import { onBeforeRouteUpdate, useRoute } from 'vue-router'
 
 import JusticeSection from '@/custom/justice/components/JusticeSection.vue'
 import VizCard from '@/custom/justice/components/VizCard.vue'
@@ -10,8 +10,15 @@ import { useCanonicalUrl, useMeta } from '@/utils/seo'
 
 const route = useRoute()
 
-// route guard guarantees the slug exists
+// route guards guarantee the slug exists
 const thematique = computed(() => findThematique(route.params.slug as string)!)
+
+// the route's beforeEnter doesn't run when only the slug changes
+onBeforeRouteUpdate((to) => {
+  if (!findThematique(to.params.slug as string)) {
+    return { name: 'not_found' }
+  }
+})
 
 const links = computed(() => [
   { to: '/', text: 'Accueil' },

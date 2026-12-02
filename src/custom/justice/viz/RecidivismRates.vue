@@ -13,6 +13,7 @@ import {
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
 import {
   fetchResourceRows,
+  normalizeLabel,
   valuesByKeyAndYear,
   yearsOf,
   type TabularRow
@@ -46,7 +47,7 @@ const rates = computed(() =>
     year: 'annee',
     value: 'pourcentage_personnes',
     key: (row) => {
-      const status = STATUS_LABELS[String(row.statut_recidive)]
+      const status = STATUS_LABELS[normalizeLabel(String(row.statut_recidive))]
       return status ? `${status}|${row.nature_infraction}` : undefined
     }
   })
@@ -58,7 +59,9 @@ const series = computed<ChartSeries[]>(() =>
     color,
     kind: 'line',
     data: years.value.map(
-      (year) => rates.value.get(`${status}|${nature}`)?.get(year) ?? null
+      (year) =>
+        rates.value.get(normalizeLabel(`${status}|${nature}`))?.get(year) ??
+        null
     )
   }))
 )

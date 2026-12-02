@@ -4,6 +4,7 @@ import {
   type DatasetV2,
   type DatasetV2WithFullObject
 } from '@datagouv/components-next'
+import type { TitleTag } from '@gouvminint/vue-dsfr'
 import { computed, onMounted, ref } from 'vue'
 
 import { loadDataset } from '@/custom/justice/utils/dataset'
@@ -23,6 +24,8 @@ const props = defineProps<{
 
 const dataset = ref<DatasetV2WithFullObject | null>(null)
 const resourceDescription = ref<string | null>(null)
+const titleLevel = computed(() => props.level ?? 3)
+
 const descriptionHtml = computed(
   () => fromMarkdown(resourceDescription.value).html
 )
@@ -66,7 +69,7 @@ onMounted(async () => {
 
 <template>
   <article class="panel fr-p-3w">
-    <component :is="`h${level ?? 3}`" v-if="title" class="viz-title">
+    <component :is="`h${titleLevel}`" v-if="title" class="viz-title">
       {{ title }}
     </component>
     <slot />
@@ -74,7 +77,7 @@ onMounted(async () => {
       <DsfrAccordion
         :id="sourceId"
         title="Sources et description"
-        title-tag="h4"
+        :title-tag="`h${titleLevel + 1}` as TitleTag"
       >
         <slot name="source">
           <p v-if="source">{{ source }}</p>

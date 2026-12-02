@@ -12,6 +12,7 @@ import {
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
 import {
   fetchResourceRows,
+  normalizeLabel,
   valuesByKeyAndYear,
   yearsOf,
   type TabularRow
@@ -45,7 +46,9 @@ const series = computed<ChartSeries[]>(() =>
   OUTCOMES.map(({ label, color }) => ({
     label,
     color,
-    data: years.value.map((year) => counts.value.get(label)?.get(year) ?? null)
+    data: years.value.map(
+      (year) => counts.value.get(normalizeLabel(label))?.get(year) ?? null
+    )
   }))
 )
 
