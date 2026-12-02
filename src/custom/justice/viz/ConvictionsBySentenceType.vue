@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
 
+import ChartState from '@/custom/justice/components/ChartState.vue'
 import TimeSeriesChart from '@/custom/justice/components/TimeSeriesChart.vue'
 import { PALETTE, type ChartSeries } from '@/custom/justice/utils/chartTheme'
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
@@ -58,18 +59,15 @@ const { loading, error } = useSectionLoader(async () => {
 </script>
 
 <template>
-  <p v-if="loading" class="fr-text--sm fr-mb-0">Préparation du graphique…</p>
-  <p v-else-if="error" class="fr-text--sm fr-mb-0">
-    Les données n’ont pas pu être chargées.
-  </p>
-  <TimeSeriesChart
-    v-else
-    :labels="years.map(String)"
-    :series="series"
-    stacked
-    stack-total
-    y-title="Nombre de condamnations"
-    :accessible-label="`Histogramme empilé des condamnations par nature de peine, de ${years[0]} à ${years[years.length - 1]}`"
-    :height="420"
-  />
+  <ChartState :loading="loading" :error="error">
+    <TimeSeriesChart
+      :labels="years.map(String)"
+      :series="series"
+      stacked
+      stack-total
+      y-title="Nombre de condamnations"
+      :accessible-label="`Histogramme empilé des condamnations par nature de peine, de ${years[0]} à ${years[years.length - 1]}`"
+      :height="420"
+    />
+  </ChartState>
 </template>

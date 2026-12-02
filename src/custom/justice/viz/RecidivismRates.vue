@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
 
+import ChartState from '@/custom/justice/components/ChartState.vue'
 import TimeSeriesChart from '@/custom/justice/components/TimeSeriesChart.vue'
 import {
   BLUE,
@@ -68,18 +69,15 @@ const { loading, error } = useSectionLoader(async () => {
 </script>
 
 <template>
-  <p v-if="loading" class="fr-text--sm fr-mb-0">Préparation du graphique…</p>
-  <p v-else-if="error" class="fr-text--sm fr-mb-0">
-    Les données n’ont pas pu être chargées.
-  </p>
-  <TimeSeriesChart
-    v-else
-    :labels="years.map(String)"
-    :series="series"
-    value-format="percent"
-    :x-every="5"
-    y-title="Part des personnes condamnées"
-    :accessible-label="`Courbes des taux de récidivistes légaux et de réitérants, pour les crimes et les délits, de ${years[0]} à ${years[years.length - 1]}`"
-    :height="420"
-  />
+  <ChartState :loading="loading" :error="error">
+    <TimeSeriesChart
+      :labels="years.map(String)"
+      :series="series"
+      value-format="percent"
+      :x-every="5"
+      y-title="Part des personnes condamnées"
+      :accessible-label="`Courbes des taux de récidivistes légaux et de réitérants, pour les crimes et les délits, de ${years[0]} à ${years[years.length - 1]}`"
+      :height="420"
+    />
+  </ChartState>
 </template>
