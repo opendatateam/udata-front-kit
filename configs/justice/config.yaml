@@ -313,6 +313,7 @@ justice:
         - title: "Taux de récidivistes légaux et de réitérants, par nature d'infraction et par année"
           dataset: evolution-du-taux-de-recidivistes-legaux-et-de-reiterants
           resource: a7010e76-b8ea-4312-8777-ffba3f61ac2f
+          viz: recidivistes-et-reiterants
         - title: 'Personnes suivies en milieu ouvert (nombre)'
         - title: 'Aménagements de peine'
         - title: 'Récidive des condamnés et des sortants de prison'

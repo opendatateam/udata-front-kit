@@ -4,5 +4,8 @@ import { defineAsyncComponent, type Component } from 'vue'
 export const vizComponents: Record<string, Component> = {
   'condamnations-par-nature-de-peine': defineAsyncComponent(
     () => import('./ConvictionsBySentenceType.vue')
+  ),
+  'recidivistes-et-reiterants': defineAsyncComponent(
+    () => import('./RecidivismRates.vue')
   )
 }

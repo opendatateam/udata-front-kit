@@ -18,7 +18,8 @@ const props = withDefaults(
     accessibleLabel: string
     height?: number
     stacked?: boolean
-    valueFormat?: 'integer' | 'month'
+    // percent: values are already percentages (21.4 → 21,4 %)
+    valueFormat?: 'integer' | 'month' | 'percent'
     xEvery?: number
     stackTotal?: boolean
   }>(),
@@ -35,9 +36,16 @@ const canvas = ref<HTMLCanvasElement | null>(null)
 let chart: Chart | null = null
 
 function formatValue(value: number): string {
-  return props.valueFormat === 'month'
-    ? `${decimalFormat.format(value)} mois`
-    : integerFormat.format(value)
+  if (props.valueFormat === 'month')
+    return `${decimalFormat.format(value)} mois`
+  if (props.valueFormat === 'percent') return `${decimalFormat.format(value)} %`
+  return integerFormat.format(value)
+}
+
+function formatTick(value: number): string {
+  if (props.valueFormat === 'month') return decimalFormat.format(value)
+  if (props.valueFormat === 'percent') return `${integerFormat.format(value)} %`
+  return compactFormat.format(value)
 }
 
 function render() {
@@ -134,10 +142,7 @@ function render() {
           },
           ticks: {
             font: { family: FONT },
-            callback: (value) =>
-              props.valueFormat === 'month'
-                ? decimalFormat.format(Number(value))
-                : compactFormat.format(Number(value))
+            callback: (value) => formatTick(Number(value))
           }
         }
       }
