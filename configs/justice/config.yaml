@@ -298,6 +298,7 @@ justice:
         - title: "Nombre de personnes écrouées par situation d'écrou par année"
           dataset: statistiques-de-ladministration-penitentiaire-milieu-ferme
           resource: 55da78b1-2f3c-4332-8712-9087743361ac
+          viz: personnes-ecrouees-par-situation
         - title: "Indicateurs annuels de l'administration pénitentiaire : milieu fermé"
           dataset: statistiques-de-ladministration-penitentiaire-milieu-ferme
           resource: 7995b1d1-09d1-444b-a79d-667e4ab1fd2e
