@@ -6,6 +6,8 @@ export interface ThematiqueSourceConf {
   dataset?: string
   // resource id within that dataset
   resource?: string
+  // key in `vizComponents` (src/custom/justice/viz)
+  viz?: string
 }
 
 export interface ThematiqueConf {

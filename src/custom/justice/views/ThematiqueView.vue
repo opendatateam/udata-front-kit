@@ -5,6 +5,7 @@ import { useRoute } from 'vue-router'
 import JusticeSection from '@/custom/justice/components/JusticeSection.vue'
 import VizCard from '@/custom/justice/components/VizCard.vue'
 import { findThematique } from '@/custom/justice/model/config'
+import { vizComponents } from '@/custom/justice/viz'
 import { useCanonicalUrl, useMeta } from '@/utils/seo'
 
 const route = useRoute()
@@ -49,7 +50,12 @@ useMeta({
             :resource-id="source.resource"
             :source-id="`sources-${thematique.slug}-${index}`"
           >
-            <p class="fr-text--sm fr-mb-0">Visualisation à venir.</p>
+            <component
+              :is="vizComponents[source.viz]"
+              v-if="source.viz && source.resource && vizComponents[source.viz]"
+              :resource-id="source.resource"
+            />
+            <p v-else class="fr-text--sm fr-mb-0">Visualisation à venir.</p>
           </VizCard>
         </div>
       </div>

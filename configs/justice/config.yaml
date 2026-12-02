@@ -254,6 +254,7 @@ justice:
         - title: 'Nombre de condamnations par nature de peine et par année'
           dataset: condamnations-selon-la-nature-de-la-peine-principale
           resource: 849da263-c504-4e68-aca0-5af5721af9aa
+          viz: condamnations-par-nature-de-peine
         - title: "Quantum moyen d'emprisonnement ferme (mois) (délictuel et criminel)"
         - title: "Quantum moyen d'emprisonnement ferme : contentieux prioritaires (mois)"
         - title: 'Affaires reçues par les parquets, taux de réponse pénale'
