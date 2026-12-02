@@ -1,0 +1,8 @@
+import { defineAsyncComponent, type Component } from 'vue'
+
+// thématique source viz, referenced by a source's `viz` key in the justice config
+export const vizComponents: Record<string, Component> = {
+  'condamnations-par-nature-de-peine': defineAsyncComponent(
+    () => import('./ConvictionsBySentenceType.vue')
+  )
+}

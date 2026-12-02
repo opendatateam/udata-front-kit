@@ -25,4 +25,4 @@ cypress/downloads
 .vscode/settings.json
 
 # FIXME: tmp justice stuff
-justice*
+justice*.*
