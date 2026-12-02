@@ -70,5 +70,9 @@ export const vizComponents: Record<string, VizEntry> = {
         { column: 'delai_refere', label: 'Référé' }
       ]
     }
+  },
+  'affaires-tribunaux-judiciaires': {
+    component: CaseFlows,
+    props: { jurisdiction: 'des tribunaux judiciaires et de proximité' }
   }
 }
