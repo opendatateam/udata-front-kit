@@ -5,8 +5,7 @@ site_id: justice
 datagouvfr:
   # data.gouv.fr base URL
   base_url: https://demo.data.gouv.fr
-  # oauth settings — TODO: borrowed from ecospheres, register a dedicated client
-  oauth_client_id: 6ae2255fc8f9fa6f88af573f
+  oauth_client_id: 6b0ffa40f5ad814df6920a63
   tabular_api_url: https://tabular-api.preprod.data.gouv.fr
 
 # UI customizations
@@ -219,12 +218,14 @@ justice:
           dataset: activite-des-conseils-de-prudhommes
           resource: 84dcad63-7515-4275-8e50-280df2733583
           viz: affaires-conseils-de-prudhommes
-        - title: 'Délai moyen en mois de procédure des affaires par année'
+        - title: "Délai moyen en mois de procédure des affaires par année aux conseils de prud'hommes"
           dataset: activite-des-conseils-de-prudhommes
           resource: 42411a41-a200-491f-88eb-4109791685ee
-        - title: 'Délai moyen en mois de procédure des affaires par année'
+          viz: delais-conseils-de-prudhommes
+        - title: 'Délai moyen en mois de procédure des affaires civiles par année aux tribunaux judiciaires et de proximité'
           dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
           resource: 2cb8c1e5-fbf4-4c65-acb9-8e9862cf00a1
+          viz: delais-tribunaux-judiciaires
         - title: "Nombre d'affaires nouvelles et terminées par année"
           dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
           resource: a7c90a47-20d0-477b-9d29-6b50084bd136

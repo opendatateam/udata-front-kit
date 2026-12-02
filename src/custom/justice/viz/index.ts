@@ -10,6 +10,7 @@ const PrisonIndicators = defineAsyncComponent(
   () => import('./PrisonIndicators.vue')
 )
 const CaseFlows = defineAsyncComponent(() => import('./CaseFlows.vue'))
+const CaseDelays = defineAsyncComponent(() => import('./CaseDelays.vue'))
 
 // thématique source viz, referenced by a source's `viz` key in the justice config
 export const vizComponents: Record<string, VizEntry> = {
@@ -46,5 +47,28 @@ export const vizComponents: Record<string, VizEntry> = {
   'affaires-conseils-de-prudhommes': {
     component: CaseFlows,
     props: { jurisdiction: 'des conseils de prud’hommes' }
+  },
+  'delais-conseils-de-prudhommes': {
+    component: CaseDelays,
+    props: {
+      jurisdiction: 'des conseils de prud’hommes',
+      columns: [
+        { column: 'delai_total', label: 'Ensemble des affaires' },
+        { column: 'delai_fond', label: 'Affaires au fond' },
+        // FIXME: meaning of `delai_defere` to confirm with the producer
+        { column: 'delai_defere', label: 'Déféré' }
+      ]
+    }
+  },
+  'delais-tribunaux-judiciaires': {
+    component: CaseDelays,
+    props: {
+      jurisdiction: 'des tribunaux judiciaires et de proximité',
+      columns: [
+        { column: 'delai_total', label: 'Ensemble des affaires' },
+        { column: 'delai_fond', label: 'Affaires au fond' },
+        { column: 'delai_refere', label: 'Référé' }
+      ]
+    }
   }
 }
