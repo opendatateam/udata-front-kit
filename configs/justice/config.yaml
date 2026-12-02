@@ -203,12 +203,7 @@ justice:
       title: 'Chiffres clés de la Justice'
       # TODO: placeholder
       description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
-      sources:
-        - title: 'Données budgétaires du ministère (Mds €)'
-        - title: 'Budget de la Justice par habitant (€)'
-        - title: 'Recettes pour les finances publiques (M €)'
-        - title: 'Taux de recouvrement des amendes (%)'
-        - title: 'Effectifs réels par métiers (nombre ETPT)'
+      sources: []
     - slug: delais-de-jugement
       title: 'Combien de temps faut-il pour être jugé ?'
       # TODO: placeholder
@@ -234,22 +229,6 @@ justice:
           dataset: activite-civile-des-cours-dappel-fond
           resource: 73260034-41ff-49a9-9ae1-db48a64b73b9
           viz: affaires-cours-d-appel
-        - title: 'Stocks en 1ère instance (nombre)'
-        - title: 'Stocks en appel (nombre)'
-        - title: 'Tribunal des affaires économiques en stocks (nombre)'
-        - title: 'Tribunaux de commerce en stocks (nombre)'
-        - title: 'Délais de jugement en première instance'
-        - title: 'Délais de jugement en appel'
-        - title: 'Tribunal des affaires économiques et délais (mois)'
-        - title: 'Tribunaux de commerce et délais (mois)'
-        - title: 'Affaires nouvelles et terminées'
-        - title: "Taux d'appel (%)"
-        - title: "Stocks de dossiers en cours d'enquête dans les parquets (volumes)"
-        - title: "Stocks d'affaires en attente de jugement - Correctionnel (volumes)"
-        - title: "Flux et stocks en attente de jugement (nombre d'affaires criminelles)"
-        - title: 'Délais moyens de jugement (mois)'
-        - title: 'Délais moyens de jugement : contentieux prioritaires (mois)'
-        - title: 'Instruction — Activité - durée'
     - slug: affaires-penales
       title: 'Que devient une affaire pénale, de la plainte à la peine ?'
       # TODO: placeholder
@@ -259,9 +238,6 @@ justice:
           dataset: condamnations-selon-la-nature-de-la-peine-principale
           resource: 849da263-c504-4e68-aca0-5af5721af9aa
           viz: condamnations-par-nature-de-peine
-        - title: "Quantum moyen d'emprisonnement ferme (mois) (délictuel et criminel)"
-        - title: "Quantum moyen d'emprisonnement ferme : contentieux prioritaires (mois)"
-        - title: 'Affaires reçues par les parquets, taux de réponse pénale'
     - slug: victimes
       title: 'Comment la justice protège-t-elle les victimes ?'
       # TODO: placeholder
@@ -275,25 +251,11 @@ justice:
           dataset: ordonnances-de-protection-dans-le-cadre-de-violences-intrafamiliales
           resource: 4d6e37a0-b81a-44ab-b1a0-e305ce6843d3
           viz: ordonnances-de-protection-demandes
-        - title: 'Ordonnances de protection (volumes)'
-        - title: 'Volume de dossiers indemnisés'
-        - title: "Montants alloués aux victimes d'infraction"
-        - title: 'Aide juridictionnelle — missions rétribuées (nombre) et montant total (M€)'
-        - title: 'Aide juridictionnelle — part des demandes en ligne et en papier (%)'
     - slug: mineurs
       title: 'Comment la justice prend-elle en charge les mineurs ?'
       # TODO: placeholder
       description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
-      sources:
-        - title: 'Mineurs détenus - établissements / quartiers pour mineurs (nombre)'
-        - title: 'Mineurs condamnés (nombre)'
-        - title: 'Jeunes suivis au pénal en milieu ouvert (nombre)'
-        - title: 'Jeunes majeurs suivis au pénal (nombre et %)'
-        - title: 'Délai moyen de prise en charge après sanction (jours)'
-        - title: "Mesures d'assistance éducative (nombre)"
-        - title: 'Mineurs protégés (nombre)'
-        - title: 'Mesures nouvelles et mesures clôturées (nombre)'
-        - title: 'Mineurs en danger, assistance éducative'
+      sources: []
     - slug: prison
       title: 'Combien de personnes sont en prison, et dans quelles conditions ?'
       # TODO: placeholder
@@ -312,12 +274,6 @@ justice:
           dataset: statistiques-de-ladministration-penitentiaire-milieu-ferme
           resource: 7995b1d1-09d1-444b-a79d-667e4ab1fd2e
           viz: etablissements-penitentiaires
-        - title: 'Personnes écrouées détenues (nombre)'
-        - title: "Densité carcérale en maisons et quartiers maison d'arrêt (%)"
-        - title: 'Répartition de la population pénale par publics (%)'
-        - title: 'Places de prison nettes livrées (nombre)'
-        - title: 'Personnes condamnées écrouées — cinq principales infractions (nombre)'
-        - title: 'Densité carcérale'
     - slug: recidive
       title: 'Comment prépare-t-on la sortie et prévient-on la récidive ?'
       # TODO: placeholder
@@ -327,12 +283,8 @@ justice:
           dataset: evolution-du-taux-de-recidivistes-legaux-et-de-reiterants
           resource: a7010e76-b8ea-4312-8777-ffba3f61ac2f
           viz: recidivistes-et-reiterants
-        - title: 'Personnes suivies en milieu ouvert (nombre)'
-        - title: 'Aménagements de peine'
-        - title: 'Récidive des condamnés et des sortants de prison'
     - slug: stupefiants-et-violences
       title: 'Quelle réponse judiciaire aux trafics de stupéfiants et aux violences ?'
       # TODO: placeholder
       description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
-      sources:
-        - title: 'Déclinaison annuelle VIF violences sur mineurs stupéfiants (usage, trafic, mixte)'
+      sources: []
