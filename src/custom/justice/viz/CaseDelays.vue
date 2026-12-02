@@ -5,6 +5,7 @@ import ChartState from '@/custom/justice/components/ChartState.vue'
 import TimeSeriesChart from '@/custom/justice/components/TimeSeriesChart.vue'
 import {
   BLUE,
+  ORANGE,
   PURPLE,
   RED,
   type ChartSeries
@@ -17,7 +18,14 @@ import {
   type TabularRow
 } from '@/custom/justice/utils/tabular'
 
-const COLORS = [BLUE, PURPLE, RED]
+// a measure keeps its color whichever jurisdiction shows it
+const ALL_COLUMNS = [
+  { column: 'delai_total', label: 'Ensemble des affaires', color: BLUE },
+  { column: 'delai_fond', label: 'Affaires au fond', color: PURPLE },
+  { column: 'delai_refere', label: 'Référé', color: RED },
+  // FIXME: meaning of `delai_defere` to confirm with the producer
+  { column: 'delai_defere', label: 'Déféré', color: ORANGE }
+]
 
 // shared by the jurisdictions publishing `annee;delai_total;delai_fond;delai_…`
 const props = defineProps<{
@@ -25,8 +33,12 @@ const props = defineProps<{
   // jurisdiction name, for the accessible label
   jurisdiction: string
   // one line per column, in that order
-  columns: { column: string; label: string }[]
+  columns: string[]
 }>()
+
+const COLUMNS = props.columns
+  .map((column) => ALL_COLUMNS.find((item) => item.column === column))
+  .filter((item) => item !== undefined)
 
 const rows = ref<TabularRow[]>([])
 
@@ -34,9 +46,9 @@ const years = computed(() => yearsOf(rows.value, 'annee'))
 
 // one row per year, one column per measure
 const series = computed<ChartSeries[]>(() =>
-  props.columns.map(({ column, label }, index) => ({
+  COLUMNS.map(({ column, label, color }) => ({
     label,
-    color: COLORS[index % COLORS.length],
+    color,
     kind: 'line',
     data: years.value.map((year) =>
       asNumber(rows.value.find((row) => Number(row.annee) === year)?.[column])

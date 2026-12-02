@@ -1,5 +1,6 @@
 import { defineAsyncComponent, type Component } from 'vue'
 
+// a shared component owns its series (label, color…) and props only pick them by column
 export type VizEntry = {
   component: Component
   // extra props, for components shared by several sources
@@ -52,23 +53,14 @@ export const vizComponents: Record<string, VizEntry> = {
     component: CaseDelays,
     props: {
       jurisdiction: 'des conseils de prud’hommes',
-      columns: [
-        { column: 'delai_total', label: 'Ensemble des affaires' },
-        { column: 'delai_fond', label: 'Affaires au fond' },
-        // FIXME: meaning of `delai_defere` to confirm with the producer
-        { column: 'delai_defere', label: 'Déféré' }
-      ]
+      columns: ['delai_total', 'delai_fond', 'delai_defere']
     }
   },
   'delais-tribunaux-judiciaires': {
     component: CaseDelays,
     props: {
       jurisdiction: 'des tribunaux judiciaires et de proximité',
-      columns: [
-        { column: 'delai_total', label: 'Ensemble des affaires' },
-        { column: 'delai_fond', label: 'Affaires au fond' },
-        { column: 'delai_refere', label: 'Référé' }
-      ]
+      columns: ['delai_total', 'delai_fond', 'delai_refere']
     }
   },
   'affaires-tribunaux-judiciaires': {
