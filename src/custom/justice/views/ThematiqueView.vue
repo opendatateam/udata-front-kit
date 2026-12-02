@@ -51,8 +51,9 @@ useMeta({
             :source-id="`sources-${thematique.slug}-${index}`"
           >
             <component
-              :is="vizComponents[source.viz]"
+              :is="vizComponents[source.viz].component"
               v-if="source.viz && source.resource && vizComponents[source.viz]"
+              v-bind="vizComponents[source.viz].props"
               :resource-id="source.resource"
             />
             <p v-else class="fr-text--sm fr-mb-0">Visualisation à venir.</p>

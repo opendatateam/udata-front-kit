@@ -302,6 +302,12 @@ justice:
         - title: "Indicateurs annuels de l'administration pénitentiaire : milieu fermé"
           dataset: statistiques-de-ladministration-penitentiaire-milieu-ferme
           resource: 7995b1d1-09d1-444b-a79d-667e4ab1fd2e
+          viz: indicateurs-penitentiaires
+        # not in the Grist export: second viz on the same resource
+        - title: 'Établissements pénitentiaires'
+          dataset: statistiques-de-ladministration-penitentiaire-milieu-ferme
+          resource: 7995b1d1-09d1-444b-a79d-667e4ab1fd2e
+          viz: etablissements-penitentiaires
         - title: 'Personnes écrouées détenues (nombre)'
         - title: "Densité carcérale en maisons et quartiers maison d'arrêt (%)"
         - title: 'Répartition de la population pénale par publics (%)'

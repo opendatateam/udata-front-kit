@@ -1,20 +1,45 @@
 import { defineAsyncComponent, type Component } from 'vue'
 
+export type VizEntry = {
+  component: Component
+  // extra props, for components shared by several sources
+  props?: Record<string, unknown>
+}
+
+const PrisonIndicators = defineAsyncComponent(
+  () => import('./PrisonIndicators.vue')
+)
+
 // thématique source viz, referenced by a source's `viz` key in the justice config
-export const vizComponents: Record<string, Component> = {
-  'condamnations-par-nature-de-peine': defineAsyncComponent(
-    () => import('./ConvictionsBySentenceType.vue')
-  ),
-  'recidivistes-et-reiterants': defineAsyncComponent(
-    () => import('./RecidivismRates.vue')
-  ),
-  'ordonnances-de-protection-par-issue': defineAsyncComponent(
-    () => import('./ProtectionOrderOutcomes.vue')
-  ),
-  'ordonnances-de-protection-demandes': defineAsyncComponent(
-    () => import('./ProtectionOrderRequests.vue')
-  ),
-  'personnes-ecrouees-par-situation': defineAsyncComponent(
-    () => import('./PrisonersBySituation.vue')
-  )
+export const vizComponents: Record<string, VizEntry> = {
+  'condamnations-par-nature-de-peine': {
+    component: defineAsyncComponent(
+      () => import('./ConvictionsBySentenceType.vue')
+    )
+  },
+  'recidivistes-et-reiterants': {
+    component: defineAsyncComponent(() => import('./RecidivismRates.vue'))
+  },
+  'ordonnances-de-protection-par-issue': {
+    component: defineAsyncComponent(
+      () => import('./ProtectionOrderOutcomes.vue')
+    )
+  },
+  'ordonnances-de-protection-demandes': {
+    component: defineAsyncComponent(
+      () => import('./ProtectionOrderRequests.vue')
+    )
+  },
+  'personnes-ecrouees-par-situation': {
+    component: defineAsyncComponent(() => import('./PrisonersBySituation.vue'))
+  },
+  // personnes détenues is left out: the personnes écrouées chart already shows it
+  'indicateurs-penitentiaires': {
+    component: PrisonIndicators,
+    props: { indicators: ['places_operationnelles', 'densite_carcerale'] }
+  },
+  'etablissements-penitentiaires': {
+    component: PrisonIndicators,
+    props: { indicators: ['etablissements_penitenciaires'] }
+  }
 }
