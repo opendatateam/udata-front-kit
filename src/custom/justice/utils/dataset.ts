@@ -1,7 +1,5 @@
 import type { DatasetV2WithFullObject } from '@datagouv/components-next'
 
-import type { SingleResourceResponse } from '@/model/resource'
-import DatasetsAPI from '@/services/api/resources/DatasetsAPI'
 import { useDatasetStore } from '@/store/DatasetStore'
 
 // mock sample dataset, shared by all source blocks for now
@@ -25,16 +23,4 @@ export function loadDataset(
     pending.set(datasetId, promise)
   }
   return promise
-}
-
-const datasetsApiv2 = new DatasetsAPI({ version: 2 })
-
-export async function fetchResource(
-  resourceId: string
-): Promise<SingleResourceResponse> {
-  return await datasetsApiv2.getResource(resourceId, {
-    toasted: false,
-    // authenticated: the resource's dataset may still be private
-    authenticated: true
-  })
 }

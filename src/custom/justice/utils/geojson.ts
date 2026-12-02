@@ -1,6 +1,6 @@
 import type { Feature, MultiPolygon, Polygon } from 'geojson'
 
-import { fetchResource } from '@/custom/justice/utils/dataset'
+import { useDatasetStore } from '@/store/DatasetStore'
 
 export type MapGeometry = Polygon | MultiPolygon
 
@@ -14,7 +14,11 @@ type LngLatBounds = [[number, number], [number, number]]
 export async function fetchResourceGeoJson(
   resourceId: string
 ): Promise<MapFeature[]> {
-  const meta = await fetchResource(resourceId)
+  const meta = await useDatasetStore().loadResource(resourceId, {
+    toasted: false,
+    // authenticated: the resource's dataset may still be private
+    authenticated: true
+  })
   const fileUrl = meta.resource?.url
   if (!fileUrl) throw new Error('GeoJSON URL missing')
   const fileResponse = await fetch(fileUrl)

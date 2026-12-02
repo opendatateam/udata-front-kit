@@ -6,7 +6,8 @@ import {
 } from '@datagouv/components-next'
 import { computed, onMounted, ref } from 'vue'
 
-import { fetchResource, loadDataset } from '@/custom/justice/utils/dataset'
+import { loadDataset } from '@/custom/justice/utils/dataset'
+import { useDatasetStore } from '@/store/DatasetStore'
 import { fromMarkdown } from '@/utils'
 import { Tab } from '@/utils/tabs'
 
@@ -46,7 +47,12 @@ const datasetForCard = computed((): DatasetV2 | null => {
 onMounted(async () => {
   // without an explicit source text, falls back to the resource's own description
   if (!props.source && props.resourceId) {
-    fetchResource(props.resourceId)
+    useDatasetStore()
+      .loadResource(props.resourceId, {
+        toasted: false,
+        // authenticated: the resource's dataset may still be private
+        authenticated: true
+      })
       .then((meta) => {
         resourceDescription.value = meta.resource?.description ?? null
       })

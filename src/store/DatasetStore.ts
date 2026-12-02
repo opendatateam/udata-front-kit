@@ -1,7 +1,8 @@
 import type { DatasetV2WithFullObject } from '@datagouv/components-next'
 import { defineStore } from 'pinia'
 
-import type { BaseParams } from '@/model/api'
+import type { BaseParams, CustomParams } from '@/model/api'
+import type { SingleResourceResponse } from '@/model/resource'
 import DatasetsAPI from '@/services/api/resources/DatasetsAPI'
 
 const datasetsApiv2 = new DatasetsAPI({ version: 2 })
@@ -30,6 +31,13 @@ export const useDatasetStore = defineStore('datasetFull', {
       })) as DatasetV2WithFullObject
       this.datasets.push(dataset)
       return dataset
+    },
+    // not kept in the store
+    async loadResource(
+      resourceId: string,
+      params?: CustomParams
+    ): Promise<SingleResourceResponse> {
+      return await datasetsApiv2.getResource(resourceId, params)
     }
   }
 })
