@@ -10,6 +10,8 @@ import {
   type ChartSeries
 } from '@/custom/justice/utils/chartTheme'
 
+type ValueFormat = 'integer' | 'month' | 'percent'
+
 const props = withDefaults(
   defineProps<{
     labels: string[]
@@ -19,39 +21,48 @@ const props = withDefaults(
     height?: number
     stacked?: boolean
     // percent: values are already percentages (21.4 → 21,4 %)
-    valueFormat?: 'integer' | 'month' | 'percent'
+    valueFormat?: ValueFormat
     xEvery?: number
     stackTotal?: boolean
+    // right axis, used by series with `axis: 'right'`
+    rightTitle?: string
+    rightFormat?: ValueFormat
   }>(),
   {
     height: 360,
     stacked: false,
     valueFormat: 'integer',
     xEvery: 0,
-    stackTotal: false
+    stackTotal: false,
+    rightTitle: undefined,
+    rightFormat: 'integer'
   }
 )
 
 const canvas = ref<HTMLCanvasElement | null>(null)
 let chart: Chart | null = null
 
-function formatValue(value: number): string {
-  if (props.valueFormat === 'month')
-    return `${decimalFormat.format(value)} mois`
-  if (props.valueFormat === 'percent') return `${decimalFormat.format(value)} %`
+function formatValue(value: number, format: ValueFormat): string {
+  if (format === 'month') return `${decimalFormat.format(value)} mois`
+  if (format === 'percent') return `${decimalFormat.format(value)} %`
   return integerFormat.format(value)
 }
 
-function formatTick(value: number): string {
-  if (props.valueFormat === 'month') return decimalFormat.format(value)
-  if (props.valueFormat === 'percent') return `${integerFormat.format(value)} %`
+function formatTick(value: number, format: ValueFormat): string {
+  if (format === 'month') return decimalFormat.format(value)
+  if (format === 'percent') return `${integerFormat.format(value)} %`
   return compactFormat.format(value)
+}
+
+function formatOf(item: ChartSeries | undefined): ValueFormat {
+  return item?.axis === 'right' ? props.rightFormat : props.valueFormat
 }
 
 function render() {
   if (!canvas.value || props.labels.length === 0 || props.series.length === 0) {
     return
   }
+  const hasRightAxis = props.series.some((item) => item.axis === 'right')
   const mixed =
     props.series.some((item) => item.kind === 'line') &&
     props.series.some((item) => (item.kind ?? 'bar') === 'bar')
@@ -69,6 +80,7 @@ function render() {
               borderColor: item.color,
               backgroundColor: item.color,
               tension: 0.2,
+              yAxisID: item.axis === 'right' ? 'right' : 'y',
               order: mixed ? 1 : 0
             }
           : {
@@ -78,6 +90,7 @@ function render() {
               backgroundColor: item.color,
               borderWidth: 0,
               stack: props.stacked ? 'values' : undefined,
+              yAxisID: item.axis === 'right' ? 'right' : 'y',
               order: mixed ? 2 : 0
             }
       )
@@ -101,7 +114,8 @@ function render() {
             label: (item) => {
               if (item.raw == null)
                 return `${item.dataset.label} : non renseigné`
-              return `${item.dataset.label} : ${formatValue(Number(item.raw))}`
+              const format = formatOf(props.series[item.datasetIndex])
+              return `${item.dataset.label} : ${formatValue(Number(item.raw), format)}`
             },
             footer: props.stackTotal
               ? (items) => {
@@ -142,9 +156,29 @@ function render() {
           },
           ticks: {
             font: { family: FONT },
-            callback: (value) => formatTick(Number(value))
+            callback: (value) => formatTick(Number(value), props.valueFormat)
           }
-        }
+        },
+        ...(hasRightAxis
+          ? {
+              right: {
+                position: 'right' as const,
+                beginAtZero: true,
+                suggestedMax: props.rightFormat === 'percent' ? 100 : undefined,
+                grid: { drawOnChartArea: false },
+                title: {
+                  display: Boolean(props.rightTitle),
+                  text: props.rightTitle,
+                  font: { family: FONT }
+                },
+                ticks: {
+                  font: { family: FONT },
+                  callback: (value: string | number) =>
+                    formatTick(Number(value), props.rightFormat)
+                }
+              }
+            }
+          : {})
       }
     }
   }

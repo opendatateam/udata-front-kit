@@ -41,6 +41,8 @@ export type ChartSeries = {
   data: (number | null)[]
   color: string
   kind?: 'bar' | 'line'
+  // plots the series against the chart's right axis (`rightTitle`, `rightFormat`)
+  axis?: 'right'
 }
 
 export type PieSlice = {

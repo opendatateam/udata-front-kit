@@ -10,5 +10,8 @@ export const vizComponents: Record<string, Component> = {
   ),
   'ordonnances-de-protection-par-issue': defineAsyncComponent(
     () => import('./ProtectionOrderOutcomes.vue')
+  ),
+  'ordonnances-de-protection-demandes': defineAsyncComponent(
+    () => import('./ProtectionOrderRequests.vue')
   )
 }

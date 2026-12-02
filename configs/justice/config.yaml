@@ -270,6 +270,7 @@ justice:
         - title: "Nombre d'affaires nouvelles, terminées et taux d'acceptation"
           dataset: ordonnances-de-protection-dans-le-cadre-de-violences-intrafamiliales
           resource: 4d6e37a0-b81a-44ab-b1a0-e305ce6843d3
+          viz: ordonnances-de-protection-demandes
         - title: 'Ordonnances de protection (volumes)'
         - title: 'Volume de dossiers indemnisés'
         - title: "Montants alloués aux victimes d'infraction"
