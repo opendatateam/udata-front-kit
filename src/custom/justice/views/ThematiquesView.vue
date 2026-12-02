@@ -1,8 +1,12 @@
 <script lang="ts" setup>
-import { justiceConf } from '@/custom/justice/model/config'
+import { justiceConf, type ThematiqueConf } from '@/custom/justice/model/config'
 import { useCanonicalUrl, useMeta } from '@/utils/seo'
 
 const links = [{ to: '/', text: 'Accueil' }, { text: 'Thématiques' }]
+
+// counts the cards showing an actual chart, not the "à venir" placeholders
+const vizCount = (thematique: ThematiqueConf) =>
+  thematique.sources.filter((source) => source.viz && source.resource).length
 
 useMeta({
   description: () => 'Explorer les données de la justice par thématique.',
@@ -25,9 +29,20 @@ useMeta({
         <DsfrTile
           :title="thematique.title"
           :description="thematique.description ?? undefined"
-          :details="`${thematique.sources.length} visualisations`"
           :to="{ name: 'thematique', params: { slug: thematique.slug } }"
-        />
+        >
+          <template #start-details>
+            <DsfrBadge
+              v-if="vizCount(thematique) > 0"
+              type="info"
+              small
+              no-icon
+              :label="`${vizCount(thematique)} visualisation${vizCount(thematique) > 1 ? 's' : ''}`"
+            />
+            <!-- plain DSFR badge: DsfrBadge always adds a type, so it can't be neutral grey -->
+            <p v-else class="fr-badge fr-badge--sm">À venir</p>
+          </template>
+        </DsfrTile>
       </li>
     </ul>
   </div>
