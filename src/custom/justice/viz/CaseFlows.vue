@@ -20,11 +20,13 @@ const props = defineProps<{
   resourceId: string
   // jurisdiction name, for the accessible label
   jurisdiction: string
+  // first year shown, all years when omitted
+  fromYear?: number
 }>()
 
 const rows = ref<TabularRow[]>([])
 
-const years = computed(() => yearsOf(rows.value, 'annee'))
+const years = computed(() => yearsOf(rows.value, 'annee', props.fromYear))
 
 // one row per year, one column per measure
 const valuesOf = (column: string) =>
@@ -59,7 +61,7 @@ const { loading, error } = useSectionLoader(async () => {
     v-else
     :labels="years.map(String)"
     :series="series"
-    :x-every="5"
+    :x-every="years.length > 10 ? 5 : 0"
     y-title="Nombre d'affaires"
     :accessible-label="`Histogramme des affaires nouvelles et terminées ${jurisdiction}, de ${years[0]} à ${years[years.length - 1]}`"
     :height="420"
