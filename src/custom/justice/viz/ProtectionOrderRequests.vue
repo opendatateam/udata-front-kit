@@ -47,7 +47,7 @@ const series = computed<ChartSeries[]>(() => [
     label: 'Taux d’acceptation',
     color: RED,
     kind: 'line',
-    axis: 'right',
+    panel: 'lower',
     data: valuesOf('taux_acception')
   }
 ])
@@ -63,8 +63,8 @@ const { loading, error } = useSectionLoader(async () => {
       :labels="years.map(String)"
       :series="series"
       y-title="Nombre d'affaires"
-      right-title="Taux d'acceptation"
-      right-format="percent"
+      lower-title="Taux d'acceptation"
+      lower-format="percent"
       :accessible-label="`Histogramme des demandes d'ordonnance de protection nouvelles et terminées, et courbe du taux d'acceptation, de ${years[0]} à ${years[years.length - 1]}`"
       :height="420"
     />

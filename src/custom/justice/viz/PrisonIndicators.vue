@@ -12,7 +12,7 @@ import {
   type TabularRow
 } from '@/custom/justice/utils/tabular'
 
-// counts are bars on the left axis, percentages are lines on the right axis
+// counts are bars in the main panel, percentages are lines in a lower panel
 const ALL_INDICATORS = [
   {
     column: 'places_operationnelles',
@@ -24,7 +24,6 @@ const ALL_INDICATORS = [
   {
     column: 'densite_carcerale',
     label: 'Densité carcérale',
-    axisTitle: 'Personnes détenues pour 100 places',
     percent: true,
     color: RED
   },
@@ -48,7 +47,8 @@ const INDICATORS = props.indicators
   .filter((item) => item !== undefined)
 
 const leftTitle = INDICATORS.find((item) => !item.percent)?.axisTitle ?? ''
-const rightTitle = INDICATORS.find((item) => item.percent)?.axisTitle
+// short: the lower panel is too low for a long vertical title
+const lowerTitle = INDICATORS.find((item) => item.percent)?.label
 
 // figures are yearly from 2009 (2000 and 2005 before), same range as the personnes écrouées chart
 const FIRST_YEAR = 2009
@@ -63,7 +63,7 @@ const series = computed<ChartSeries[]>(() =>
     label: item.label,
     color: item.color,
     kind: item.percent ? 'line' : 'bar',
-    axis: item.percent ? 'right' : undefined,
+    panel: item.percent ? 'lower' : undefined,
     data: years.value.map((year) =>
       asNumber(
         rows.value.find((row) => String(row.date).startsWith(String(year)))?.[
@@ -88,8 +88,8 @@ const { loading, error } = useSectionLoader(async () => {
       :labels="years.map(String)"
       :series="series"
       :y-title="leftTitle"
-      :right-title="rightTitle"
-      right-format="percent"
+      :lower-title="lowerTitle"
+      lower-format="percent"
       :accessible-label="`Histogramme ${INDICATORS.map((item) => item.label.toLowerCase()).join(' et ')} au 1er janvier, de ${years[0]} à ${years[years.length - 1]}`"
       :height="420"
     />

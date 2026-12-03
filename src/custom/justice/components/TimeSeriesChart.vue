@@ -24,9 +24,9 @@ const props = withDefaults(
     valueFormat?: ValueFormat
     xEvery?: number
     stackTotal?: boolean
-    // right axis, used by series with `axis: 'right'`
-    rightTitle?: string
-    rightFormat?: ValueFormat
+    // lower panel, used by series with `panel: 'lower'`
+    lowerTitle?: string
+    lowerFormat?: ValueFormat
   }>(),
   {
     height: 360,
@@ -34,8 +34,8 @@ const props = withDefaults(
     valueFormat: 'integer',
     xEvery: 0,
     stackTotal: false,
-    rightTitle: undefined,
-    rightFormat: 'integer'
+    lowerTitle: undefined,
+    lowerFormat: 'integer'
   }
 )
 
@@ -55,14 +55,14 @@ function formatTick(value: number, format: ValueFormat): string {
 }
 
 function formatOf(item: ChartSeries | undefined): ValueFormat {
-  return item?.axis === 'right' ? props.rightFormat : props.valueFormat
+  return item?.panel === 'lower' ? props.lowerFormat : props.valueFormat
 }
 
 function render() {
   if (!canvas.value || props.labels.length === 0 || props.series.length === 0) {
     return
   }
-  const hasRightAxis = props.series.some((item) => item.axis === 'right')
+  const hasLowerPanel = props.series.some((item) => item.panel === 'lower')
   const mixed =
     props.series.some((item) => item.kind === 'line') &&
     props.series.some((item) => (item.kind ?? 'bar') === 'bar')
@@ -80,7 +80,7 @@ function render() {
               borderColor: item.color,
               backgroundColor: item.color,
               tension: 0.2,
-              yAxisID: item.axis === 'right' ? 'right' : 'y',
+              yAxisID: item.panel === 'lower' ? 'lower' : 'y',
               order: mixed ? 1 : 0
             }
           : {
@@ -90,7 +90,7 @@ function render() {
               backgroundColor: item.color,
               borderWidth: 0,
               stack: props.stacked ? 'values' : undefined,
-              yAxisID: item.axis === 'right' ? 'right' : 'y',
+              yAxisID: item.panel === 'lower' ? 'lower' : 'y',
               order: mixed ? 2 : 0
             }
       )
@@ -106,16 +106,7 @@ function render() {
             boxWidth: 12,
             boxHeight: 12,
             font: { family: FONT },
-            sort: (a, b) => (a.datasetIndex ?? 0) - (b.datasetIndex ?? 0),
-            // tells which axis a right-axis series is read against
-            generateLabels: (instance) =>
-              Chart.defaults.plugins.legend.labels
-                .generateLabels(instance)
-                .map((label) =>
-                  props.series[label.datasetIndex ?? -1]?.axis === 'right'
-                    ? { ...label, text: `${label.text} (axe de droite)` }
-                    : label
-                )
+            sort: (a, b) => (a.datasetIndex ?? 0) - (b.datasetIndex ?? 0)
           }
         },
         tooltip: {
@@ -158,6 +149,10 @@ function render() {
         y: {
           stacked: props.stacked,
           beginAtZero: true,
+          // with a lower panel, both y-axes share the plot height (Chart.js stacked scales), main on top
+          ...(hasLowerPanel
+            ? { stack: 'panels', stackWeight: 2, weight: 1 }
+            : {}),
           title: {
             display: true,
             text: props.yTitle,
@@ -168,22 +163,25 @@ function render() {
             callback: (value) => formatTick(Number(value), props.valueFormat)
           }
         },
-        ...(hasRightAxis
+        ...(hasLowerPanel
           ? {
-              right: {
-                position: 'right' as const,
-                beginAtZero: true,
-                suggestedMax: props.rightFormat === 'percent' ? 100 : undefined,
-                grid: { drawOnChartArea: false },
+              lower: {
+                position: 'left' as const,
+                stack: 'panels',
+                stackWeight: 1,
+                weight: 0,
+                // pads half a tick at both ends, keeping labels off the panel edges
+                offset: true,
                 title: {
-                  display: Boolean(props.rightTitle),
-                  text: props.rightTitle,
+                  display: Boolean(props.lowerTitle),
+                  text: props.lowerTitle,
                   font: { family: FONT }
                 },
                 ticks: {
+                  maxTicksLimit: 4,
                   font: { family: FONT },
                   callback: (value: string | number) =>
-                    formatTick(Number(value), props.rightFormat)
+                    formatTick(Number(value), props.lowerFormat)
                 }
               }
             }
