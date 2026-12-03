@@ -53,5 +53,5 @@ const navItems = computed(() => {
 </script>
 
 <template>
-  <DsfrNavigation id="main-nav" :nav-items="navItems" />
+  <DsfrNavigation id="main-nav" tabindex="-1" :nav-items="navItems" />
 </template>

@@ -21,16 +21,6 @@ const userStore = useUserStore()
 const route = useRoute()
 const isNoticeClosed = ref(false)
 
-const skipLinks: SkipLinksProps['links'] = [
-  {
-    id: 'main-content',
-    text: 'Aller au contenu'
-  },
-  {
-    id: 'main-nav',
-    text: 'Aller au menu principal'
-  }
-]
 const liveInfos: Ref<InfoToAnnounce[] | undefined> = ref()
 
 const noticeContent = computed(() => {
@@ -43,6 +33,42 @@ const isLoggedIn = computed(() => userStore.$state.isLoggedIn)
 const hideHeaderSearch = computed(
   () => route.name === 'home' && !!config.website.header.search.hide_on_home
 )
+
+// on mobile, the header menu and search live in modals only opened by their header buttons
+// focus the button first so the modal returns focus to it when closing
+const openMobileModal = (buttonSelector: string) => (event: MouseEvent) => {
+  const button = document.querySelector<HTMLButtonElement>(buttonSelector)
+  if (button?.checkVisibility()) {
+    event.preventDefault()
+    button.focus()
+    button.click()
+  }
+}
+
+const skipLinks = computed<SkipLinksProps['links']>(() => [
+  {
+    id: 'main-content',
+    text: 'Aller au contenu'
+  },
+  {
+    id: 'main-nav',
+    text: 'Aller au menu principal',
+    onClick: openMobileModal('header #button-menu')
+  },
+  ...(config.website.header.search.display && !hideHeaderSearch.value
+    ? [
+        {
+          id: 'header-searchbar',
+          text: 'Aller à la recherche',
+          onClick: openMobileModal('header .fr-btn--search')
+        }
+      ]
+    : []),
+  {
+    id: 'footer',
+    text: 'Aller au pied de page'
+  }
+])
 
 const userName = computed(() => userStore.userName)
 const quickLinks = computed(() => {
@@ -144,17 +170,17 @@ provide(AccessibilityPropertiesKey, setAccessibilityProperties)
     v-if="!route.meta.fullscreen"
     :user-name="userName"
     :quick-links="quickLinks"
-    :custom-search="true"
     :hide-search="hideHeaderSearch"
   />
 
-  <main id="main-content" :class="siteID" role="main">
+  <main id="main-content" :class="siteID" role="main" tabindex="-1">
     <RouterView />
   </main>
 
   <DsfrFooter
     v-if="!route.meta.fullscreen"
     :class="[siteID, 'fr-mt-16w']"
+    tabindex="-1"
     :logo-text="rf_title"
     :operator-img-src="logo?.src"
     :operator-img-style="{

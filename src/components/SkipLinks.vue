@@ -3,7 +3,7 @@ interface SkipLinksProps {
   links: {
     id: string
     text: string
-    ref?: string
+    onClick?: (event: MouseEvent) => void
   }[]
 }
 
@@ -19,45 +19,30 @@ defineExpose({
 </script>
 
 <template>
-  <nav
-    ref="skipLinkList"
-    class="fr-container"
-    role="navigation"
-    aria-label="Accès rapides"
-    tabindex="-1"
-  >
-    <ul class="skiplinks__list" role="list">
-      <li v-for="(link, index) of links" :key="link.id">
-        <a v-if="index === 0" class="fr-link" :href="`#${link.id}`">{{
-          link.text
-        }}</a>
-        <a v-else class="fr-link" :href="`#${link.id}`">{{ link.text }}</a>
-      </li>
-    </ul>
-  </nav>
+  <div class="fr-skiplinks">
+    <nav
+      ref="skipLinkList"
+      class="fr-container"
+      role="navigation"
+      aria-label="Accès rapide"
+      tabindex="-1"
+    >
+      <ul class="fr-skiplinks__list" role="list">
+        <li v-for="link of links" :key="link.id">
+          <a class="fr-link" :href="`#${link.id}`" @click="link.onClick">{{
+            link.text
+          }}</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
 </template>
 
 <style scoped>
-.skiplinks__list {
-  padding: 6px;
-  position: fixed;
-  margin: 0;
-  top: -10rem;
-  left: 1rem;
-  display: flex;
-  flex-flow: row wrap;
-  gap: 1rem;
-  background-color: #fff;
-  z-index: 99999;
-}
-.skiplinks__list:focus-within:has(:focus-visible) {
-  top: 0;
-}
-
-/* fallback for unsupported :has() */
-@supports not selector(:has(a, b)) {
-  .skiplinks__list:focus-within {
-    top: 0;
-  }
+/* the nav gets focus on each page change, only show the links when one of them is keyboard focused */
+.fr-skiplinks:focus-within:not(:has(.fr-link:focus-visible)) {
+  opacity: 0;
+  position: absolute;
+  transform: translateY(-100%);
 }
 </style>
