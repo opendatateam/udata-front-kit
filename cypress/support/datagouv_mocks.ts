@@ -3,6 +3,8 @@ import type {
   DatasetV2WithFullObject
 } from '@datagouv/components-next'
 
+import { datasetFactory } from '@/fixtures/factories/datasets_factory'
+
 export const datagouvResponseBuilder = (data: object[]) => {
   return {
     data: data.slice(0, 20),
@@ -328,3 +330,23 @@ Cypress.Commands.add(
     cy.mockDatasetNetworks(dataset.id)
   }
 )
+
+// calls made by every site's home page, for tests that land there
+Cypress.Commands.add('mockHomePage', () => {
+  cy.mockMatomo()
+  cy.mockStaticDatagouv()
+  // some site home pages use Grist (eg culture), loosely mock records fetching
+  cy.mockGristRecords('*')
+  // some site home pages fetch topics (eg ecospheres)
+  cy.mockDatagouvObjectList('topics', [])
+  // some site home pages fetch tabular data, datasets by id and resources (eg justice)
+  cy.mockTabularRows('*')
+  cy.mockDatagouvObject('datasets', '[0-9a-f]{24}', datasetFactory.one())
+  cy.mockDatagouvObject('datasets/resources', '[^/]+', {
+    resource: { url: 'https://static.data.gouv.fr/resources/mock.geojson' }
+  })
+  cy.intercept('GET', 'https://static.data.gouv.fr/resources/mock.geojson', {
+    statusCode: 200,
+    body: { type: 'FeatureCollection', features: [] }
+  })
+})

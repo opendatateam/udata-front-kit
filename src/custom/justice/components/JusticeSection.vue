@@ -2,13 +2,17 @@
 withDefaults(
   defineProps<{
     title: string
-    description: string
+    description?: string | null
+    // 1 when the section is the page itself (thématique page)
+    level?: 1 | 2
     loading?: boolean
     error?: boolean
     loadingLabel?: string
     errorLabel?: string
   }>(),
   {
+    description: null,
+    level: 2,
     loading: false,
     error: false,
     loadingLabel: 'Préparation des graphiques…',
@@ -19,8 +23,10 @@ withDefaults(
 
 <template>
   <section>
-    <h2>{{ title }}</h2>
-    <p class="section-lead fr-text--lead">{{ description }}</p>
+    <component :is="`h${level}`" class="section-title">{{ title }}</component>
+    <p v-if="description" class="section-lead fr-text--lead">
+      {{ description }}
+    </p>
     <p v-if="loading">{{ loadingLabel }}</p>
     <p v-else-if="error">{{ errorLabel }}</p>
     <slot v-else />
@@ -28,7 +34,7 @@ withDefaults(
 </template>
 
 <style scoped>
-h2 {
+.section-title {
   text-wrap: balance;
 }
 

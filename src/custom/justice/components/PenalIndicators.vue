@@ -33,6 +33,7 @@ type Indicator = {
   id: string
   label: string
   explanation: string
+  resource: string
   value: number | null
   year: number | null
   rows: TabularRow[]
@@ -57,6 +58,7 @@ function buildIndicator(
   id: string,
   label: string,
   explanation: string,
+  resource: string,
   rows: TabularRow[],
   value: number | null
 ): Indicator {
@@ -64,6 +66,7 @@ function buildIndicator(
     id,
     label,
     explanation,
+    resource,
     value,
     year: latestYear(rows),
     rows,
@@ -97,6 +100,7 @@ const { loading, error } = useSectionLoader(async () => {
       'traitees',
       'Affaires traitées',
       'Total des affaires pénales traitées par les parquets.',
+      TRAITEES_RESOURCE,
       traitees,
       traiteesYear == null
         ? null
@@ -106,6 +110,7 @@ const { loading, error } = useSectionLoader(async () => {
       'classees',
       'Affaires classées sans poursuites',
       'Addition des classements pour infraction non poursuivable, défaut d’élucidation et inopportunité des poursuites.',
+      CLASSEES_RESOURCE,
       classees,
       classeesSum
     ),
@@ -113,6 +118,7 @@ const { loading, error } = useSectionLoader(async () => {
       'poursuivies',
       'Affaires pénales poursuivies',
       'Total des affaires pénales orientées vers une poursuite.',
+      POURSUITES_RESOURCE,
       poursuites,
       poursuitesYear == null
         ? null
@@ -141,6 +147,7 @@ const { loading, error } = useSectionLoader(async () => {
       >
         <VizCard
           :dataset-id="SAMPLE_DATASET_ID"
+          :resource-id="indicator.resource"
           :source-id="`sources-${indicator.id}`"
         >
           <p class="figure fr-mb-1w">
@@ -169,6 +176,7 @@ const { loading, error } = useSectionLoader(async () => {
       <div class="fr-col-12 fr-col-md-6">
         <VizCard
           :dataset-id="SAMPLE_DATASET_ID"
+          :resource-id="VICTIMES_RESOURCE"
           title="Les victimes selon le type d’infraction traitées par le parquet"
           source-id="sources-victimes"
           source="Effectifs de victimes traitées selon la nature de l’affaire."
@@ -183,6 +191,7 @@ const { loading, error } = useSectionLoader(async () => {
       <div class="fr-col-12 fr-col-md-6">
         <VizCard
           :dataset-id="SAMPLE_DATASET_ID"
+          :resource-id="JUGEES_RESOURCE"
           title="Les victimes selon le type d’infraction devant le tribunal"
           source-id="sources-jugees"
           source="Effectifs de victimes jugées selon la nature de l’affaire."

@@ -1,6 +1,6 @@
 import type { Feature, MultiPolygon, Polygon } from 'geojson'
 
-import config from '@/config'
+import { useDatasetStore } from '@/store/DatasetStore'
 
 export type MapGeometry = Polygon | MultiPolygon
 
@@ -14,10 +14,11 @@ type LngLatBounds = [[number, number], [number, number]]
 export async function fetchResourceGeoJson(
   resourceId: string
 ): Promise<MapFeature[]> {
-  const metaUrl = `${config.datagouvfr.base_url}/api/2/datasets/resources/${resourceId}/`
-  const metaResponse = await fetch(metaUrl)
-  if (!metaResponse.ok) throw new Error(`Resource API ${metaResponse.status}`)
-  const meta = (await metaResponse.json()) as { resource?: { url?: string } }
+  const meta = await useDatasetStore().loadResource(resourceId, {
+    toasted: false,
+    // authenticated: the resource's dataset may still be private
+    authenticated: true
+  })
   const fileUrl = meta.resource?.url
   if (!fileUrl) throw new Error('GeoJSON URL missing')
   const fileResponse = await fetch(fileUrl)

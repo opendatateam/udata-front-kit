@@ -56,9 +56,14 @@ const handleOpenInQgis = async () => {
   }
 }
 
+// authenticated: lets a logged-in user see private datasets they can read
 const datasetIdOrSlug = useRouteItem(
   (idOrSlug) =>
-    datasetStore.load(idOrSlug, { toasted: false, redirectNotFound: true }),
+    datasetStore.load(idOrSlug, {
+      toasted: false,
+      redirectNotFound: true,
+      authenticated: true
+    }),
   {
     onLoaded: (loaded) => {
       computeOgcInfo(loaded.id).catch((err) =>
@@ -67,7 +72,7 @@ const datasetIdOrSlug = useRouteItem(
       const parentId = getParentDatasetId(loaded)
       if (parentId) {
         datasetStore
-          .load(parentId, { toasted: false })
+          .load(parentId, { toasted: false, authenticated: true })
           .catch((err) => console.error('Failed to load parent dataset:', err))
       }
     },
@@ -181,7 +186,8 @@ useMeta({
     dataset.value?.title &&
     `${capitalize(labels.singular)} - ${dataset.value.title}`,
   description: () => dataset.value?.description,
-  canonicalUrl: () => dataset.value?.page
+  canonicalUrl: () => dataset.value?.page,
+  noIndex: () => dataset.value?.private
 })
 </script>
 

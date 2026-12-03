@@ -41,6 +41,8 @@ export type ChartSeries = {
   data: (number | null)[]
   color: string
   kind?: 'bar' | 'line'
+  // plots the series in a small panel below the main one (`lowerTitle`, `lowerFormat`)
+  panel?: 'lower'
 }
 
 export type PieSlice = {
