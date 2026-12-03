@@ -49,7 +49,7 @@ const doSearch = (q: string) => {
           <div class="big-search">
             <p class="fr-text--bold fr-mb-2v">Recherchez dans tout le site</p>
             <DsfrSearchBar
-              id="big-select-search"
+              id="big-searchbar"
               v-model="searchQuery"
               label="Recherchez dans tout le site"
               placeholder="Ex. GES, îlot de chaleur"

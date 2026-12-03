@@ -19,7 +19,7 @@ describe('Skip links', () => {
     const expected = [
       '#main-content',
       '#main-nav',
-      ...(hasHeaderSearch() ? ['#header-select-search'] : []),
+      ...(hasHeaderSearch() ? ['#header-searchbar'] : []),
       '#footer'
     ]
 

@@ -44,7 +44,7 @@ const { logo, title_image, description, beta, search } = header
     :service-description="description"
     :quick-links
     :show-search="search.display && !hideSearch"
-    searchbar-id="header-select-search"
+    searchbar-id="header-searchbar"
     :search-label="searchLabel"
     :placeholder="searchLabel"
     :home-label="`Retour à l'accueil du site - ${title}`"

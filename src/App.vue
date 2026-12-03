@@ -58,7 +58,7 @@ const skipLinks = computed<SkipLinksProps['links']>(() => [
   ...(config.website.header.search.display && !hideHeaderSearch.value
     ? [
         {
-          id: 'header-select-search',
+          id: 'header-searchbar',
           text: 'Aller à la recherche',
           onClick: openMobileModal('header .fr-btn--search')
         }
