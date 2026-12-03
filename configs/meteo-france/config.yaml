@@ -82,7 +82,7 @@ website:
     meta_description:
   footer:
     logo:
-      src: https://static.data.gouv.fr/avatars/81/6374003e904fad9ddac7436315fd15-100.png
+      src: /static/meteo-france/assets/meteo-france-logo.png
       width: 92px
       height: 92px
     phrase: 'Ce site est une déclinaison thématique de data.gouv.fr sur les données relatives à la météo et au climat réalisé en collaboration avec Météo-France.'
@@ -108,7 +108,7 @@ website:
   header:
     admin_shortcut: false
     logo:
-      src: https://static.data.gouv.fr/avatars/81/6374003e904fad9ddac7436315fd15-100.png
+      src: /static/meteo-france/assets/meteo-france-logo.png
       width: 60px
       height: 60px
     title_image:
