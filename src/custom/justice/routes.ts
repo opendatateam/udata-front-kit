@@ -1,6 +1,8 @@
 import { useGlobalSearchPageRoutes } from '@/router/utils'
 import type { RouteRecordRaw } from 'vue-router'
 
+import { findThematique } from './model/config'
+
 export const routes: RouteRecordRaw[] = [
   {
     path: '/',
@@ -9,6 +11,24 @@ export const routes: RouteRecordRaw[] = [
       title: 'Explorer les données de la justice'
     },
     component: async () => await import('./views/HomeView.vue')
+  },
+  {
+    path: '/thematiques',
+    name: 'thematiques',
+    meta: {
+      title: 'Thématiques'
+    },
+    component: async () => await import('./views/ThematiquesView.vue')
+  },
+  {
+    path: '/thematiques/:slug',
+    name: 'thematique',
+    component: async () => await import('./views/ThematiqueView.vue'),
+    beforeEnter: (to) => {
+      if (!findThematique(to.params.slug as string)) {
+        return { name: 'not_found' }
+      }
+    }
   },
   useGlobalSearchPageRoutes({
     pageKey: 'datasets'
