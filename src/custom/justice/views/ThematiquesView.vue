@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { justiceConf, type ThematiqueConf } from '@/custom/justice/model/config'
+import { stripFromMarkdown } from '@/utils'
 import { useCanonicalUrl, useMeta } from '@/utils/seo'
 
 const links = [{ to: '/', text: 'Accueil' }, { text: 'Thématiques' }]
@@ -7,6 +8,10 @@ const links = [{ to: '/', text: 'Accueil' }, { text: 'Thématiques' }]
 // counts the cards showing an actual chart, not the "à venir" placeholders
 const vizCount = (thematique: ThematiqueConf) =>
   thematique.sources.filter((source) => source.viz && source.resource).length
+
+// tiles show an excerpt, the full description is on the thématique page
+const excerpt = (description: string | null | undefined) =>
+  description ? stripFromMarkdown(description, 160) : undefined
 
 useMeta({
   description: () => 'Explorer les données de la justice par thématique.',
@@ -28,7 +33,7 @@ useMeta({
       >
         <DsfrTile
           :title="thematique.title"
-          :description="thematique.description ?? undefined"
+          :description="excerpt(thematique.description)"
           :to="{ name: 'thematique', params: { slug: thematique.slug } }"
         >
           <template #start-details>
