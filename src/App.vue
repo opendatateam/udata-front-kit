@@ -144,7 +144,6 @@ provide(AccessibilityPropertiesKey, setAccessibilityProperties)
     v-if="!route.meta.fullscreen"
     :user-name="userName"
     :quick-links="quickLinks"
-    :custom-search="true"
     :hide-search="hideHeaderSearch"
   />
 

@@ -55,7 +55,7 @@ describe('Home Page', () => {
 
   it('should be responsive', () => {
     // Test mobile viewport
-    cy.viewport(375, 667)
+    cy.viewport('iphone-se2')
     cy.get('header[role="banner"]').should('be.visible')
     cy.get('h1').should('be.visible')
 
