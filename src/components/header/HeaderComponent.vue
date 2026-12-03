@@ -34,6 +34,7 @@ const { logo, title_image, description, beta, search } = header
 </script>
 
 <template>
+  <!-- FIXME: upstream vue-dsfr bug, DsfrHeader moves focus to the close button when opening the mobile menu modal but not the search modal -->
   <DsfrHeader
     ref="headerRef"
     v-model="query"
@@ -43,7 +44,7 @@ const { logo, title_image, description, beta, search } = header
     :service-description="description"
     :quick-links
     :show-search="search.display && !hideSearch"
-    searchbar-id="header-select-search"
+    searchbar-id="header-searchbar"
     :search-label="searchLabel"
     :placeholder="searchLabel"
     :home-label="`Retour à l'accueil du site - ${title}`"

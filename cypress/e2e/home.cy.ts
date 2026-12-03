@@ -43,9 +43,9 @@ describe('Home Page', () => {
   it('should display search bar if configured', () => {
     // This test will check if search bar exists, but won't fail if it's disabled in config
     cy.get('body').then(($body) => {
-      if ($body.find('input#header-select-search').length > 0) {
-        cy.get('input#header-select-search').should('be.visible')
-        cy.get('input#header-select-search').should('exist')
+      if ($body.find('input#header-searchbar').length > 0) {
+        cy.get('input#header-searchbar').should('be.visible')
+        cy.get('input#header-searchbar').should('exist')
       } else {
         // Log that search bar is not configured/displayed
         cy.log('Search bar is not configured or not displayed')

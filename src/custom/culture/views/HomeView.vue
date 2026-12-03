@@ -160,7 +160,7 @@ onMounted(() => {
       <template #search>
         <div class="big-search">
           <SearchComponent
-            id="big-select-search"
+            id="big-searchbar"
             :placeholder="config.website.header.search.placeholder"
             search-label="Rechercher"
             tracking-source="Accueil"

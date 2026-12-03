@@ -14,7 +14,7 @@ describe('Header search', () => {
   it('should list all datasets when searching with an empty query', () => {
     cy.visit('/datasets?q=musique')
 
-    cy.get('input#header-select-search')
+    cy.get('input#header-searchbar')
       .should('have.value', '')
       .closest('.fr-search-bar')
       .find('button')
