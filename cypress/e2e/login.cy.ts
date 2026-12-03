@@ -1,9 +1,7 @@
 describe('Login', () => {
   beforeEach(() => {
-    cy.mockMatomo()
-    cy.mockStaticDatagouv()
-    cy.mockGristRecords('*')
-    cy.mockDatagouvObjectList('topics', [])
+    // the tested flow lands on the home page
+    cy.mockHomePage()
   })
 
   it('redirects to home with a toast when localStorage is unavailable', () => {
