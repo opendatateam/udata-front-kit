@@ -209,7 +209,6 @@ h1 :deep(.highlight),
   .fr-input {
     min-height: 3rem;
     font-size: 1.125rem;
-    box-shadow: inset 0 -2px 0 0 var(--text-default-grey);
   }
 }
 

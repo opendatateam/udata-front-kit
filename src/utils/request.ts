@@ -1,5 +1,4 @@
-// Each call starts a request; the returned check tells if it's still the latest one.
-// Call it without using the check to invalidate pending requests.
+// Each call starts a request and invalidates previous ones; the returned check tells if it's still the latest.
 export const latestRequest = () => {
   let last = 0
   return () => {
