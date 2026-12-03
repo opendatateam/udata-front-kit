@@ -27,7 +27,7 @@ const props = defineProps<{
 
 const rows = ref<TabularRow[]>([])
 
-const years = computed(() => yearsOf(rows.value, 'annee', props.fromYear))
+const years = computed(() => yearsOf(rows.value, 'annee'))
 
 // one row per year, one column per measure
 const valuesOf = (column: string) =>
@@ -49,7 +49,10 @@ const series = computed<ChartSeries[]>(() => [
 ])
 
 const { loading, error } = useSectionLoader(async () => {
-  rows.value = await fetchResourceRows(props.resourceId)
+  rows.value = await fetchResourceRows(
+    props.resourceId,
+    props.fromYear ? { column: 'annee', from: props.fromYear } : undefined
+  )
 })
 </script>
 

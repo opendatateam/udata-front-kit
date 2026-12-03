@@ -32,7 +32,7 @@ const FIRST_YEAR = 2009
 
 const rows = ref<TabularRow[]>([])
 
-const years = computed(() => yearsOf(rows.value, 'date', FIRST_YEAR))
+const years = computed(() => yearsOf(rows.value, 'date'))
 
 // categories are added up per situation
 const counts = computed(() =>
@@ -54,7 +54,10 @@ const series = computed<ChartSeries[]>(() =>
 )
 
 const { loading, error } = useSectionLoader(async () => {
-  rows.value = await fetchResourceRows(props.resourceId)
+  rows.value = await fetchResourceRows(props.resourceId, {
+    column: 'date',
+    from: FIRST_YEAR
+  })
 })
 </script>
 

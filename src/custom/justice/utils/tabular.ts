@@ -13,10 +13,13 @@ type TabularResponse = {
 const pending = new Map<string, Promise<TabularRow[]>>()
 
 // follows `links.next` until the last page; 200 is api-tabular's max page size, the sort keeps pages stable
-async function fetchAllRows(resourceId: string): Promise<TabularRow[]> {
+async function fetchAllRows(
+  resourceId: string,
+  query: string
+): Promise<TabularRow[]> {
   const rows: TabularRow[] = []
   let url: string | null | undefined =
-    `${config.datagouvfr.tabular_api_url}/api/resources/${resourceId}/data/?page_size=200&__id__sort=asc`
+    `${config.datagouvfr.tabular_api_url}/api/resources/${resourceId}/data/?page_size=200&__id__sort=asc${query}`
   while (url) {
     const response = await fetch(url)
     if (!response.ok) {
@@ -29,15 +32,29 @@ async function fetchAllRows(resourceId: string): Promise<TabularRow[]> {
   return rows
 }
 
-// shares one request between charts reading the same resource
-export function fetchResourceRows(resourceId: string): Promise<TabularRow[]> {
-  let promise = pending.get(resourceId)
+// rows from a first year on, filtered by the API on an `annee` (2025) or `date` (2025-01-01) column
+export type YearFilter = { column: 'annee' | 'date'; from: number }
+
+function yearQuery(filter?: YearFilter): string {
+  if (!filter) return ''
+  const from = filter.column === 'date' ? `${filter.from}-01-01` : filter.from
+  return `&${filter.column}__greater=${from}`
+}
+
+// shares one request between charts reading the same resource and filter
+export function fetchResourceRows(
+  resourceId: string,
+  filter?: YearFilter
+): Promise<TabularRow[]> {
+  const query = yearQuery(filter)
+  const cacheKey = `${resourceId}${query}`
+  let promise = pending.get(cacheKey)
   if (!promise) {
-    promise = fetchAllRows(resourceId).catch((err: unknown) => {
-      pending.delete(resourceId)
+    promise = fetchAllRows(resourceId, query).catch((err: unknown) => {
+      pending.delete(cacheKey)
       throw err
     })
-    pending.set(resourceId, promise)
+    pending.set(cacheKey, promise)
   }
   return promise
 }
@@ -94,14 +111,10 @@ function yearOf(row: TabularRow, column: string): number {
   return Number(String(row[column]).slice(0, 4))
 }
 
-// distinct years found in a column, ascending, optionally from a first year
-export function yearsOf(
-  rows: TabularRow[],
-  column: string,
-  from?: number
-): number[] {
+// distinct years found in a column, ascending
+export function yearsOf(rows: TabularRow[], column: string): number[] {
   return [...new Set(rows.map((row) => yearOf(row, column)))]
-    .filter((year) => Number.isFinite(year) && (from == null || year >= from))
+    .filter((year) => Number.isFinite(year))
     .sort((a, b) => a - b)
 }
 
