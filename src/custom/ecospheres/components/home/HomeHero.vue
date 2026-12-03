@@ -61,11 +61,11 @@ const doSearch = () => {
           </h1>
           <form class="big-search" role="search" @submit.prevent="doSearch">
             <div class="fr-input-group big-search__query">
-              <label class="fr-label" for="big-select-search">
+              <label class="fr-label" for="big-searchbar">
                 Recherchez dans tout le site
               </label>
               <input
-                id="big-select-search"
+                id="big-searchbar"
                 v-model="searchQuery"
                 class="fr-input"
                 type="search"

@@ -28,7 +28,7 @@ describe('Home Page Ecologie', () => {
     cy.mockListApis('datasets')
     cy.visit('/')
 
-    cy.get('#big-select-search').type('eau')
+    cy.get('#big-searchbar').type('eau')
     cy.get('#big-select-territory').type('Par')
     cy.wait('@get_spatial_zones_suggest')
     cy.contains('[role="option"]', '75056').click()
