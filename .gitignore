@@ -23,8 +23,3 @@ cypress/downloads
 
 # vscode
 .vscode/settings.json
-
-# FIXME: tmp justice stuff
-/justice-*.csv
-/justice-reanalyse.sh
-/justice-viz-specs.md
