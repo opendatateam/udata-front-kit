@@ -87,6 +87,7 @@ const { loading, error } = useSectionLoader(async () => {
       <div class="fr-col-12 fr-col-md-6">
         <VizCard
           :dataset-id="SAMPLE_DATASET_ID"
+          :resource-id="RESOURCE_ID"
           title="1,4 million d’affaires nouvelles en 2024"
           source-id="sources-affaires-nouvelles"
           source="Les affaires au fond sont jugées sur le principal. Les référés relèvent de l’urgence. Empilées, ces deux séries donnent le volume d’affaires nouvelles enregistrées chaque année entre 2020 et 2024."
@@ -104,6 +105,7 @@ const { loading, error } = useSectionLoader(async () => {
       <div class="fr-col-12 fr-col-md-6">
         <VizCard
           :dataset-id="SAMPLE_DATASET_ID"
+          :resource-id="RESOURCE_ID"
           title="Délais de jugement"
           source-id="sources-durees"
           source="La durée moyenne est exprimée en mois. La courbe « Au fond et référés » réunit les deux procédures. Les affaires au fond prennent plus de temps que les référés, traités en urgence. Les valeurs couvrent les années 2020 à 2024."

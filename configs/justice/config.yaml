@@ -5,8 +5,7 @@ site_id: justice
 datagouvfr:
   # data.gouv.fr base URL
   base_url: https://demo.data.gouv.fr
-  # oauth settings — no dedicated client for this vertical
-  oauth_client_id:
+  oauth_client_id: 6b0ffa40f5ad814df6920a63
   tabular_api_url: https://tabular-api.preprod.data.gouv.fr
 
 # UI customizations
@@ -77,6 +76,27 @@ website:
   menu:
     - text: Accueil
       to: /
+    - text: Thématiques
+      to: /thematiques
+      links:
+        - text: Toutes les thématiques
+          to: /thematiques
+        - text: Chiffres clés de la Justice
+          to: /thematiques/chiffres-cles
+        - text: Combien de temps faut-il pour être jugé ?
+          to: /thematiques/delais-de-jugement
+        - text: Que devient une affaire pénale, de la plainte à la peine ?
+          to: /thematiques/affaires-penales
+        - text: Comment la justice protège-t-elle les victimes ?
+          to: /thematiques/victimes
+        - text: Comment la justice prend-elle en charge les mineurs ?
+          to: /thematiques/mineurs
+        - text: Combien de personnes sont en prison, et dans quelles conditions ?
+          to: /thematiques/prison
+        - text: Comment prépare-t-on la sortie et prévient-on la récidive ?
+          to: /thematiques/recidive
+        - text: Quelle réponse judiciaire aux trafics de stupéfiants et aux violences ?
+          to: /thematiques/stupefiants-et-violences
     - text: Jeux de données
       to: /datasets
     - text: La démarche
@@ -94,7 +114,7 @@ website:
         route: '/accessibility'
         url: '/static/justice/pages/accessibility.md'
   show_quality_component: true
-  oauth_option: false
+  oauth_option: true
   notice:
     display: true
     content: ⚠️ Vous naviguez sur une version de démonstration de justice.data.gouv.fr ⚠️
@@ -117,6 +137,8 @@ website:
     add_to_topic:
     harvest_backends_quality_warning: []
     show_extended_information_panel: false
+    # @datagouv/components-next ResourceExplorer, always on without the opt-in banner
+    resources_explorer_forced: true
   topics:
     can_add_topics:
       everyone: false
@@ -172,3 +194,97 @@ pages:
             name: Infractions
           - id: juridictions
             name: Juridictions
+
+# justice.data.gouv.fr specific settings
+justice:
+  # one page per thématique, one dataviz per source
+  thematiques:
+    - slug: chiffres-cles
+      title: 'Chiffres clés de la Justice'
+      # TODO: placeholder
+      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      sources: []
+    - slug: delais-de-jugement
+      title: 'Combien de temps faut-il pour être jugé ?'
+      # TODO: placeholder
+      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      sources:
+        - title: "Nombre d'affaires nouvelles et terminées par année aux conseils de prud'hommes"
+          dataset: activite-des-conseils-de-prudhommes
+          resource: 84dcad63-7515-4275-8e50-280df2733583
+          viz: affaires-conseils-de-prudhommes
+        - title: "Délai moyen en mois de procédure des affaires par année aux conseils de prud'hommes"
+          dataset: activite-des-conseils-de-prudhommes
+          resource: 42411a41-a200-491f-88eb-4109791685ee
+          viz: delais-conseils-de-prudhommes
+        - title: "Nombre d'affaires civiles nouvelles et terminées par année aux tribunaux judiciaires et de proximité"
+          dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
+          resource: a7c90a47-20d0-477b-9d29-6b50084bd136
+          viz: affaires-tribunaux-judiciaires
+        - title: 'Délai moyen en mois de procédure des affaires civiles par année aux tribunaux judiciaires et de proximité'
+          dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
+          resource: 2cb8c1e5-fbf4-4c65-acb9-8e9862cf00a1
+          viz: delais-tribunaux-judiciaires
+        - title: "Nombre d'affaires civiles au fond nouvelles et terminées par année aux cours d'appel"
+          dataset: activite-civile-des-cours-dappel-fond
+          resource: 73260034-41ff-49a9-9ae1-db48a64b73b9
+          viz: affaires-cours-d-appel
+    - slug: affaires-penales
+      title: 'Que devient une affaire pénale, de la plainte à la peine ?'
+      # TODO: placeholder
+      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      sources:
+        - title: 'Nombre de condamnations par nature de peine et par année'
+          dataset: condamnations-selon-la-nature-de-la-peine-principale
+          resource: 849da263-c504-4e68-aca0-5af5721af9aa
+          viz: condamnations-par-nature-de-peine
+    - slug: victimes
+      title: 'Comment la justice protège-t-elle les victimes ?'
+      # TODO: placeholder
+      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      sources:
+        - title: "Nombre d'affaires terminées par issue"
+          dataset: ordonnances-de-protection-dans-le-cadre-de-violences-intrafamiliales
+          resource: 409ef0d1-ae87-49ea-9885-7be93d198cfc
+          viz: ordonnances-de-protection-par-issue
+        - title: "Nombre d'affaires nouvelles, terminées et taux d'acceptation"
+          dataset: ordonnances-de-protection-dans-le-cadre-de-violences-intrafamiliales
+          resource: 4d6e37a0-b81a-44ab-b1a0-e305ce6843d3
+          viz: ordonnances-de-protection-demandes
+    - slug: mineurs
+      title: 'Comment la justice prend-elle en charge les mineurs ?'
+      # TODO: placeholder
+      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      sources: []
+    - slug: prison
+      title: 'Combien de personnes sont en prison, et dans quelles conditions ?'
+      # TODO: placeholder
+      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      sources:
+        - title: "Nombre de personnes écrouées par situation d'écrou par année"
+          dataset: statistiques-de-ladministration-penitentiaire-milieu-ferme
+          resource: 55da78b1-2f3c-4332-8712-9087743361ac
+          viz: personnes-ecrouees-par-situation
+        - title: "Indicateurs annuels de l'administration pénitentiaire : milieu fermé"
+          dataset: statistiques-de-ladministration-penitentiaire-milieu-ferme
+          resource: 7995b1d1-09d1-444b-a79d-667e4ab1fd2e
+          viz: indicateurs-penitentiaires
+        # not in the Grist export: second viz on the same resource
+        - title: 'Établissements pénitentiaires'
+          dataset: statistiques-de-ladministration-penitentiaire-milieu-ferme
+          resource: 7995b1d1-09d1-444b-a79d-667e4ab1fd2e
+          viz: etablissements-penitentiaires
+    - slug: recidive
+      title: 'Comment prépare-t-on la sortie et prévient-on la récidive ?'
+      # TODO: placeholder
+      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      sources:
+        - title: "Taux de récidivistes légaux et de réitérants, par nature d'infraction et par année"
+          dataset: evolution-du-taux-de-recidivistes-legaux-et-de-reiterants
+          resource: a7010e76-b8ea-4312-8777-ffba3f61ac2f
+          viz: recidivistes-et-reiterants
+    - slug: stupefiants-et-violences
+      title: 'Quelle réponse judiciaire aux trafics de stupéfiants et aux violences ?'
+      # TODO: placeholder
+      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      sources: []

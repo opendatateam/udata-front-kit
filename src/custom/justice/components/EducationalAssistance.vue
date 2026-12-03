@@ -173,6 +173,7 @@ const { loading, error } = useSectionLoader(async () => {
       <div class="fr-col-12 fr-col-md-6">
         <VizCard
           :dataset-id="SAMPLE_DATASET_ID"
+          :resource-id="RESOURCE_ID"
           :title="headline"
           source-id="sources-saisines"
           source="Les barres empilent les saisines selon leur origine : le parquet, la saisine d’office du juge, et le mineur ou un proche. Une saisine peut concerner plusieurs enfants : les effectifs de filles et de garçons ne s’additionnent donc pas au nombre de saisines."
@@ -190,6 +191,7 @@ const { loading, error } = useSectionLoader(async () => {
       <div class="fr-col-12 fr-col-md-6">
         <VizCard
           :dataset-id="SAMPLE_DATASET_ID"
+          :resource-id="RESOURCE_ID"
           :title="originTitle"
           source-id="sources-saisines-detail"
           :source="`Répartition des saisines en ${latest ?? ''} selon l’origine détaillée, avec l’effectif et la part de chaque origine. Les lignes « toutes les saisines », « saisines du parquet » et « saisines d’office » ne figurent pas : elles additionnent les autres catégories.`"
@@ -208,6 +210,7 @@ const { loading, error } = useSectionLoader(async () => {
       <div class="fr-col-12 fr-col-md-6">
         <VizCard
           :dataset-id="SAMPLE_DATASET_ID"
+          :resource-id="AGE_RESOURCE_ID"
           :title="boysTitle"
           source-id="sources-garcons"
           source="Effectifs de garçons, empilés par classe d’âge pour chaque année. Les totaux ne sont pas repris : ils additionnent les classes."
@@ -225,6 +228,7 @@ const { loading, error } = useSectionLoader(async () => {
       <div class="fr-col-12 fr-col-md-6">
         <VizCard
           :dataset-id="SAMPLE_DATASET_ID"
+          :resource-id="AGE_RESOURCE_ID"
           :title="girlsTitle"
           source-id="sources-filles"
           source="Même lecture pour les filles : effectifs empilés par classe d’âge, sans les lignes de total."

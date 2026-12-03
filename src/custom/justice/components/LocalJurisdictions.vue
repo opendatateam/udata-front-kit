@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 import JurisdictionMap, {
   type JurisdictionLayer
@@ -37,6 +37,12 @@ const COURTS = [
 ] as const
 
 const layers = ref<JurisdictionLayer[]>([])
+const selectedCourt = ref<string>(COURTS[0].id)
+const selectedResource = computed(
+  () =>
+    (COURTS.find((court) => court.id === selectedCourt.value) ?? COURTS[0])
+      .resource
+)
 
 function asCourts(features: MapFeature[]): MapFeature[] {
   return features.map((feature, index) => ({
@@ -70,10 +76,11 @@ const { loading, error } = useSectionLoader(async () => {
   >
     <VizCard
       :dataset-id="SAMPLE_DATASET_ID"
+      :resource-id="selectedResource"
       source-id="sources-juridictions"
       source="Le contour est le ressort de la juridiction, le territoire sur lequel elle est compétente. Le survol assombrit la zone et affiche son nom."
     >
-      <JurisdictionMap :layers="layers" />
+      <JurisdictionMap v-model:selected="selectedCourt" :layers="layers" />
     </VizCard>
   </JusticeSection>
 </template>

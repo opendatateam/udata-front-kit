@@ -75,9 +75,9 @@ const { logo, title_image, description, beta, search } = header
       </div>
     </template>
 
-    <!-- @vue-ignore FIXME: upstream bug, hidemodal is not typed in DsfrHeader slot props -->
-    <template #mainnav="{ hidemodal }">
-      <Navigation :on-click="hidemodal" />
+    <!-- router links close the mobile menu themselves, via DsfrHeader's injection -->
+    <template #mainnav>
+      <Navigation />
     </template>
   </DsfrHeader>
 </template>
