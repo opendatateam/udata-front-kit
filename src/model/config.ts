@@ -51,6 +51,8 @@ export interface PageFilterConf {
   applies_to_pages?: string[]
   // geozone filter only: restricts suggestions to these levels (e.g. fr:region).
   levels?: string[]
+  // geozone filter only: zone ids also suggested, OR-ed with levels (e.g. country:fr).
+  zones?: string[]
   child: string | null
   color: string | null
   default_option: string | null

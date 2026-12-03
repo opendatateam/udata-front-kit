@@ -170,6 +170,7 @@ Le filtre `organization_custom` ne déclare pas de `values` : la liste des organ
 | `advanced`         | Place le filtre dans la section "Filtres avancés" de `GlobalSearch`                                                       |
 | `applies_to_pages` | Indique les pages pour lesquelles le filtre est partagé (valeur de filtre conservée au changement de page)                |
 | `levels`           | Filtre `geozone` uniquement (pages `datasets`) : limite les suggestions à ces niveaux (ex. `[fr:region, fr:departement]`) |
+| `zones`            | Filtre `geozone` uniquement (pages `datasets`) : zones suggérées en plus des niveaux, par id (ex. `[country:fr]`)         |
 
 ### Exemple détaillé
 
