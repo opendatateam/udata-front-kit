@@ -30,7 +30,17 @@ describe('Home Page Ecologie', () => {
 
     cy.get('#big-searchbar').type('eau')
     cy.get('#big-select-territory').type('Par')
-    cy.wait('@get_spatial_zones_suggest')
+    cy.wait('@get_spatial_zones_suggest').then(({ request }) => {
+      // suggestions are scoped like the datasets page geozone filter
+      const geozoneFilter = Cypress.expose(
+        'siteConfig'
+      ).pages.datasets.filters.find(
+        (f: { type: string }) => f.type === 'geozone'
+      )
+      const params = new URL(request.url).searchParams
+      expect(params.getAll('level')).to.deep.eq(geozoneFilter.levels ?? [])
+      expect(params.getAll('zone')).to.deep.eq(geozoneFilter.zones ?? [])
+    })
     cy.contains('[role="option"]', '75056').click()
     cy.get('#big-select-territory').should('have.value', 'Paris')
     cy.contains('button', 'Rechercher').click()

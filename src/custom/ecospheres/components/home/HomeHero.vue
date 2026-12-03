@@ -3,9 +3,11 @@ import config from '@/config'
 import HomeTerritorySelect from '@/custom/ecospheres/components/home/HomeTerritorySelect.vue'
 import type { SpatialCoverage } from '@/model/spatial'
 import {
+  geozoneFilterScope,
   networkBaseRouteName,
   networkDefaultPage,
-  useNetworksEntries
+  useNetworksEntries,
+  usePageConf
 } from '@/utils/config'
 import { trackSearchValidated } from '@/utils/tracking'
 import { trackEvent } from '@datagouv/components-next'
@@ -27,6 +29,9 @@ const networksCatalogs = computed(() =>
     }
   })
 )
+
+// same suggestions as the geozone filter of the datasets page searched below
+const territoryScope = geozoneFilterScope(usePageConf('datasets'))
 
 const router = useRouter()
 const searchQuery = ref('')
@@ -75,6 +80,7 @@ const doSearch = () => {
             <HomeTerritorySelect
               id="big-select-territory"
               v-model="territory"
+              v-bind="territoryScope"
               class="big-search__territory"
               label="Territoire (optionnel)"
               placeholder="Ex. Finistère"
