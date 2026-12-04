@@ -10,6 +10,8 @@ import {
   type ChartSeries
 } from '@/custom/justice/utils/chartTheme'
 
+type ValueFormat = 'integer' | 'month' | 'percent'
+
 const props = withDefaults(
   defineProps<{
     labels: string[]
@@ -18,32 +20,49 @@ const props = withDefaults(
     accessibleLabel: string
     height?: number
     stacked?: boolean
-    valueFormat?: 'integer' | 'month'
+    // percent: values are already percentages (21.4 → 21,4 %)
+    valueFormat?: ValueFormat
     xEvery?: number
     stackTotal?: boolean
+    // lower panel, used by series with `panel: 'lower'`
+    lowerTitle?: string
+    lowerFormat?: ValueFormat
   }>(),
   {
     height: 360,
     stacked: false,
     valueFormat: 'integer',
     xEvery: 0,
-    stackTotal: false
+    stackTotal: false,
+    lowerTitle: undefined,
+    lowerFormat: 'integer'
   }
 )
 
 const canvas = ref<HTMLCanvasElement | null>(null)
 let chart: Chart | null = null
 
-function formatValue(value: number): string {
-  return props.valueFormat === 'month'
-    ? `${decimalFormat.format(value)} mois`
-    : integerFormat.format(value)
+function formatValue(value: number, format: ValueFormat): string {
+  if (format === 'month') return `${decimalFormat.format(value)} mois`
+  if (format === 'percent') return `${decimalFormat.format(value)} %`
+  return integerFormat.format(value)
+}
+
+function formatTick(value: number, format: ValueFormat): string {
+  if (format === 'month') return decimalFormat.format(value)
+  if (format === 'percent') return `${integerFormat.format(value)} %`
+  return compactFormat.format(value)
+}
+
+function formatOf(item: ChartSeries | undefined): ValueFormat {
+  return item?.panel === 'lower' ? props.lowerFormat : props.valueFormat
 }
 
 function render() {
   if (!canvas.value || props.labels.length === 0 || props.series.length === 0) {
     return
   }
+  const hasLowerPanel = props.series.some((item) => item.panel === 'lower')
   const mixed =
     props.series.some((item) => item.kind === 'line') &&
     props.series.some((item) => (item.kind ?? 'bar') === 'bar')
@@ -61,6 +80,7 @@ function render() {
               borderColor: item.color,
               backgroundColor: item.color,
               tension: 0.2,
+              yAxisID: item.panel === 'lower' ? 'lower' : 'y',
               order: mixed ? 1 : 0
             }
           : {
@@ -70,6 +90,7 @@ function render() {
               backgroundColor: item.color,
               borderWidth: 0,
               stack: props.stacked ? 'values' : undefined,
+              yAxisID: item.panel === 'lower' ? 'lower' : 'y',
               order: mixed ? 2 : 0
             }
       )
@@ -93,7 +114,8 @@ function render() {
             label: (item) => {
               if (item.raw == null)
                 return `${item.dataset.label} : non renseigné`
-              return `${item.dataset.label} : ${formatValue(Number(item.raw))}`
+              const format = formatOf(props.series[item.datasetIndex])
+              return `${item.dataset.label} : ${formatValue(Number(item.raw), format)}`
             },
             footer: props.stackTotal
               ? (items) => {
@@ -127,6 +149,10 @@ function render() {
         y: {
           stacked: props.stacked,
           beginAtZero: true,
+          // with a lower panel, both y-axes share the plot height (Chart.js stacked scales), main on top
+          ...(hasLowerPanel
+            ? { stack: 'panels', stackWeight: 2, weight: 1 }
+            : {}),
           title: {
             display: true,
             text: props.yTitle,
@@ -134,12 +160,32 @@ function render() {
           },
           ticks: {
             font: { family: FONT },
-            callback: (value) =>
-              props.valueFormat === 'month'
-                ? decimalFormat.format(Number(value))
-                : compactFormat.format(Number(value))
+            callback: (value) => formatTick(Number(value), props.valueFormat)
           }
-        }
+        },
+        ...(hasLowerPanel
+          ? {
+              lower: {
+                position: 'left' as const,
+                stack: 'panels',
+                stackWeight: 1,
+                weight: 0,
+                // pads half a tick at both ends, keeping labels off the panel edges
+                offset: true,
+                title: {
+                  display: Boolean(props.lowerTitle),
+                  text: props.lowerTitle,
+                  font: { family: FONT }
+                },
+                ticks: {
+                  maxTicksLimit: 4,
+                  font: { family: FONT },
+                  callback: (value: string | number) =>
+                    formatTick(Number(value), props.lowerFormat)
+                }
+              }
+            }
+          : {})
       }
     }
   }

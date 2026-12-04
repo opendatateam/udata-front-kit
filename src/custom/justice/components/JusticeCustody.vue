@@ -115,6 +115,7 @@ const { loading, error } = useSectionLoader(async () => {
   >
     <VizCard
       :dataset-id="SAMPLE_DATASET_ID"
+      :resource-id="SERIES_RESOURCE"
       :title="headline"
       source-id="sources-main-justice"
       source="Chaque barre additionne les personnes écrouées et les personnes suivies en milieu ouvert. Les personnes détenues font partie des personnes écrouées : elles ne sont pas empilées en plus. L’année 2026 n’est pas affichée : le milieu ouvert n’y est pas encore renseigné."
@@ -140,6 +141,7 @@ const { loading, error } = useSectionLoader(async () => {
     </div>
     <VizCard
       :dataset-id="SAMPLE_DATASET_ID"
+      :resource-id="TERRITORY_RESOURCE"
       class="fr-mt-4w"
       title="Répartition de la population pénitentiaire"
       source-id="sources-main-justice-carte"
