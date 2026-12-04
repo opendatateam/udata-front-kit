@@ -134,7 +134,8 @@ const doSearch = () => {
 <style scoped>
 .hero-section {
   position: relative;
-  overflow: hidden;
+  /* clip horizontally only, so the territory popover can overflow below */
+  overflow-x: clip;
 
   &::before {
     content: '';
