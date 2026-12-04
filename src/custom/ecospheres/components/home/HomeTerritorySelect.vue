@@ -150,8 +150,8 @@ onBeforeUnmount(suggestRequest)
           {{ statusText }}
         </p>
         <p class="fr-message fr-message--info territory-select__info">
-          Les données des territoires englobant la sélection sont aussi 
-          incluses (ex : région et France pour un département).
+          Les données des territoires englobant la sélection sont aussi incluses
+          (ex : région et France pour un département).
         </p>
       </div>
     </ComboboxRoot>
