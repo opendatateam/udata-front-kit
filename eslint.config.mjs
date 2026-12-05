@@ -37,7 +37,9 @@ export default [
             '^search$'
           ]
         }
-      ]
+      ],
+      // static style attributes are blocked by CSP style-src 'self' (cf nginx.conf)
+      'vue/no-static-inline-styles': ['error', { allowBinding: true }]
     }
   },
   {
