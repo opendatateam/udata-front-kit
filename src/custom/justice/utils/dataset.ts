@@ -14,7 +14,8 @@ export function loadDataset(
   let promise = pending.get(datasetId)
   if (!promise) {
     promise = useDatasetStore()
-      .load(datasetId)
+      // authenticated: datasets may still be private
+      .load(datasetId, { toasted: false, authenticated: true })
       .catch(() => {
         pending.delete(datasetId)
         return null

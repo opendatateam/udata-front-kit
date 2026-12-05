@@ -22,7 +22,7 @@ const props = defineProps<{
 }>()
 
 const container = ref<HTMLDivElement | null>(null)
-const selected = ref(props.layers[0]?.id ?? '')
+const selected = defineModel<string>('selected', { required: true })
 let mapHandle: FranceMap | null = null
 let clearHover = () => {}
 
