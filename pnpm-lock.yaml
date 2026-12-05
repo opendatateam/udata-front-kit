@@ -76,6 +76,9 @@ importers:
       pinia:
         specifier: ^2.3.1
         version: 2.3.1(typescript@5.7.3)(vue@3.5.45(typescript@5.7.3))
+      reka-ui:
+        specifier: ^2.10.4
+        version: 2.10.4(vue@3.5.45(typescript@5.7.3))
       string-strip-html:
         specifier: ^13.5.0
         version: 13.5.0
