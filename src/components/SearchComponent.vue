@@ -1,10 +1,6 @@
 <script setup lang="ts">
-import VIconCustom from '@/components/VIconCustom.vue'
-import { ref } from 'vue'
-
-import { useRouter } from 'vue-router'
-
-const router = useRouter()
+import VIconDsfr from '@/components/VIconDsfr.vue'
+import { useSimpleSearch } from '@/utils/search'
 
 const props = defineProps({
   searchLabel: {
@@ -22,6 +18,11 @@ const props = defineProps({
   isFilter: {
     type: Boolean,
     default: false
+  },
+  // where the search is performed from, used to distinguish sources in tracking (unused when isFilter)
+  trackingSource: {
+    type: String,
+    default: ''
   },
   labelVisible: {
     type: Boolean,
@@ -45,23 +46,11 @@ const selectedQuery = defineModel({
   default: ''
 })
 
-const emits = defineEmits(['doSearch'])
-
-const query = ref('')
-
-const buildSearchQueryParams = (q: string) => {
-  return { ...props.searchEndpointParams, q }
-}
-
-const doSimpleSearch = (event: string) => {
-  query.value = event
-  router.push({
-    path: props.searchEndpoint || router.resolve({ name: 'datasets' }).href,
-    query: buildSearchQueryParams(query.value)
-  })
-  query.value = ''
-  emits('doSearch')
-}
+const { query, doSearch, preventEnterSubmit } = useSimpleSearch({
+  trackingSource: () => props.trackingSource,
+  endpoint: () => props.searchEndpoint,
+  endpointParams: () => props.searchEndpointParams
+})
 </script>
 
 <template>
@@ -77,7 +66,7 @@ const doSimpleSearch = (event: string) => {
       :title="!labelVisible ? searchLabel : undefined"
     >
       <template #before-input>
-        <VIconCustom name="search-line" class="search-icon" />
+        <VIconDsfr name="search-line" class="search-icon" />
       </template>
     </DsfrInputGroup>
   </search>
@@ -88,7 +77,8 @@ const doSimpleSearch = (event: string) => {
     v-model="query"
     :label="searchLabel"
     :placeholder="placeholder"
-    @search="doSimpleSearch"
+    @keydown.enter="preventEnterSubmit"
+    @search="doSearch"
   />
 </template>
 

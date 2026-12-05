@@ -7,7 +7,7 @@ datagouvfr:
   base_url: https://www.data.gouv.fr
   # oauth settings
   oauth_client_id: 6709259c1e92c988c47d2f3e
-  tabular_api_url:
+  tabular_api_url: https://tabular-api.data.gouv.fr
 
 # UI customizations
 website:
@@ -28,11 +28,6 @@ website:
   formatted_title: '<i>meteo.</i><b>data.gouv</b><i>.fr</i>'
   rf_title: 'RÉPUBLIQUE<br>
     FRANÇAISE'
-  service_logo: '/static/logos/meteo-france-logo.svg'
-  badge:
-    display: false
-    text: 'BETA'
-    style: 'blue-cumulus'
   # leave empty if not pertinent
   homepage:
     title: 'Les données publiques sur la météo et le climat'
@@ -76,13 +71,48 @@ website:
               description: 'Archive de la vigilance météorologique pour l’Hexagone, la Nouvelle-Calédonie et la Polynésie.'
               url: 'datasets?category=vigilance'
               image_url: '/static/meteo-france/assets/vigilance.png'
+            - name: 'Bulletins Climatiques'
+              description: 'Archive des bulletins climatiques de Meteo-France'
+              url: 'datasets?category=bulletins-clim'
+              image_url: '/static/meteo-france/assets/bulletins-clim.png'
         sub_section_tiles:
           title:
           tiles:
         sub_section_buttons:
     meta_description:
+  footer:
+    logo:
+      src: /static/meteo-france/assets/meteo-france-logo.png
+      width: 92px
+      height: 92px
+    phrase: 'Ce site est une déclinaison thématique de data.gouv.fr sur les données relatives à la météo et au climat réalisé en collaboration avec Météo-France.'
+    external_links:
+      - label: 'meteofrance.com'
+        href: 'https://meteofrance.com/'
+        title: 'meteofrance.com - nouvelle fenêtre'
+      - label: 'Portail des API Météo-France'
+        href: 'https://portail-api.meteofrance.fr/'
+        title: 'Portail des API Météo-France - nouvelle fenêtre'
+      - label: 'data.gouv.fr'
+        href: 'https://www.data.gouv.fr'
+        title: 'data.gouv.fr - nouvelle fenêtre'
+    mandatory_links:
+      - label: 'Licences'
+        href: 'https://www.data.gouv.fr/fr/pages/legal/licences/'
+      - label: "Conditions générales d'utilisation"
+        href: 'https://www.data.gouv.fr/fr/terms/'
+      - label: 'Politique de confidentialité'
+        href: 'https://www.data.gouv.fr/fr/suivi/'
+      - label: 'Accessibilité : non conforme'
+        to: '/accessibility'
   header:
     admin_shortcut: false
+    logo:
+      src: /static/meteo-france/assets/meteo-france-logo.png
+      width: 60px
+      height: 60px
+    title_image:
+      src: /static/logos/meteo-france-logo.svg
     button:
       display: true
       label: 'Donnez votre avis'
@@ -100,10 +130,15 @@ website:
   menu:
     - text: Données
       to: /datasets
+    - text: API
+      to: /dataservices
     - text: Recherche guidée
       to: /form
     #- text: 'Hackathon le 8 et 9 avril 🚀'
     #  to: /hackathon
+    - text: Documentation
+      to: https://confluence-meteofrance.atlassian.net/wiki/spaces/OpenDataMeteoFrance/overview
+      external: true
     - text: A propos
       to: /about
   router:
@@ -122,31 +157,6 @@ website:
       #url: '/static/meteo-france/pages/hackathon.md'
   show_quality_component: true
   oauth_option: true
-  footer_phrase: 'Ce site est une déclinaison thématique de data.gouv.fr sur les données relatives à la météo et au climat réalisé en collaboration avec Météo-France.'
-  footer_external_links:
-    - label: 'meteofrance.com'
-      href: 'https://meteofrance.com/'
-    - label: 'Portail des API Météo-France'
-      href: 'https://portail-api.meteofrance.fr/'
-    - label: 'data.gouv.fr'
-      href: 'https://www.data.gouv.fr'
-  footer_mandatory_links:
-    - label: 'Licences'
-      href: 'https://www.data.gouv.fr/fr/pages/legal/licences/'
-    - label: "Conditions générales d'utilisation"
-      href: 'https://www.data.gouv.fr/fr/terms/'
-    - label: 'Politique de confidentialité'
-      href: 'https://www.data.gouv.fr/fr/suivi/'
-    - label: 'Accessibilité : non conforme'
-      to: '/accessibility'
-  logo_operator:
-    src: 'https://static.data.gouv.fr/avatars/81/6374003e904fad9ddac7436315fd15-100.png'
-    header:
-      width: '60px'
-      height: '60px'
-    footer:
-      width: '92px'
-      height: '92px'
   notice:
     display: false
     content: Notice avec un [lien beta](/beta) et du _style_
@@ -171,6 +181,7 @@ website:
     # similar to QUALITY_METADATA_BACKEND_IGNORE on data.gouv.fr
     harvest_backends_quality_warning: []
     show_extended_information_panel: false
+    resources_explorer_enabled: true
   topics:
     can_add_topics:
       everyone: false
@@ -203,6 +214,7 @@ pages:
       discussions:
         display: true
         create: false
+        notify_url_override: false
       datasets:
         display: true
       reuses:
@@ -233,6 +245,8 @@ pages:
             name: Archive des bulletins météorologiques
           - id: vigilance
             name: Archive de la vigilance météorologique
+          - id: bulletins-clim
+            name: Archive des bulletins climatiques
       - name: Sous-catégories
         default_option: Toutes les sous-catégories
         id: subcategory
@@ -285,3 +299,31 @@ pages:
           - name: Modèle de vagues et surcote
             id: pnt-vague-surcote
             parent: pnt
+  dataservices:
+    object_type: dataservices
+    list_all: true
+    universe_query:
+      organization: 534fff8ba3a7292c64a77ed4
+    filter_prefix:
+    title: API
+    breadcrumb_title: API
+    labels:
+      singular: API
+      plural: APIs
+      extended: API
+      feminine: true
+    search:
+      input: Rechercher une API
+      placeholder: null
+    banner:
+    resources_tabs:
+      discussions:
+        display: true
+        create: false
+      datasets:
+        display: true
+    editable: false
+    filters:
+      - id: last_update_range
+        name: Date de mise à jour
+        type: last_update_range

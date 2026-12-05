@@ -17,6 +17,7 @@ import { useTopicElementStore } from '@/store/TopicElementStore'
 import { useSiteId } from '@/utils/config'
 import { useForm, type AllowedInput } from '@/utils/form'
 import { useLabels } from '@/utils/labels'
+import { getSlugFromUri } from '@/utils/topic'
 import ErrorSummary from '../ErrorSummary.vue'
 import FactorFields from './FactorFields.vue'
 
@@ -38,7 +39,7 @@ const factors = defineModel({
 })
 const factorsGroups = defineModel('groups-model', {
   type: Object as () => FactorsGroups,
-  default: []
+  default: () => new Map()
 })
 const props = defineProps({
   topicId: {
@@ -60,12 +61,11 @@ const validateFields = () => {
   if (!modalFactor?.title.trim()) {
     formErrors.value.push('title')
   }
-  if (!modalFactor?.description?.trim()) {
-    formErrors.value.push('purpose')
-  }
   if (
-    !modalFactor?.siteExtras.uri &&
-    modalFactor?.siteExtras.availability === Availability.LOCAL_AVAILABLE
+    // NOT_AVAILABLE is not allowed anymore in edit/creation
+    modalFactor?.siteExtras.availability === Availability.NOT_AVAILABLE ||
+    (!modalFactor?.siteExtras.uri &&
+      modalFactor?.siteExtras.availability === Availability.LOCAL_AVAILABLE)
   ) {
     formErrors.value.push('availability')
   }
@@ -159,18 +159,15 @@ const submit = async (modalData: DatasetModalData) => {
       siteExtras?.uri &&
       siteExtras?.availability === Availability.URL_AVAILABLE
     ) {
-      const pattern = new RegExp(
-        `^${config.datagouvfr.base_url}(?:/.*)?/datasets/(?<datasetName>[a-zA-Z0-9_-]+)(?:/|#|$)`
-      )
-      const match = pattern.exec(siteExtras.uri)
-      if (match?.groups?.datasetName) {
+      const datasetName = getSlugFromUri(siteExtras.uri, 'datasets', [
+        config.datagouvfr.base_url,
+        config.website.seo?.canonical_url
+      ])
+      if (datasetName) {
         try {
-          const dataset = await useDatasetStore().load(
-            match.groups.datasetName,
-            {
-              toasted: false
-            }
-          )
+          const dataset = await useDatasetStore().load(datasetName, {
+            toasted: false
+          })
           if (dataset !== undefined) {
             siteExtras.availability = Availability.LOCAL_AVAILABLE
             const resolved = router.resolve({

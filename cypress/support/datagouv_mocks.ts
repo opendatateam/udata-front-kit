@@ -3,7 +3,9 @@ import type {
   DatasetV2WithFullObject
 } from '@datagouv/components-next'
 
-const datagouvResponseBuilder = (data: object[]) => {
+import { datasetFactory } from '@/fixtures/factories/datasets_factory'
+
+export const datagouvResponseBuilder = (data: object[]) => {
   return {
     data: data.slice(0, 20),
     next_page: null,
@@ -16,10 +18,11 @@ const datagouvResponseBuilder = (data: object[]) => {
 
 const datagouvUrlRegex = (
   resourceName: string,
-  resourceId: string | null = null
+  resourceId: string | null = null,
+  queryParams: string | null = null
 ) => {
   return new RegExp(
-    `.*data\\.gouv\\.fr/api/\\d/${resourceName}${resourceId ? `/${resourceId}` : ''}.*`
+    `.*data\\.gouv\\.fr/api/\\d/${resourceName}${resourceId ? `/${resourceId}` : ''}${queryParams ? `/\\?${queryParams}` : ''}.*`
   )
 }
 
@@ -62,6 +65,17 @@ Cypress.Commands.add('mockMatomo', () => {
     statusCode: 200,
     body: '// Mocked Matomo script'
   }).as('mockMatomo')
+})
+
+Cypress.Commands.add('mockTabularRows', (resourceId, rows = []) => {
+  const resourcePattern = resourceId === '*' ? '[^/]+' : resourceId
+  const urlRegex = new RegExp(
+    `^https://tabular-api(\\.[a-z]+)?\\.data\\.gouv\\.fr/api/resources/${resourcePattern}/data/`
+  )
+  cy.intercept('GET', urlRegex, {
+    statusCode: 200,
+    body: { data: rows, links: {}, meta: { total: rows.length } }
+  }).as(`get_tabular_${resourceId}_rows`)
 })
 
 Cypress.Commands.add('mockStaticDatagouv', () => {
@@ -194,6 +208,13 @@ Cypress.Commands.add('mockSpatialZonesSuggest', () => {
   }).as('get_spatial_zones_suggest')
 })
 
+Cypress.Commands.add('mockTagsSuggest', () => {
+  cy.intercept('GET', datagouvUrlRegex('tags/suggest'), {
+    statusCode: 200,
+    body: [{ text: 'climat' }, { text: 'qualite-air' }]
+  }).as('get_tags_suggest')
+})
+
 Cypress.Commands.add('mockSpatialZone', () => {
   cy.intercept('GET', datagouvUrlRegex('spatial/zone/fr:commune:75056'), {
     statusCode: 200,
@@ -223,6 +244,17 @@ Cypress.Commands.add('mockResources', (datasetId, data = []) => {
       total: data.length
     }
   }).as(`get_resources_${datasetId}`)
+})
+
+Cypress.Commands.add('mockDatasetNetworks', (datasetId, topics = []) => {
+  cy.intercept(
+    'GET',
+    datagouvUrlRegex('topics', null, `dataset=${datasetId}`),
+    {
+      statusCode: 200,
+      body: datagouvResponseBuilder(topics)
+    }
+  ).as(`get_dataset_networks_${datasetId}`)
 })
 
 Cypress.Commands.add('mockMetricsApi', (datasetId) => {
@@ -263,6 +295,13 @@ Cypress.Commands.add('mockDataserviceMetricsApi', (dataserviceId) => {
   ).as(`get_metrics_total_${dataserviceId}`)
 })
 
+Cypress.Commands.add('mockSearch', (type, data = []) => {
+  cy.intercept('GET', datagouvUrlRegex(`${type}/search`), {
+    statusCode: 200,
+    body: datagouvResponseBuilder(data)
+  }).as(`search_${type}`)
+})
+
 Cypress.Commands.add(
   'mockDatasetAndRelatedObjects',
   (
@@ -274,6 +313,7 @@ Cypress.Commands.add(
     // Update dataset.resources.total to match the resources array
     dataset.resources.total = resources.length
     cy.mockDatagouvObject('datasets', dataset.id, dataset)
+    cy.mockDatagouvObject('datasets', dataset.slug, dataset)
     // Mock related APIs
     cy.mockDatasetBadges()
     cy.mockSpatialLevels()
@@ -287,5 +327,26 @@ Cypress.Commands.add(
     cy.mockDatagouvObjectList('dataservices', dataservices)
     cy.mockResources(dataset.id, resources)
     cy.mockMetricsApi(dataset.id)
+    cy.mockDatasetNetworks(dataset.id)
   }
 )
+
+// calls made by every site's home page, for tests that land there
+Cypress.Commands.add('mockHomePage', () => {
+  cy.mockMatomo()
+  cy.mockStaticDatagouv()
+  // some site home pages use Grist (eg culture), loosely mock records fetching
+  cy.mockGristRecords('*')
+  // some site home pages fetch topics (eg ecospheres)
+  cy.mockDatagouvObjectList('topics', [])
+  // some site home pages fetch tabular data, datasets by id and resources (eg justice)
+  cy.mockTabularRows('*')
+  cy.mockDatagouvObject('datasets', '[0-9a-f]{24}', datasetFactory.one())
+  cy.mockDatagouvObject('datasets/resources', '[^/]+', {
+    resource: { url: 'https://static.data.gouv.fr/resources/mock.geojson' }
+  })
+  cy.intercept('GET', 'https://static.data.gouv.fr/resources/mock.geojson', {
+    statusCode: 200,
+    body: { type: 'FeatureCollection', features: [] }
+  })
+})

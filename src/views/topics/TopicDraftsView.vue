@@ -6,7 +6,7 @@ import { useRoute } from 'vue-router'
 
 import GenericContainer from '@/components/GenericContainer.vue'
 import TopicCard from '@/components/topics/TopicCard.vue'
-import VIconCustom from '@/components/VIconCustom.vue'
+import VIconDsfr from '@/components/VIconDsfr.vue'
 import { useTopicStore } from '@/store/TopicStore'
 import { debounceWait, usePageConf } from '@/utils/config'
 import { useLabels } from '@/utils/labels'
@@ -82,7 +82,7 @@ useMeta({
       <h1 class="fr-mb-0">Mes brouillons</h1>
       <div class="fr-col-auto">
         <router-link :to="createUrl" class="fr-btn">
-          <VIconCustom name="add-circle-line" class="fr-mr-1w" align="middle" />
+          <VIconDsfr name="add-circle-line" class="fr-mr-1w" align="middle" />
           Ajouter {{ labels.articles.un }} {{ labels.singular }}
         </router-link>
       </div>
@@ -102,7 +102,7 @@ useMeta({
     </p>
     <ul
       v-else-if="drafts.length > 0"
-      class="fr-grid-row fr-grid-row--gutters es__tiles__list"
+      class="fr-grid-row fr-grid-row--gutters tiles-list"
     >
       <li v-for="topic in drafts" :key="topic.id" class="fr-col-12 fr-col-lg-4">
         <TopicCard :topic="topic" :page-key="pageKey" />
@@ -120,13 +120,13 @@ useMeta({
 </template>
 
 <style scoped>
-.es__tiles__list :deep(article) {
+.tiles-list :deep(article) {
   display: flex;
   flex-direction: column;
   height: 100%;
 }
 
-.es__tiles__list :deep(.card-footer) {
+.tiles-list :deep(.card-footer) {
   margin-top: auto;
 }
 </style>

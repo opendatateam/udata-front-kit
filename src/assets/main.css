@@ -161,12 +161,6 @@ body {
   color: var(--grey-50-1000);
 }
 
-/* ===== Links ===== */
-
-.dataset-card :where(.fr-link, a:not(.fr-btn)) {
-  color: var(--text-active-blue-france) !important;
-}
-
 /* ===== Borders ===== */
 
 .border-top {
@@ -180,6 +174,14 @@ body {
 }
 .border-default-grey {
   border-color: var(--border-default-grey);
+}
+
+/* ===== GlobalSearch ===== */
+
+/* Match DSFR string icon size to upstream SVG icon size (w-4 h-4 = 1rem) */
+label:has(input[name='search-type']) span[aria-hidden='true']::before,
+label:has(input[name='search-type']) span[aria-hidden='true']::after {
+  --icon-size: 1rem;
 }
 
 /* ===== Utilities for @datagouv/components-next (upstream does not bundle these) ===== */
@@ -265,8 +267,17 @@ body {
   }
 }
 
+.contributor-tile {
+  padding: 2rem;
+  box-shadow: 0px 4px 0px var(--border-active-blue-france);
+  height: 100%;
+}
+.contributor-tile:where(:hover, :focus-within) {
+  background-color: var(--hover);
+}
+
 .hero-banner {
-  h2 {
+  .hero-banner__title {
     font-size: 1.25em;
     font-weight: 400;
   }
@@ -274,7 +285,7 @@ body {
   p:last-child {
     margin-bottom: 0;
   }
-  a {
+  a:not(.fr-btn) {
     color: var(--text-action-high-blue-france);
     &::after {
       content: ' →';
@@ -382,13 +393,58 @@ body {
     font-weight: normal;
     text-transform: uppercase;
   }
+  dd + dt {
+    margin-block-start: 1rem;
+  }
+  /* markdown tables are bare <table>s, which DSFR only styles inside .fr-table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+  }
+  th,
+  td {
+    border: 1px solid var(--border-default-grey);
+    padding: 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: var(--background-alt-grey);
+    font-weight: 600;
+    color: var(--text-title-grey);
+  }
 }
 
 /* ===== Lists ===== */
 
-/* Remove list styles on ul, ol elements with a list role, which tells browsers the list still behave as a list even without default styles */
+/* Remove list styles on ul, ol elements with a list role, which tells browsers the list still behaves as a list even without default styles */
 :where(ol, ul)[role='list'] {
   list-style: none;
+}
+
+dl > dt {
+  font-weight: bold;
+}
+
+.summary--inline ol {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 1rem;
+
+  li {
+    margin: 0;
+  }
+
+  li a {
+    /* extends the clickable zone for inline items */
+    padding: 0 0.5rem 0.25rem;
+    font-size: 1rem;
+  }
+
+  li a::before {
+    content: none;
+  }
 }
 
 /* ===== Pagination ===== */
@@ -423,4 +479,27 @@ Related: https://github.com/opendatateam/udata-front-kit/pull/621#issuecomment-2
 .fr-header__tools-links .fr-btn:disabled,
 .fr-header__tools-links a.fr-btn:not([href]) {
   color: #757575;
+}
+
+/* Dsfr summary has a font-size of 12px by default */
+.fr-summary li a {
+  font-size: 1rem;
+}
+
+/* ===== Accessibilite custom styles ===== */
+
+.accessibilite .editorial {
+  max-inline-size: 80ch;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  p {
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+  h2:not([class]) {
+    font-size: 2rem;
+  }
+  h3:not([class]) {
+    font-size: 1.75rem;
+  }
 }

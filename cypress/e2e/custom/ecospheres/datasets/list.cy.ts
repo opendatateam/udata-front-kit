@@ -1,5 +1,6 @@
+import { datasetFactory } from '@/fixtures/factories/datasets_factory'
 import type { DatasetV2 } from '@datagouv/components-next'
-import { datasetFactory } from 'cypress/support/factories/datasets_factory'
+import { datagouvResponseBuilder } from 'cypress/support/datagouv_mocks'
 import { createIndicator } from '../indicators/support'
 
 describe('Datasets - List Page', () => {
@@ -89,6 +90,58 @@ describe('Datasets - List Page', () => {
     cy.url().should('not.include', 'org=')
   })
 
+  it('should persist filtered results on page reload', () => {
+    const filteredDataset = datasetFactory.one({
+      overrides: { title: 'Filtered Dataset' }
+    })
+
+    // Filtered request returns immediately with data.
+    // Other datasets requests (initial unfiltered + indicators) return empty after a delay
+    // We're testing that initial unfiltered results (fired first, arriving last) do not overwrite filtered ones
+    cy.intercept('GET', /.*data\.gouv\.fr\/api\/\d\/datasets.*/, (req) => {
+      if (req.url.includes('tag=adresses')) {
+        req.reply({
+          statusCode: 200,
+          body: datagouvResponseBuilder([filteredDataset])
+        })
+      } else {
+        req.reply({
+          delay: 300,
+          statusCode: 200,
+          body: datagouvResponseBuilder([])
+        })
+      }
+    }).as('get_datasets_list')
+
+    // Visit with the custom filter already in the URL (simulates a page reload)
+    cy.visit('/datasets?inspire=adresses')
+
+    // Filtered results should appear once the filtered request completes
+    cy.get('.search-results').should('contain', 'Filtered Dataset')
+
+    // Wait beyond the stale response delay (300ms) so it has time to land.
+    cy.wait(400)
+
+    cy.get('.search-results').should('contain', 'Filtered Dataset')
+  })
+
+  it('should filter by tag from the URL and show it in the keyword filter', () => {
+    cy.mockTagsSuggest()
+    cy.expectActionToCallApi(
+      () => cy.visit('/datasets?tag=climat'),
+      'datasets',
+      { tag: 'climat' },
+      { drain: false }
+    )
+
+    // Keyword filter lives in the collapsed advanced section
+    cy.contains('button', 'Filtres avancés').click()
+    cy.contains('label.fr-label', 'Mots clés')
+      .closest('.fr-input-group')
+      .find('input')
+      .should('have.value', 'climat')
+  })
+
   it('should display indicator datasets with the Indicateur badge', () => {
     // Create a mix of regular datasets and indicator datasets
     const regularDataset = datasetFactory.one({
@@ -110,11 +163,11 @@ describe('Datasets - List Page', () => {
     // The indicator card wraps both the badge and the DatasetCard.
     // Check that the indicator dataset has the "Indicateur" badge
     cy.contains('.indicator-card-wrapper', 'Indicator Dataset Title')
-      .find('.indicator-badge')
+      .find('.card-type-badge')
       .should('contain.text', 'Indicateur')
       .and('be.visible')
 
     // Only one indicator badge should exist in the list (the regular dataset has none)
-    cy.get('.indicator-badge').should('have.length', 1)
+    cy.get('.card-type-badge').should('have.length', 1)
   })
 })

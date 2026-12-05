@@ -1,37 +1,66 @@
 <script setup lang="ts">
 import type { DatasetV2 } from '@datagouv/components-next'
-import {
-  DatasetCard,
-  OrganizationNameWithCertificate,
-  ReadMore,
-  SimpleBanner
-} from '@datagouv/components-next'
+import { DatasetCard, ReadMore, SimpleBanner } from '@datagouv/components-next'
 import { capitalize } from 'vue'
 
 import ContactPoints from '@/components/datasets/ContactPoints.vue'
 import DiscussionsList from '@/components/DiscussionsList.vue'
 import GenericContainer from '@/components/GenericContainer.vue'
 import MetricsStatBoxes from '@/components/MetricsStatBoxes.vue'
-import OrganizationLogo from '@/components/OrganizationLogo.vue'
-import VIconCustom from '@/components/VIconCustom.vue'
-import { useCurrentPageConf, useRouteParamsAsString } from '@/router/utils'
+import SidebarItem from '@/components/SidebarItem.vue'
+import SidebarList from '@/components/SidebarList.vue'
+import SidebarOwner from '@/components/SidebarOwner.vue'
+import TabsWithCounts from '@/components/TabsWithCounts.vue'
+import VIconDsfr from '@/components/VIconDsfr.vue'
+import type { BreadcrumbItem } from '@/model/breadcrumb'
+import { useCurrentPageConf, useRouteItem } from '@/router/utils'
 import { useDataserviceStore } from '@/store/DataserviceStore'
 import { descriptionFromMarkdown, formatDate } from '@/utils'
 import { useAsyncComponent } from '@/utils/component'
 import { useLabels } from '@/utils/labels'
+import { getStatusBadge } from '@/utils/objectStatus'
 import { useMeta } from '@/utils/seo'
+import { Tab, tabIds, useRoutedTabs } from '@/utils/tabs'
 import { OpenApiViewer } from '@datagouv/components-next'
-
-const route = useRouteParamsAsString()
-const dataserviceId = route.params.item_id
 
 const dataserviceStore = useDataserviceStore()
 
-const dataservice = computed(() => dataserviceStore.get(dataserviceId))
 const datasets: Ref<DatasetV2[]> = ref([])
 const currentPage = ref(1)
+
+// authenticated: lets a logged-in user see private dataservices they can read
+const dataserviceIdOrSlug = useRouteItem(
+  (idOrSlug) =>
+    dataserviceStore.load(idOrSlug, {
+      toasted: false,
+      redirectNotFound: true,
+      authenticated: true
+    }),
+  {
+    onLoaded: () => {
+      datasets.value = []
+      currentPage.value = 1
+      loadDatasets()
+    },
+    replaceWithSlug: true
+  }
+)
+
+const dataservice = computed(() =>
+  dataserviceStore.get(dataserviceIdOrSlug.value)
+)
+const statusBadge = computed(
+  () =>
+    dataservice.value &&
+    getStatusBadge({
+      deleted: dataservice.value.deleted_at,
+      archived: dataservice.value.archived_at,
+      private: dataservice.value.private
+    })
+)
+// totals are stored by id, while the route can hold a slug
 const total = computed(
-  () => dataserviceStore.datasetsTotals[dataserviceId]?.total || 0
+  () => dataserviceStore.datasetsTotals[dataservice.value?.id ?? '']?.total || 0
 )
 
 const { pageKey, meta, pageConf } = useCurrentPageConf()
@@ -44,15 +73,19 @@ const showDiscussions = pageConf.resources_tabs.discussions.display
 const isSwaggerOpened = ref(false)
 
 const pagination = computed(() =>
-  dataserviceStore.getDatasetsPagination(dataserviceId)
+  dataservice.value
+    ? dataserviceStore.getDatasetsPagination(dataservice.value.id)
+    : []
 )
 
 const loadDatasets = async () => {
+  const current = dataservice.value
   const response = await dataserviceStore.getDatasetsForDataservice(
-    dataservice.value,
+    current,
     currentPage.value
   )
-  if (response) {
+  // skip if the user navigated elsewhere meanwhile
+  if (response && current === dataservice.value) {
     datasets.value = response.data
   }
 }
@@ -63,22 +96,30 @@ const goToPage = (page: number) => {
 }
 
 const links = computed(() => {
-  const breadcrumbs = [{ to: '/', text: 'Accueil' }]
+  const breadcrumbs: BreadcrumbItem[] = [{ to: '/', text: 'Accueil' }]
   breadcrumbs.push({
-    to: pageConf.list_all === true ? `/${pageKey || 'dataservices'}` : '',
+    to: pageConf.list_all === true ? { name: pageKey || 'dataservices' } : '',
     text: pageConf.breadcrumb_title || pageConf.title
   })
   breadcrumbs.push({ to: '', text: dataservice.value?.title ?? '' })
   return breadcrumbs
 })
 
-const tabTitles = [
-  { title: 'Données', tabId: 'tab-0', panelId: 'tab-content-0' },
-  { title: 'Discussions', tabId: 'tab-1', panelId: 'tab-content-1' },
-  { title: 'Informations', tabId: 'tab-2', panelId: 'tab-content-2' }
-]
+const discussionsList =
+  useTemplateRef<InstanceType<typeof DiscussionsList>>('discussionsList')
 
-const activeTab = ref(0)
+const { tabs, activeIndex } = useRoutedTabs(() => [
+  { slug: Tab.DATASETS, title: 'Données', count: total.value },
+  {
+    slug: Tab.DISCUSSIONS,
+    title: 'Discussions',
+    count:
+      discussionsList.value?.total ??
+      dataservice.value?.metrics.discussions ??
+      0
+  },
+  { slug: Tab.INFORMATIONS, title: 'Informations' }
+])
 
 const description = computed(() => descriptionFromMarkdown(dataservice))
 
@@ -99,8 +140,8 @@ const goToBusinessDocumentation = () => {
   window.open(dataservice.value?.business_documentation_url ?? undefined)
 }
 
-const getDatasetPage = (id: string) => {
-  return { name: 'datasets_detail', params: { item_id: id } }
+const getDatasetPage = (slug: string) => {
+  return { name: 'datasets_detail', params: { item_id: slug } }
 }
 
 useMeta({
@@ -108,23 +149,26 @@ useMeta({
     dataservice.value?.title &&
     `${capitalize(labels.singular)} - ${dataservice.value.title}`,
   description: () => dataservice.value?.description,
-  canonicalUrl: () => dataservice.value?.self_web_url
-})
-
-onMounted(() => {
-  dataserviceStore
-    .load(dataserviceId, { toasted: false, redirectNotFound: true })
-    .then(loadDatasets)
+  canonicalUrl: () => dataservice.value?.self_web_url,
+  noIndex: () => dataservice.value?.private
 })
 </script>
 
 <template>
-  <div class="fr-container">
-    <DsfrBreadcrumb class="fr-mb-1v" :links="links" />
+  <div class="fr-container fr-grid-row fr-grid-row--middle fr-mt-1v">
+    <div class="fr-col">
+      <DsfrBreadcrumb class="fr-mb-1v" :links="links" />
+    </div>
   </div>
-  <GenericContainer v-if="dataservice">
-    <div class="fr-grid-row fr-grid-row--gutters fr-mb-2w">
+  <GenericContainer v-if="dataservice" :key="dataservice.id">
+    <div class="fr-grid-row fr-grid-row--gutters fr-mt-1w fr-mb-2w">
       <div class="fr-col-12 fr-col-md-8">
+        <DsfrBadge
+          v-if="statusBadge"
+          class="fr-mb-2v"
+          :label="statusBadge.label"
+          :type="statusBadge.type"
+        />
         <h1 class="fr-mb-2v">{{ dataservice.title }}</h1>
         <ReadMore max-height="600">
           <!-- eslint-disable-next-line vue/no-v-html -->
@@ -132,78 +176,68 @@ onMounted(() => {
         </ReadMore>
       </div>
       <div class="fr-col-12 fr-col-md-4">
-        <!-- Producer -->
-        <h2 id="producer" class="subtitle fr-mb-1v">
-          <span>Producteur</span>
-        </h2>
-        <div
-          v-if="dataservice.organization"
-          class="fr-grid-row fr-grid-row--middle"
-        >
-          <OrganizationLogo
-            :object="dataservice"
-            :size="32"
-            class="fr-mr-1-5v"
-          />
-          <p class="fr-col fr-m-0">
-            <a class="fr-link" :href="dataservice.organization.page">
-              <OrganizationNameWithCertificate
-                :organization="dataservice.organization"
-              />
-            </a>
-          </p>
-        </div>
-        <!-- contact points -->
-        <template v-if="dataservice.contact_points?.length">
-          <h2 id="attributions" class="subtitle fr-mb-1v fr-mt-3v">Contact</h2>
-          <ContactPoints :contact-points="dataservice.contact_points" />
-        </template>
-        <!-- last update -->
-        <h2 class="subtitle fr-mt-3v fr-mb-1v">Dernière mise à jour</h2>
-        <div>{{ formatDate(dataservice.metadata_modified_at, true) }}</div>
-        <!-- rate limiting -->
-        <template v-if="dataservice.rate_limiting">
-          <h2 class="subtitle fr-mt-3v fr-mb-1v">Limite d'appels</h2>
-          <div>{{ dataservice.rate_limiting }}</div>
-        </template>
-        <!-- availability -->
-        <h2 class="subtitle fr-mt-3v fr-mb-1v">Taux de disponibilité</h2>
-        <div v-if="dataservice.availability">
-          {{ dataservice.availability }}%
-        </div>
-        <div v-else>Non communiqué</div>
-        <!-- access_type -->
-        <h2 class="subtitle fr-mt-3v fr-mb-1v">Accès</h2>
-        <DsfrBadge
-          v-if="dataservice.access_type === 'open'"
-          type="success"
-          label="Ouvert"
-          class="fr-mb-1v"
-          :no-icon="true"
-        ></DsfrBadge>
-        <DsfrBadge
-          v-if="dataservice.access_type === 'open_with_account'"
-          type="warning"
-          label="Ouvert avec compte"
-          class="fr-mb-1v"
-          :no-icon="true"
-        ></DsfrBadge>
-        <DsfrBadge
-          v-if="dataservice.access_type === 'restricted'"
-          type="warning"
-          label="Restreint"
-          class="fr-mb-1v"
-          :no-icon="true"
-        ></DsfrBadge>
-        <div v-if="dataservice.authorization_request_url" class="fr-mt-0">
-          <a
-            :href="dataservice.authorization_request_url"
-            rel="ugc nofollow noopener"
-            target="_blank"
-            class="fr-text--sm fr-link"
-            >Faire une demande d'habilitation</a
+        <SidebarList>
+          <!-- Producer -->
+          <SidebarItem id="producer" term="Producteur">
+            <SidebarOwner :object="dataservice" />
+          </SidebarItem>
+          <!-- contact points -->
+          <SidebarItem
+            v-if="dataservice.contact_points?.length"
+            id="attributions"
+            term="Contact"
           >
-        </div>
+            <ContactPoints :contact-points="dataservice.contact_points" />
+          </SidebarItem>
+          <!-- last update -->
+          <SidebarItem term="Dernière mise à jour">
+            {{ formatDate(dataservice.metadata_modified_at, 'short') }}
+          </SidebarItem>
+          <!-- rate limiting -->
+          <SidebarItem v-if="dataservice.rate_limiting" term="Limite d'appels">
+            {{ dataservice.rate_limiting }}
+          </SidebarItem>
+          <!-- availability -->
+          <SidebarItem term="Taux de disponibilité">
+            <template v-if="dataservice.availability">
+              {{ dataservice.availability }}%
+            </template>
+            <template v-else>Non communiqué</template>
+          </SidebarItem>
+          <!-- access_type -->
+          <SidebarItem term="Accès">
+            <DsfrBadge
+              v-if="dataservice.access_type === 'open'"
+              type="success"
+              label="Ouvert"
+              class="fr-mb-1v"
+              :no-icon="true"
+            ></DsfrBadge>
+            <DsfrBadge
+              v-if="dataservice.access_type === 'open_with_account'"
+              type="warning"
+              label="Ouvert avec compte"
+              class="fr-mb-1v"
+              :no-icon="true"
+            ></DsfrBadge>
+            <DsfrBadge
+              v-if="dataservice.access_type === 'restricted'"
+              type="warning"
+              label="Restreint"
+              class="fr-mb-1v"
+              :no-icon="true"
+            ></DsfrBadge>
+            <div v-if="dataservice.authorization_request_url" class="fr-mt-0">
+              <a
+                :href="dataservice.authorization_request_url"
+                rel="ugc nofollow noopener"
+                target="_blank"
+                class="fr-text--sm fr-link"
+                >Faire une demande d'habilitation</a
+              >
+            </div>
+          </SidebarItem>
+        </SidebarList>
         <!-- metrics -->
         <MetricsStatBoxes
           object-type="dataservice"
@@ -235,8 +269,8 @@ onMounted(() => {
         @click="isSwaggerOpened = !isSwaggerOpened"
       >
         <span class="fr-text--bold">Swagger</span>
-        <VIconCustom v-if="isSwaggerOpened" name="arrow-up-s-line" />
-        <VIconCustom v-else name="arrow-down-s-line" />
+        <VIconDsfr v-if="isSwaggerOpened" name="arrow-up-s-line" />
+        <VIconDsfr v-else name="arrow-down-s-line" />
       </button>
       <OpenApiViewer
         v-if="isSwaggerOpened"
@@ -244,14 +278,14 @@ onMounted(() => {
       />
     </div>
 
-    <DsfrTabs
-      v-model="activeTab"
+    <TabsWithCounts
+      v-model="activeIndex"
       class="fr-mt-4w"
       tab-list-name="Groupes d'attributs de l'API"
-      :tab-titles="tabTitles"
+      :tabs="tabs"
     >
       <!-- Données -->
-      <DsfrTabContent panel-id="tab-content-0" tab-id="tab-0">
+      <DsfrTabContent v-bind="tabIds(Tab.DATASETS)">
         <div id="datasets" class="fr-pb-2w">
           <h2 class="fr-mb-1v subtitle subtitle--uppercase">
             {{ `${total} jeu${total > 1 ? 'x' : ''} de données` }}
@@ -265,9 +299,11 @@ onMounted(() => {
               class="fr-col-12 fr-col-lg-6"
             >
               <CardComponent
-                :show-description="false"
+                :show-description-short="false"
                 :dataset="dataset"
-                :dataset-url="getDatasetPage(dataset.id)"
+                :dataset-url="getDatasetPage(dataset.slug)"
+                :organization-url="null"
+                title-tag="p"
               />
             </div>
           </div>
@@ -283,7 +319,7 @@ onMounted(() => {
       </DsfrTabContent>
 
       <!-- Discussions -->
-      <DsfrTabContent panel-id="tab-content-1" tab-id="tab-1">
+      <DsfrTabContent v-bind="tabIds(Tab.DISCUSSIONS)">
         <SimpleBanner
           v-if="!pageConf.resources_tabs.discussions.create"
           type="primary"
@@ -308,13 +344,14 @@ onMounted(() => {
         </SimpleBanner>
         <DiscussionsList
           v-if="showDiscussions"
+          ref="discussionsList"
           :subject="dataservice"
           empty-message="Il n'y a pas encore de discussion pour cette API."
         />
       </DsfrTabContent>
 
       <!-- Informations -->
-      <DsfrTabContent panel-id="tab-content-2" tab-id="tab-2">
+      <DsfrTabContent v-bind="tabIds(Tab.INFORMATIONS)">
         <div class="fr-pb-3w">
           <h2 class="fr-mb-3w subtitle subtitle--uppercase">
             Informations techniques
@@ -341,7 +378,7 @@ onMounted(() => {
           </div>
         </div>
       </DsfrTabContent>
-    </DsfrTabs>
+    </TabsWithCounts>
   </GenericContainer>
 </template>
 

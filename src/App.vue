@@ -3,38 +3,72 @@ import { Toaster } from '@datagouv/components-next'
 
 import config from '@/config'
 
+import { DsfrFooter } from '@gouvminint/vue-dsfr'
 import HeaderComponent from './components/header/HeaderComponent.vue'
 import type { InfoToAnnounce } from './components/LiveRegion.vue'
 import LiveRegion from './components/LiveRegion.vue'
 import SkipLinks, { type SkipLinksProps } from './components/SkipLinks.vue'
+import SurveyModal from './components/SurveyModal.vue'
 import {
   AccessibilityPropertiesKey,
   type AccessibilityPropertiesType
 } from './model/injectionKeys'
 import { useUserStore } from './store/UserStore'
 import { fromMarkdown } from './utils'
+import { useWebsiteConfig } from './utils/config'
 
 const userStore = useUserStore()
+const route = useRoute()
 const isNoticeClosed = ref(false)
 
-const skipLinks: SkipLinksProps['links'] = [
+const liveInfos: Ref<InfoToAnnounce[] | undefined> = ref()
+
+const noticeContent = computed(() => {
+  if (!config.website.notice?.display) return
+  return fromMarkdown(config.website.notice?.content, true).html
+})
+
+const siteID = config.site_id
+const isLoggedIn = computed(() => userStore.$state.isLoggedIn)
+const hideHeaderSearch = computed(
+  () => route.name === 'home' && !!config.website.header.search.hide_on_home
+)
+
+// on mobile, the header menu and search live in modals only opened by their header buttons
+// focus the button first so the modal returns focus to it when closing
+const openMobileModal = (buttonSelector: string) => (event: MouseEvent) => {
+  const button = document.querySelector<HTMLButtonElement>(buttonSelector)
+  if (button?.checkVisibility()) {
+    event.preventDefault()
+    button.focus()
+    button.click()
+  }
+}
+
+const skipLinks = computed<SkipLinksProps['links']>(() => [
   {
     id: 'main-content',
     text: 'Aller au contenu'
   },
   {
     id: 'main-nav',
-    text: 'Aller au menu principal'
+    text: 'Aller au menu principal',
+    onClick: openMobileModal('header #button-menu')
+  },
+  ...(config.website.header.search.display && !hideHeaderSearch.value
+    ? [
+        {
+          id: 'header-searchbar',
+          text: 'Aller à la recherche',
+          onClick: openMobileModal('header .fr-btn--search')
+        }
+      ]
+    : []),
+  {
+    id: 'footer',
+    text: 'Aller au pied de page'
   }
-]
-const liveInfos: Ref<InfoToAnnounce[] | undefined> = ref()
-
-const noticeContent = computed(() => {
-  if (!config.website.notice?.display) return
-  return fromMarkdown(config.website.notice?.content, true)
-})
-
-const isLoggedIn = computed(() => userStore.$state.isLoggedIn)
+])
 
 const userName = computed(() => userStore.userName)
 const quickLinks = computed(() => {
@@ -87,15 +121,8 @@ onMounted(() => {
   userStore.init()
 })
 
-const logoService = config.website.service_logo
-const logoText = config.website.rf_title
-const serviceTitle = config.website.title
-const logoOperator = config.website.logo_operator?.src
-const logoOperatorHeight = config.website.logo_operator?.header?.height
-const logoOperatorWidth = config.website.logo_operator?.header?.width
-const footerPhrase = config.website.footer_phrase
-const footerExternalLinks = config.website.footer_external_links
-const footerMandatoryLinks = config.website.footer_mandatory_links
+const { footer, rf_title, title } = useWebsiteConfig()
+const { logo, phrase, external_links, mandatory_links } = footer
 
 const skipLinksComp =
   useTemplateRef<InstanceType<typeof SkipLinks>>('skipLinksComp')
@@ -124,10 +151,15 @@ provide(AccessibilityPropertiesKey, setAccessibilityProperties)
 <template>
   <Toaster rich-colors />
   <div id="tooltips" />
-  <SkipLinks ref="skipLinksComp" :links="skipLinks" />
+  <!-- fullscreen mode is responsible for its own skiplinks -->
+  <SkipLinks
+    v-if="!route.meta.fullscreen"
+    ref="skipLinksComp"
+    :links="skipLinks"
+  />
   <LiveRegion v-if="liveInfos" :infos="liveInfos" aria-live-mode="assertive" />
   <DsfrNotice
-    v-if="!isNoticeClosed && noticeContent"
+    v-if="!route.meta.fullscreen && !isNoticeClosed && noticeContent"
     :closeable="config.website.notice?.closeable ? true : undefined"
     @close="isNoticeClosed = true"
   >
@@ -135,36 +167,39 @@ provide(AccessibilityPropertiesKey, setAccessibilityProperties)
     <span v-html="noticeContent"></span>
   </DsfrNotice>
   <HeaderComponent
+    v-if="!route.meta.fullscreen"
     :user-name="userName"
     :quick-links="quickLinks"
-    :logo-operator-height
-    :logo-operator-width
-    :custom-search="true"
+    :hide-search="hideHeaderSearch"
   />
 
-  <main id="main-content" role="main">
+  <main id="main-content" :class="siteID" role="main" tabindex="-1">
     <RouterView />
   </main>
 
   <DsfrFooter
-    class="fr-mt-16w"
-    :logo-text="logoText"
-    :operator-img-src="logoOperator"
+    v-if="!route.meta.fullscreen"
+    :class="[siteID, 'fr-mt-16w']"
+    tabindex="-1"
+    :logo-text="rf_title"
+    :operator-img-src="logo?.src"
     :operator-img-style="{
-      height: logoOperatorHeight,
-      width: logoOperatorWidth
+      height: logo?.height,
+      width: logo?.width
     }"
-    :service-logo-src="logoService"
-    :desc-text="footerPhrase"
-    :ecosystem-links="footerExternalLinks"
-    :mandatory-links="footerMandatoryLinks"
-    :home-title="`Retour à l'accueil du site - ${serviceTitle}`"
+    :operator-to="logo?.href"
+    :operator-img-alt="logo?.alt"
+    :desc-text="phrase"
+    :ecosystem-links="external_links"
+    :mandatory-links="mandatory_links"
+    :home-title="`Retour à l'accueil du site - ${title}`"
   />
+  <SurveyModal />
 </template>
 
 <!-- global styles -->
 <style>
-.es__tiles__list {
+.tiles-list {
   list-style-type: none;
 }
 .justify-end {
@@ -176,5 +211,8 @@ provide(AccessibilityPropertiesKey, setAccessibilityProperties)
 }
 .fr-footer__logo {
   max-width: 100%;
+}
+.culture.fr-mt-16w {
+  margin-top: 0 !important;
 }
 </style>

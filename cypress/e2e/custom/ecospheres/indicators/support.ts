@@ -2,8 +2,10 @@ import type {
   Indicator,
   IndicatorExtras
 } from '@/custom/ecospheres/model/indicator'
-import { datasetFactory } from 'cypress/support/factories/datasets_factory'
-import { resourceFactory } from 'cypress/support/factories/resources_factory'
+import { datasetFactory } from '@/fixtures/factories/datasets_factory'
+import { resourceFactory } from '@/fixtures/factories/resources_factory'
+import type { Resource } from '@/model/resource'
+import type { StaticResponse } from 'cypress/types/net-stubbing'
 
 // Helper to create an indicator from a dataset
 export function createIndicator(
@@ -50,16 +52,37 @@ export function createIndicator(
           }
         }
       ],
+      next_expected_update_quarter: 'Q3 2025',
       ...extraOverrides
     }
   }
 
-  // DatasetV2WithFullObject replaces license/frequency/spatial with richer objects; license/frequency default to null.
+  // DatasetV2WithFullObject replaces license/frequency/spatial with richer objects.
   return {
     ...dataset,
-    license: null,
-    frequency: null,
-    spatial: { granularity: { id: 'fr:region', name: 'Région' }, zones: [] },
+    temporal_coverage: { start: '2020-01-01', end: '2022-12-31' },
+    license: {
+      id: 'fr-lo',
+      title: 'Licence Ouverte / Open Licence',
+      alternate_titles: [],
+      alternate_urls: [],
+      flags: [],
+      maintainer: 'Etalab',
+      url: 'https://www.etalab.gouv.fr/licence-ouverte-open-licence'
+    },
+    frequency: { id: 'annual', label: 'Annuelle' },
+    spatial: {
+      granularity: { id: 'fr:region', name: 'Région française' },
+      zones: [
+        {
+          code: '11',
+          id: 'fr:region:11',
+          level: 'fr:region',
+          name: 'Île-de-France',
+          uri: ''
+        }
+      ]
+    },
     extras
   }
 }
@@ -79,4 +102,16 @@ export function createIndicatorResource(maille: string = 'region') {
       }
     }
   })
+}
+
+// mocks the tabular API data endpoint of a resource, empty by default
+export function interceptTabularData(
+  resource: Resource,
+  response: StaticResponse = { statusCode: 200, body: { data: [] } }
+) {
+  return cy.intercept(
+    'GET',
+    `https://tabular-api*.data.gouv.fr/api/resources/${resource.id}/data/**`,
+    response
+  )
 }

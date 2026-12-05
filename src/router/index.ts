@@ -2,8 +2,12 @@ import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 
 import config from '@/config'
 import type { StaticPageConfig } from '@/model/config'
+import { rewriteDiscussionHash } from '@/router/deeplinks'
+import LocalStorageService from '@/services/LocalStorageService'
+import { useResourceExplorer } from '@/utils/explorer'
 import NotFoundView from '@/views/NotFoundView.vue'
 import StaticPageView from '@/views/StaticPageView.vue'
+import { toast } from '@datagouv/components-next'
 
 // common/default routes
 const defaultRoutes: RouteRecordRaw[] = [
@@ -15,6 +19,43 @@ const defaultRoutes: RouteRecordRaw[] = [
       title: 'Accueil'
     },
     component: async () => await import('@/views/HomeView.vue')
+  },
+  // fullscreen resource explorer, opt-in per site
+  {
+    path: '/explore/:item_id',
+    name: 'explore',
+    meta: {
+      fullscreen: true,
+      preserveScrollOnReplace: true
+    },
+    component: async () =>
+      await import('@/views/datasets/DatasetExploreView.vue'),
+    beforeEnter: () => {
+      const { eligible } = useResourceExplorer()
+      if (!eligible.value) {
+        return { name: 'not_found' }
+      }
+    }
+  },
+  // design system showcase
+  {
+    path: '/_design',
+    component: async () => await import('@/views/design/DesignLayoutView.vue'),
+    children: [
+      {
+        path: '',
+        redirect: { name: 'design_cards' }
+      },
+      {
+        path: 'cards',
+        name: 'design_cards',
+        meta: {
+          title: 'Cartes'
+        },
+        component: async () =>
+          await import('@/views/design/DesignCardsView.vue')
+      }
+    ]
   },
   // technical pages
   {
@@ -28,7 +69,7 @@ const defaultRoutes: RouteRecordRaw[] = [
 ]
 
 // static pages
-const pages = (config.website.router.static_pages ?? []).map(
+const pages: RouteRecordRaw[] = (config.website.router.static_pages ?? []).map(
   (item: StaticPageConfig) => {
     return {
       path: item.route,
@@ -45,6 +86,15 @@ if (config.website.oauth_option === true) {
     {
       path: '/login',
       name: 'login',
+      // the oauth flow relies on localStorage to persist PKCE state across the redirect
+      beforeEnter: () => {
+        if (!LocalStorageService.isAvailable()) {
+          toast.error(
+            'La connexion nécessite que votre navigateur autorise le stockage local.'
+          )
+          return { name: 'home' }
+        }
+      },
       component: async () => await import('@/views/LoginView.vue')
     },
     {
@@ -103,7 +153,7 @@ const routerPromise = siteRoutesPromise.then((siteRoutes) => {
     path: '/:pathMatch(.*)',
     component: NotFoundView
   })
-  return createRouter({
+  const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
     routes,
     scrollBehavior(to, from, savedPosition) {
@@ -112,12 +162,27 @@ const routerPromise = siteRoutesPromise.then((siteRoutes) => {
         return false
       }
       if (to.hash !== '') {
-        return {
-          el: to.hash
+        // Only scroll if the element is already in the DOM. If it isn't (async content),
+        // useHashScroll in the target component can take over if wired.
+        if (document.querySelector(to.hash)) {
+          return { el: to.hash }
         }
+        return false
+      }
+      // Preserve scroll when switching tabs or query on a detail page, unless back/forward
+      if (
+        to.meta.objectType &&
+        to.name === from.name &&
+        to.params.item_id === from.params.item_id
+      ) {
+        return savedPosition ?? false
       }
       // Preserve scroll when switching between search list pages (e.g. datasets ↔ indicators)
       if (to.meta.searchConfig && from.meta.searchConfig) {
+        return false
+      }
+      // When asked explicitely by route, do not scroll to top when navigating on the same page
+      if (to.path === from.path && to.meta.preserveScrollOnReplace) {
         return false
       }
       if (savedPosition !== null) {
@@ -127,6 +192,8 @@ const routerPromise = siteRoutesPromise.then((siteRoutes) => {
       }
     }
   })
+  router.beforeEach(rewriteDiscussionHash)
+  return router
 })
 
 export default routerPromise

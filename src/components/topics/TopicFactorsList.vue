@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import SearchComponent from '@/components/SearchComponent.vue'
 import type { DatasetV2 } from '@datagouv/components-next'
+import { DataserviceCard, toast } from '@datagouv/components-next'
+import { RiBookShelfLine, RiTerminalLine } from '@remixicon/vue'
 import { capitalize, computed, nextTick, ref, type Ref } from 'vue'
 
 import { useAnimationConstants } from '@/utils/constants'
@@ -15,6 +17,7 @@ import type { ResolvedFactor } from '@/model/topic'
 import { useTopicElementStore } from '@/store/TopicElementStore'
 import { isAvailable } from '@/utils/topic'
 
+import CardTypeBadge from '@/components/CardTypeBadge.vue'
 import { useCurrentPageConf } from '@/router/utils'
 import { useResourceStore } from '@/store/ResourceStore'
 import { basicSlugify, fromMarkdown } from '@/utils'
@@ -24,14 +27,13 @@ import { fetchAllOgcResources } from '@/utils/ogcServices'
 import { openTopicInQgis } from '@/utils/qgis'
 import { isOnlyNoGroup, useFactorsFilter, useGroups } from '@/utils/topicGroups'
 import { useTopicReferencedContent } from '@/utils/topicReferencedContent'
-import DataserviceInTopicCard from './DataserviceInTopicCard.vue'
 import DatasetInTopicCard from './DatasetInTopicCard.vue'
+import TopicCard from './TopicCard.vue'
 import TopicGroup from './TopicGroup.vue'
-import TopicInTopicCard from './TopicInTopicCard.vue'
 
 const factors = defineModel({
   type: Array<ResolvedFactor>,
-  default: []
+  default: () => []
 })
 
 const props = defineProps({
@@ -248,6 +250,18 @@ const navigateToElement = (elementId: string) => {
   })
 }
 
+const copyPermalink = async (factorId: string, event: MouseEvent) => {
+  event.preventDefault()
+  const url = new URL(window.location.href)
+  url.hash = `factor-${factorId}`
+  try {
+    await navigator.clipboard.writeText(url.toString())
+    toast.success('Lien copié dans le presse-papiers')
+  } catch {
+    toast.error('Impossible de copier le lien')
+  }
+}
+
 defineExpose({
   navigateToElement,
   hasOgcResources,
@@ -320,45 +334,74 @@ defineExpose({
               @edit-group-name="handleRenameGroup"
               @delete-group="handleDeleteGroup"
             >
-              <template v-if="isEdit" #factorActions="{ factor, index }">
-                <DsfrButton
-                  size="sm"
-                  icon="fr-icon-edit-line"
-                  label="Éditer"
-                  tertiary
-                  icon-only
-                  :on-click="() => editFactor(factor, index, group)"
-                  class="test__edit_factor_btn"
+              <template #factorActions="{ factor, index }">
+                <a
+                  v-if="factor.id"
+                  :href="`#factor-${factor.id}`"
+                  class="fr-btn fr-btn--sm fr-btn--tertiary fr-icon-links-line test__permalink_factor_btn"
+                  :title="`Copier le lien permanent vers ${factor.title}`"
+                  @click="copyPermalink(factor.id, $event)"
                 />
-                <DsfrButton
-                  size="sm"
-                  icon="fr-icon-delete-line"
-                  label="Supprimer"
-                  tertiary
-                  icon-only
-                  :on-click="() => handleRemoveFactor(group, index)"
-                  class="test__delete_factor_btn"
-                />
+                <template v-if="isEdit">
+                  <DsfrButton
+                    size="sm"
+                    icon="fr-icon-edit-line"
+                    label="Éditer"
+                    tertiary
+                    icon-only
+                    :on-click="() => editFactor(factor, index, group)"
+                    class="test__edit_factor_btn"
+                  />
+                  <DsfrButton
+                    size="sm"
+                    icon="fr-icon-delete-line"
+                    label="Supprimer"
+                    tertiary
+                    icon-only
+                    :on-click="() => handleRemoveFactor(group, index)"
+                    class="test__delete_factor_btn"
+                  />
+                </template>
               </template>
               <template #factorContent="{ factor }">
                 <!-- eslint-disable-next-line vue/no-v-html -->
-                <div v-html="fromMarkdown(factor.description)"></div>
+                <div v-html="fromMarkdown(factor.description).html" />
                 <DatasetInTopicCard
                   v-if="getDatasetForFactor(factor)"
                   :factor="factor"
                   :dataset-content="getDatasetForFactor(factor)!"
                 />
-                <TopicInTopicCard
+                <CardTypeBadge
                   v-else-if="getTopicForFactor(factor)"
-                  :page-key="pageKey"
-                  :topic="getTopicForFactor(factor)!"
+                  :label="labels.singular"
+                  :icon="RiBookShelfLine"
                   class="fr-my-2w"
-                />
-                <DataserviceInTopicCard
+                >
+                  <TopicCard
+                    :page-key="pageKey"
+                    :topic="getTopicForFactor(factor)!"
+                    :show-description="false"
+                    :show-tags="false"
+                    title-tag="p"
+                  />
+                </CardTypeBadge>
+                <CardTypeBadge
                   v-else-if="getDataserviceForFactor(factor)"
-                  :dataservice="getDataserviceForFactor(factor)!"
+                  label="API"
+                  :icon="RiTerminalLine"
                   class="fr-my-2w"
-                />
+                >
+                  <DataserviceCard
+                    :dataservice="getDataserviceForFactor(factor)!"
+                    :dataservice-url="{
+                      name: 'dataservices_detail',
+                      params: { item_id: getDataserviceForFactor(factor)!.slug }
+                    }"
+                    :organization-url="null"
+                    :show-description="false"
+                    title-tag="p"
+                  />
+                </CardTypeBadge>
                 <div
                   v-if="
                     !getTopicForFactor(factor) &&
@@ -436,11 +479,5 @@ details[open] summary::marker {
 }
 :deep(search) {
   margin-inline-start: auto;
-}
-
-/* Intensify contrast for topic and dataset cards badges */
-:deep(.fr-badge--mention-grey) {
-  background-color: #cecece;
-  color: var(--text-default-grey) !important;
 }
 </style>

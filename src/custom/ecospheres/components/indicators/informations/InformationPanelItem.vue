@@ -27,19 +27,28 @@ const _class = props.isRow ? ['fr-col-12'] : ['fr-col-12', 'fr-col-sm-6']
 <template>
   <!-- eslint-disable vue/no-v-html -->
   <div :class="_class">
-    <h3 class="subtitle fr-mb-2v">{{ title }}</h3>
-    <slot v-if="$slots.default"></slot>
-    <div
-      v-else-if="isMarkdown"
-      class="fr-m-0 markdown"
-      v-html="fromMarkdown(value)"
-    ></div>
-    <p v-else class="fr-m-0">{{ value }}</p>
+    <dt class="fr-mb-1v fr-p-0 text-sm font-bold">{{ title }}</dt>
+    <dd class="fr-p-0 fr-m-0 text-sm text-gray-medium">
+      <slot v-if="$slots.default" />
+      <div
+        v-else-if="isMarkdown"
+        class="markdown"
+        v-html="fromMarkdown(value).html"
+      />
+      <p v-else class="fr-m-0 text-sm">{{ value }}</p>
+    </dd>
   </div>
 </template>
 
 <style scoped>
+dt {
+  line-height: 1.25rem;
+  color: var(--text-title-grey);
+}
+
 :deep(.markdown > p) {
   margin-block-end: 0.5em;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 </style>

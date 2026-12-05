@@ -1,10 +1,11 @@
+import { dataserviceFactory } from '@/fixtures/factories/dataservices_factory'
+import { datasetFactory } from '@/fixtures/factories/datasets_factory'
+import { discussionFactory } from '@/fixtures/factories/discussions_factory'
 import type {
   Dataservice,
   DatasetV2,
   DatasetV2WithFullObject
 } from '@datagouv/components-next'
-import { dataserviceFactory } from '../../../../support/factories/dataservices_factory'
-import { datasetFactory } from '../../../../support/factories/datasets_factory'
 import { createIndicator } from '../indicators/support'
 
 /**
@@ -18,6 +19,7 @@ function createMockedDataservice(
 
   // Mock the dataservice itself
   cy.mockDatagouvObject('dataservices', dataservice.id, dataservice)
+  cy.mockDatagouvObject('dataservices', dataservice.slug, dataservice)
   cy.mockDataserviceMetricsApi(dataservice.id)
 
   // Mock the datasets for this dataservice
@@ -76,8 +78,8 @@ describe('Dataservices (API) - Detail Page', () => {
 
   describe('Basic Information Display', () => {
     beforeEach(() => {
-      cy.visit(`/dataservices/${testDataservice.id}`)
-      cy.wait(`@get_dataservices_${testDataservice.id}`)
+      cy.visit(`/dataservices/${testDataservice.slug}`)
+      cy.wait(`@get_dataservices_${testDataservice.slug}`)
     })
 
     it('should display the dataservice title', () => {
@@ -104,12 +106,12 @@ describe('Dataservices (API) - Detail Page', () => {
 
   describe('Producer Information', () => {
     beforeEach(() => {
-      cy.visit(`/dataservices/${testDataservice.id}`)
-      cy.wait(`@get_dataservices_${testDataservice.id}`)
+      cy.visit(`/dataservices/${testDataservice.slug}`)
+      cy.wait(`@get_dataservices_${testDataservice.slug}`)
     })
 
     it('should display producer section', () => {
-      cy.contains('h2', 'Producteur').should('be.visible')
+      cy.contains('dt', 'Producteur').should('be.visible')
     })
 
     it('should display organization name', () => {
@@ -121,8 +123,8 @@ describe('Dataservices (API) - Detail Page', () => {
 
   describe('Metadata Display', () => {
     beforeEach(() => {
-      cy.visit(`/dataservices/${testDataservice.id}`)
-      cy.wait(`@get_dataservices_${testDataservice.id}`)
+      cy.visit(`/dataservices/${testDataservice.slug}`)
+      cy.wait(`@get_dataservices_${testDataservice.slug}`)
     })
 
     it('should display last update date', () => {
@@ -147,8 +149,8 @@ describe('Dataservices (API) - Detail Page', () => {
 
   describe('Contact Points', () => {
     beforeEach(() => {
-      cy.visit(`/dataservices/${testDataservice.id}`)
-      cy.wait(`@get_dataservices_${testDataservice.id}`)
+      cy.visit(`/dataservices/${testDataservice.slug}`)
+      cy.wait(`@get_dataservices_${testDataservice.slug}`)
     })
 
     it('should display contact points when available', () => {
@@ -159,8 +161,8 @@ describe('Dataservices (API) - Detail Page', () => {
 
   describe('Documentation Links', () => {
     beforeEach(() => {
-      cy.visit(`/dataservices/${testDataservice.id}`)
-      cy.wait(`@get_dataservices_${testDataservice.id}`)
+      cy.visit(`/dataservices/${testDataservice.slug}`)
+      cy.wait(`@get_dataservices_${testDataservice.slug}`)
       cy.intercept('GET', 'https://example.com/docs/swagger.json', {
         statusCode: 200,
         body: {}
@@ -189,8 +191,8 @@ describe('Dataservices (API) - Detail Page', () => {
 
   describe('Tabs Navigation', () => {
     beforeEach(() => {
-      cy.visit(`/dataservices/${testDataservice.id}`)
-      cy.wait(`@get_dataservices_${testDataservice.id}`)
+      cy.visit(`/dataservices/${testDataservice.slug}`)
+      cy.wait(`@get_dataservices_${testDataservice.slug}`)
     })
 
     it('should display all three tabs', () => {
@@ -203,7 +205,7 @@ describe('Dataservices (API) - Detail Page', () => {
       cy.wait('@getDataserviceDatasets')
 
       // The datasets tab content should be visible
-      cy.get('#tab-content-0').should('be.visible')
+      cy.get('#tab-content-datasets').should('be.visible')
       cy.contains(`${testDatasets.length} jeux de données`).should('be.visible')
     })
 
@@ -219,7 +221,7 @@ describe('Dataservices (API) - Detail Page', () => {
       cy.contains('button', 'Discussions').click()
 
       // Discussions tab content should be visible
-      cy.get('#tab-content-1').should('be.visible')
+      cy.get('#tab-content-discussions').should('be.visible')
       cy.contains("Il n'y a pas encore de discussion pour cette API").should(
         'be.visible'
       )
@@ -229,10 +231,116 @@ describe('Dataservices (API) - Detail Page', () => {
       cy.contains('button', 'Informations').click()
 
       // Informations tab content should be visible
-      cy.get('#tab-content-2').should('be.visible')
+      cy.get('#tab-content-informations').should('be.visible')
       cy.contains('Informations techniques').should('be.visible')
       cy.contains('ID').should('be.visible')
       cy.contains(testDataservice.id).should('be.visible')
+    })
+  })
+
+  describe('Slug URL', () => {
+    it('should replace the id with the slug without reloading', () => {
+      cy.visit(`/dataservices/${testDataservice.id}`)
+      cy.wait(`@get_dataservices_${testDataservice.id}`)
+      cy.wait('@getDataserviceDatasets')
+
+      cy.location('pathname').should(
+        'eq',
+        `/dataservices/${testDataservice.slug}`
+      )
+      cy.get('h1').should('contain', testDataservice.title)
+      cy.get('@getDataserviceDatasets.all').should('have.length', 1)
+    })
+  })
+
+  describe('Addressable tabs', () => {
+    const basePath = () => `/dataservices/${testDataservice.slug}`
+
+    it('should reflect the selected tab in the URL', () => {
+      cy.visit(basePath())
+      cy.wait(`@get_dataservices_${testDataservice.slug}`)
+
+      cy.contains('button', 'Discussions').click()
+      cy.location('pathname').should('eq', `${basePath()}/discussions`)
+
+      cy.contains('button', 'Données').click()
+      cy.location('pathname').should('eq', basePath())
+    })
+
+    it('should open the tab from the URL', () => {
+      cy.visit(`${basePath()}/informations`)
+      cy.wait(`@get_dataservices_${testDataservice.slug}`)
+
+      cy.get('#tab-content-informations').should('be.visible')
+      cy.get('[role="tab"][aria-selected="true"]').should(
+        'contain',
+        'Informations'
+      )
+    })
+
+    it('should fall back to the default tab for an unknown slug', () => {
+      cy.visit(`${basePath()}/unknown`)
+      cy.wait(`@get_dataservices_${testDataservice.slug}`)
+
+      cy.get('#tab-content-datasets').should('be.visible')
+      cy.get('[role="tab"][aria-selected="true"]').should('contain', 'Données')
+    })
+
+    it('should not scroll to top when switching tabs', () => {
+      // short viewport so the tabs are below the fold
+      cy.viewport(1280, 400)
+      cy.visit(basePath())
+      cy.wait(`@get_dataservices_${testDataservice.slug}`)
+
+      cy.get('[role="tablist"]').scrollIntoView()
+      cy.window().its('scrollY').should('be.gt', 0)
+      cy.contains('button', 'Discussions').click()
+      cy.location('pathname').should('eq', `${basePath()}/discussions`)
+      cy.window().its('scrollY').should('be.gt', 0)
+    })
+  })
+
+  describe('Tab counts', () => {
+    it('should show the linked datasets count on the Données tab and the discussions count on the Discussions tab', () => {
+      const countsDataservice = createMockedDataservice(
+        {
+          metrics: {
+            discussions: 6,
+            discussions_open: 0,
+            followers: 0,
+            reuses: 0,
+            views: 0
+          }
+        },
+        datasetFactory.many(3)
+      )
+
+      // Differs from metrics.discussions: the tab shows the loaded list's total
+      cy.mockDatagouvObjectList('discussions', discussionFactory.many(2))
+
+      cy.visit(`/dataservices/${countsDataservice.slug}`)
+      cy.wait(`@get_dataservices_${countsDataservice.slug}`)
+      cy.wait('@getDataserviceDatasets')
+
+      cy.contains('button', 'Données (3)').should('be.visible')
+      cy.contains('button', 'Discussions (2)').should('be.visible')
+      cy.contains('button', 'Informations')
+        .find('sup.tab-count')
+        .should('not.exist')
+    })
+
+    it('should show the linked datasets count when visited by slug', () => {
+      const slugDataservice = createMockedDataservice(
+        {},
+        datasetFactory.many(3)
+      )
+
+      cy.visit(`/dataservices/${slugDataservice.slug}`)
+      cy.wait(`@get_dataservices_${slugDataservice.slug}`)
+      cy.wait('@getDataserviceDatasets')
+
+      cy.contains('button', 'Données (3)').should('be.visible')
+      cy.contains('3 jeux de données').should('be.visible')
     })
   })
 
@@ -242,8 +350,8 @@ describe('Dataservices (API) - Detail Page', () => {
         access_type: 'open_with_account'
       })
 
-      cy.visit(`/dataservices/${restrictedDataservice.id}`)
-      cy.wait(`@get_dataservices_${restrictedDataservice.id}`)
+      cy.visit(`/dataservices/${restrictedDataservice.slug}`)
+      cy.wait(`@get_dataservices_${restrictedDataservice.slug}`)
 
       cy.contains('Ouvert avec compte').should('be.visible')
     })
@@ -254,8 +362,8 @@ describe('Dataservices (API) - Detail Page', () => {
         authorization_request_url: 'https://example.com/request-access'
       })
 
-      cy.visit(`/dataservices/${restrictedDataservice.id}`)
-      cy.wait(`@get_dataservices_${restrictedDataservice.id}`)
+      cy.visit(`/dataservices/${restrictedDataservice.slug}`)
+      cy.wait(`@get_dataservices_${restrictedDataservice.slug}`)
 
       cy.contains('Restreint').should('be.visible')
       cy.contains("Faire une demande d'habilitation").should('be.visible')
@@ -266,11 +374,34 @@ describe('Dataservices (API) - Detail Page', () => {
         availability: null
       })
 
-      cy.visit(`/dataservices/${noAvailabilityDataservice.id}`)
-      cy.wait(`@get_dataservices_${noAvailabilityDataservice.id}`)
+      cy.visit(`/dataservices/${noAvailabilityDataservice.slug}`)
+      cy.wait(`@get_dataservices_${noAvailabilityDataservice.slug}`)
 
       cy.contains('Taux de disponibilité').should('be.visible')
       cy.contains('Non communiqué').should('be.visible')
+    })
+  })
+
+  describe('Status badge', () => {
+    it('should display the "Archivé" badge for an archived dataservice', () => {
+      const archivedDataservice = createMockedDataservice({
+        archived_at: '2026-10-03T00:00:00+00:00'
+      })
+
+      cy.visit(`/dataservices/${archivedDataservice.slug}`)
+      cy.wait(`@get_dataservices_${archivedDataservice.slug}`)
+
+      cy.contains('.fr-badge', 'Archivé').should('be.visible')
+    })
+
+    it('should not display a status badge for a public dataservice', () => {
+      cy.visit(`/dataservices/${testDataservice.slug}`)
+      cy.wait(`@get_dataservices_${testDataservice.slug}`)
+
+      cy.get('h1').should('contain', testDataservice.title)
+      cy.contains('.fr-badge', 'Archivé').should('not.exist')
+      cy.contains('.fr-badge', 'Brouillon').should('not.exist')
+      cy.contains('.fr-badge', 'Supprimé').should('not.exist')
     })
   })
 
@@ -279,8 +410,8 @@ describe('Dataservices (API) - Detail Page', () => {
       // Create a dataservice with no datasets
       const emptyDataservice = createMockedDataservice()
 
-      cy.visit(`/dataservices/${emptyDataservice.id}`)
-      cy.wait(`@get_dataservices_${emptyDataservice.id}`)
+      cy.visit(`/dataservices/${emptyDataservice.slug}`)
+      cy.wait(`@get_dataservices_${emptyDataservice.slug}`)
 
       cy.contains('0 jeu de données').should('be.visible')
     })
@@ -298,8 +429,8 @@ describe('Dataservices (API) - Detail Page', () => {
 
       const ds = createMockedDataservice({}, [regularDataset, indicatorDataset])
 
-      cy.visit(`/dataservices/${ds.id}`)
-      cy.wait(`@get_dataservices_${ds.id}`)
+      cy.visit(`/dataservices/${ds.slug}`)
+      cy.wait(`@get_dataservices_${ds.slug}`)
       cy.wait('@getDataserviceDatasets')
 
       // Check that both datasets are displayed
