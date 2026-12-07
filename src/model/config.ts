@@ -30,6 +30,8 @@ export interface MenuConfig {
   text: string
   to: string
   external?: boolean
+  // renders the entry as a dropdown of these links
+  links?: MenuConfig[]
 }
 
 export interface PageFilterValueConf {
@@ -162,6 +164,8 @@ export type DatasetsConf = {
   harvest_backends_quality_warning: string[]
   show_extended_information_panel: boolean
   resources_explorer_enabled?: boolean
+  // always on, without the opt-in banner; implies resources_explorer_enabled
+  resources_explorer_forced?: boolean
 }
 
 interface Logo {

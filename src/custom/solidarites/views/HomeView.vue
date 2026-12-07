@@ -57,7 +57,7 @@ const doSearch = (q: string) => {
 
             <div class="big-search">
               <DsfrSearchBar
-                id="big-select-search"
+                id="big-searchbar"
                 v-model="searchQuery"
                 label="Recherchez une donnée"
                 :placeholder="config.website.header.search.placeholder"
