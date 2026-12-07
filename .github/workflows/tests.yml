@@ -74,8 +74,9 @@ jobs:
         env:
           SITE: ${{ matrix.site_id }}
           BASE_REF: ${{ github.base_ref }}
+          DEPLOY_ENVS: demo preprod prod
         run: |
-          for env in demo preprod prod; do
+          for env in $DEPLOY_ENVS; do
             if [ "$BASE_REF" = "$SITE-$env" ]; then echo "VITE_DEPLOY_ENV=$env" >> $GITHUB_ENV; fi
           done
       - run: VITE_SITE_ID=${{ matrix.site_id }} pnpm run build -- --mode test

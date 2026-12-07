@@ -162,10 +162,11 @@ jobs:
         if: env.SHOULD_DEPLOY == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          DEPLOY_ENVS: demo preprod prod
         run: |
           BASE_REF=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json baseRefName --jq .baseRefName)
           DEPLOY_ENV=""
-          for env in demo preprod prod; do
+          for env in $DEPLOY_ENVS; do
             if [ "$BASE_REF" = "$SITE-$env" ]; then DEPLOY_ENV=$env; fi
           done
           echo "Base branch: $BASE_REF, deploy env: ${DEPLOY_ENV:-<none>}"

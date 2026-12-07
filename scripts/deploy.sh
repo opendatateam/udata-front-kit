@@ -6,7 +6,7 @@ set -eu
 
 # Discover valid sites from configs directory
 VALID_SITES=$(find configs -maxdepth 1 -mindepth 1 -type d -exec basename {} \; | sort | tr '\n' ' ')
-VALID_ENVS="demo preprod prod"
+DEPLOY_ENVS="demo preprod prod"
 
 # Workflow that tags the deploy branch, builds the image and creates the release
 DEPLOY_WORKFLOW="deploy-site.yml"
@@ -42,7 +42,7 @@ Commands:
 
 Arguments (prepare):
   site       Site name (${VALID_SITES})
-  env        Environment (${VALID_ENVS})
+  env        Environment (${DEPLOY_ENVS})
 
 Arguments (deploy):
   pr         PR number or URL, targeting {site}-{env}
@@ -77,8 +77,8 @@ validate_site() {
 
 validate_env() {
   local env=$1
-  if [[ ! " $VALID_ENVS " =~ " $env " ]]; then
-    error "Invalid environment '$env'. Must be: $VALID_ENVS"
+  if [[ ! " $DEPLOY_ENVS " =~ " $env " ]]; then
+    error "Invalid environment '$env'. Must be: $DEPLOY_ENVS"
   fi
 }
 
@@ -318,7 +318,7 @@ cmd_deploy() {
   validate_env "$env"
 
   # Head branch is deleted after merge: refuse long-lived branches
-  if [[ "$head_branch" == "main" || "$head_branch" =~ -(demo|preprod|prod)$ ]]; then
+  if [[ "$head_branch" == "main" || "$head_branch" =~ -(${DEPLOY_ENVS// /|})$ ]]; then
     error "PR head '$head_branch' is a long-lived branch and would be deleted after merge. Use a temporary branch (e.g. via '$0 prepare')."
   fi
 
