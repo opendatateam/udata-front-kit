@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { globSync, readFileSync } from 'node:fs'
 
 import { load } from 'js-yaml'
 import { describe, expect, it } from 'vitest'
@@ -34,13 +34,8 @@ function unknownKeys(
   })
 }
 
-// <site>/env/<file> for every env override file
-const envFiles = readdirSync(CONFIGS_DIR).flatMap((site) => {
-  const envDir = `${CONFIGS_DIR}${site}/env`
-  return existsSync(envDir)
-    ? readdirSync(envDir).map((file) => `${site}/env/${file}`)
-    : []
-})
+// <site>/env/<env>.yaml for every env override file
+const envFiles = globSync('*/env/*.yaml', { cwd: CONFIGS_DIR }).sort()
 
 describe.each(envFiles)('%s', (envFile) => {
   const [site, , file] = envFile.split('/')
