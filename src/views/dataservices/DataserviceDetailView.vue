@@ -28,11 +28,13 @@ const dataserviceStore = useDataserviceStore()
 const datasets: Ref<DatasetV2[]> = ref([])
 const currentPage = ref(1)
 
+// authenticated: lets a logged-in user see private dataservices they can read
 const dataserviceIdOrSlug = useRouteItem(
   (idOrSlug) =>
     dataserviceStore.load(idOrSlug, {
       toasted: false,
-      redirectNotFound: true
+      redirectNotFound: true,
+      authenticated: true
     }),
   {
     onLoaded: () => {
@@ -147,7 +149,8 @@ useMeta({
     dataservice.value?.title &&
     `${capitalize(labels.singular)} - ${dataservice.value.title}`,
   description: () => dataservice.value?.description,
-  canonicalUrl: () => dataservice.value?.self_web_url
+  canonicalUrl: () => dataservice.value?.self_web_url,
+  noIndex: () => dataservice.value?.private
 })
 </script>
 
