@@ -17,23 +17,7 @@ Chaque verticale est configurée dans un fichier `config.yaml` stocké sous [`co
 La variable d'environnement `VITE_SITE_ID` permet de définir la configuration utilisée au lancement de l'application.
 Cette variable peut être définie dans le fichier [`.env`](.env) ou ses dérivés.
 
-### Configuration par environnement
-
-Les valeurs propres à un environnement de déploiement (`demo`, `preprod`, `prod`) sont définies dans `configs/{site}/env/{env}.yaml`, sur `main`. Ce fichier ne contient que les clés qui diffèrent de `config.yaml` (URL de data.gouv.fr, client OAuth, `canonical_url`, meta `robots`, Sentry, identifiants de topics/organisations, etc.).
-
-La variable `VITE_DEPLOY_ENV` (positionnée automatiquement par le workflow de déploiement, et par les review apps et la CI pour une PR vers une branche `{site}-{env}`) sélectionne l'environnement. Sans elle, seul `config.yaml` est utilisé : c'est le cas en développement local, et sur les review apps et dans la CI pour les autres PR.
-
-Le fichier d'environnement est appliqué comme un [JSON Merge Patch (RFC 7396)](https://www.rfc-editor.org/rfc/rfc7396) :
-
-- les objets sont fusionnés clé par clé ;
-- les scalaires et les listes sont remplacés en entier ;
-- `null` supprime la clé (ex : `networks: null` pour désactiver une fonctionnalité).
-
-La configuration résolue est publiée par le build sous `/site-config.json` (ex : <https://ecologie.data.gouv.fr/site-config.json>), notamment à destination des outils externes (ex : `udata-front-kit-seo`). En local, `VITE_DEPLOY_ENV=prod pnpm build` la génère dans `dist/site-config.json`, et `VITE_DEPLOY_ENV=prod pnpm dev` lance un site avec sa configuration de production.
-
-Un test ([`scripts/__tests__/configs.test.ts`](scripts/__tests__/configs.test.ts)) vérifie qu'un fichier d'environnement ne surcharge que des clés existant dans `config.yaml`, afin de détecter les fautes de frappe.
-
-Toute la configuration, quel que soit l'environnement, est maintenue sur `main` : une modification de `configs/` n'arrive sur une branche `{site}-{env}` que depuis `main` (déploiement régulier ou [correctif urgent](#correctif-urgent-hotfix)).
+Les valeurs propres à un environnement de déploiement (`demo`, `preprod`, `prod`) sont surchargées dans `configs/{site}/env/{env}.yaml` : voir [Configuration par environnement](#configuration-par-environnement).
 
 ## 🚀 Développement
 
@@ -345,6 +329,24 @@ Le prochain déploiement régulier intègre le même changement depuis `main`. U
 Certains sites (peu déployés, sans distinction demo/preprod) n'ont pas de branche `{site}-{env}` et sont déployés directement depuis `main`, par exemple `defis` ou `hackathon`.
 
 Pour ces sites, `scripts/deploy.sh` ne s'applique pas car il n'y a pas de branche `{site}-{env}` à préparer, ni de PR à créer. Le déploiement se fait uniquement via l'**interface GitHub Actions** (cf plus haut). Choisir le site, l'environnement `prod`, et laisser **Ref** vide. Le workflow détecte l'absence de branche `{site}-prod` et se rabat automatiquement sur `main`.
+
+### Configuration par environnement
+
+Les valeurs propres à un environnement de déploiement (`demo`, `preprod`, `prod`) sont définies dans `configs/{site}/env/{env}.yaml`, sur `main`. Ce fichier ne contient que les clés qui diffèrent de `config.yaml` (URL de data.gouv.fr, client OAuth, `canonical_url`, meta `robots`, Sentry, identifiants de topics/organisations, etc.).
+
+La variable `VITE_DEPLOY_ENV` (positionnée automatiquement par le workflow de déploiement, et par les review apps et la CI pour une PR vers une branche `{site}-{env}`) sélectionne l'environnement. Sans elle, seul `config.yaml` est utilisé : c'est le cas en développement local, et sur les review apps et dans la CI pour les autres PR.
+
+Le fichier d'environnement est appliqué comme un [JSON Merge Patch (RFC 7396)](https://www.rfc-editor.org/rfc/rfc7396) :
+
+- les objets sont fusionnés clé par clé ;
+- les scalaires et les listes sont remplacés en entier ;
+- `null` supprime la clé (ex : `networks: null` pour désactiver une fonctionnalité).
+
+La configuration résolue est publiée par le build sous `/site-config.json` (ex : <https://ecologie.data.gouv.fr/site-config.json>), notamment à destination des outils externes (ex : `udata-front-kit-seo`). En local, `VITE_DEPLOY_ENV=prod pnpm build` la génère dans `dist/site-config.json`, et `VITE_DEPLOY_ENV=prod pnpm dev` lance un site avec sa configuration de production.
+
+Un test ([`scripts/__tests__/configs.test.ts`](scripts/__tests__/configs.test.ts)) vérifie que chaque fichier d'environnement porte le nom d'un environnement de déploiement, ne surcharge que des clés existant dans `config.yaml` (fautes de frappe, clés renommées) et conserve le type de chaque valeur (objet, liste ou scalaire).
+
+Toute la configuration, quel que soit l'environnement, est maintenue sur `main` : une modification de `configs/` n'arrive sur une branche `{site}-{env}` que depuis `main` (déploiement régulier ou [correctif urgent](#correctif-urgent-hotfix)).
 
 ## 📚 Bibliothèques et plugins utilisés
 
