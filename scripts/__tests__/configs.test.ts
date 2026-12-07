@@ -84,4 +84,19 @@ describe.each(envFiles)('%s', (envFile) => {
       `values must keep the kind (object/array/scalar) they have in ${site}/config.yaml`
     ).toEqual([])
   })
+
+  it('does not carry the oauth client of config.yaml to another instance', () => {
+    const base = readYaml(`${CONFIGS_DIR}${site}/config.yaml`).datagouvfr
+    const override = readYaml(`${CONFIGS_DIR}${envFile}`).datagouvfr
+    const carriesClient =
+      isObject(base) &&
+      base.oauth_client_id != null &&
+      isObject(override) &&
+      'base_url' in override &&
+      !('oauth_client_id' in override)
+    expect(
+      carriesClient,
+      `datagouvfr.oauth_client_id from ${site}/config.yaml only exists on its base_url: override it (or set it to null) along with base_url`
+    ).toBe(false)
+  })
 })

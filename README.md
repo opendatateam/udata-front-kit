@@ -344,7 +344,7 @@ Le fichier d'environnement est appliqué comme un [JSON Merge Patch (RFC 7396)](
 
 La configuration résolue est publiée par le build sous `/site-config.json` (ex : <https://ecologie.data.gouv.fr/site-config.json>), notamment à destination des outils externes (ex : `udata-front-kit-seo`). En local, `/site-config.json` n'est pas disponible mais `VITE_DEPLOY_ENV=<env> pnpm build` génère `dist/site-config.json`, et `VITE_DEPLOY_ENV=<env> pnpm dev` lance un site avec sa configuration pour `{env}`.
 
-Un test ([`scripts/__tests__/configs.test.ts`](scripts/__tests__/configs.test.ts)) vérifie que chaque fichier d'environnement porte le nom d'un environnement de déploiement, ne surcharge que des clés existant dans `config.yaml` (fautes de frappe, clés renommées) et conserve le type de chaque valeur (objet, liste ou scalaire).
+Un test ([`scripts/__tests__/configs.test.ts`](scripts/__tests__/configs.test.ts)) vérifie que chaque fichier d'environnement porte le nom d'un environnement de déploiement, ne surcharge que des clés existant dans `config.yaml` (fautes de frappe, clés renommées), conserve le type de chaque valeur (objet, liste ou scalaire), et ne réutilise pas un client OAuth de `config.yaml` sur une autre instance.
 
 Toute la configuration, quel que soit l'environnement, est maintenue sur `main` : une modification de `configs/` n'arrive sur une branche `{site}-{env}` que depuis `main` (déploiement régulier ou [correctif urgent](#correctif-urgent-hotfix)).
 
