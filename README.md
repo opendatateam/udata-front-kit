@@ -342,7 +342,7 @@ Le fichier d'environnement est appliqué comme un [JSON Merge Patch (RFC 7396)](
 - les scalaires et les listes sont remplacés en entier ;
 - `null` supprime la clé (ex : `networks: null` pour désactiver une fonctionnalité).
 
-La configuration résolue est publiée par le build sous `/site-config.json` (ex : <https://ecologie.data.gouv.fr/site-config.json>), notamment à destination des outils externes (ex : `udata-front-kit-seo`). En local, `VITE_DEPLOY_ENV=prod pnpm build` la génère dans `dist/site-config.json`, et `VITE_DEPLOY_ENV=prod pnpm dev` lance un site avec sa configuration de production.
+La configuration résolue est publiée par le build sous `/site-config.json` (ex : <https://ecologie.data.gouv.fr/site-config.json>), notamment à destination des outils externes (ex : `udata-front-kit-seo`). En local, seul le build la génère : `VITE_DEPLOY_ENV={env} pnpm build` produit `dist/site-config.json`.
 
 Un test ([`scripts/__tests__/configs.test.ts`](scripts/__tests__/configs.test.ts)) vérifie que chaque fichier d'environnement porte le nom d'un environnement de déploiement, ne surcharge que des clés existant dans `config.yaml` (fautes de frappe, clés renommées) et conserve le type de chaque valeur (objet, liste ou scalaire).
 
