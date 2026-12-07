@@ -3,30 +3,30 @@
 # used as extras key
 site_id: ecospheres
 
-sentry:
-  dsn: https://a72e28ddb7b20ea56b0c8e43d52b3ffc@errors.data.gouv.fr/49
-  domain_url: https://errors.data.gouv.fr
-  environment: prod
-  tracesSampleRate: 0.1 # enables performance monitoring for 10% of navigations
+# sentry:                                     # optional, add only if you want to monitor errors with sentry
+#   dsn: {string}                             # the DSN of the sentry project
+#   domain_url: {string}                      # the domain to send sourcemaps to
+#   environment: {string}                     # the environment to send to sentry (production, preprod, etc.)
+#   ... For other sentry options, see ./src/model/config.ts
 
 datagouvfr:
   # data.gouv.fr base URL (use www subdomain on prod)
-  base_url: https://www.data.gouv.fr
+  base_url: https://demo.data.gouv.fr
   # oauth settings
-  oauth_client_id: 66fa76d405b98d06ca73854a
-  tabular_api_url: https://tabular-api.data.gouv.fr
+  oauth_client_id: 6ae2255fc8f9fa6f88af573f
+  tabular_api_url: https://tabular-api.preprod.data.gouv.fr
 
 # UI customizations
 website:
   title: 'ecologie.data.gouv.fr'
   seo:
-    canonical_url: https://ecologie.data.gouv.fr
+    canonical_url: https://demo.ecologie.data.gouv.fr
     # global metas injected
     meta:
       keywords: 'écologie, données, aménagement du territoire, API, indicateurs, data, transition écologique, environnement, climat, énergie, eau, météo, biodiversité, mobilité, territoire, adaptation, risques, bruit, mer, CGDD, Ecolab'
       description: |
         Accédez aux données de référence pour la transition écologique. Découvrez, réutilisez et partagez votre expertise pour agir en faveur d’un avenir durable grâce aux jeux de données, indicateurs et collections thématiques des services de l’État et des collectivités.
-      robots: 'index, follow'
+      robots: 'noindex, nofollow'
     # robots.txt content (consumed by udata-front-kit-seo)
     robots_txt:
       disallow:
@@ -93,7 +93,7 @@ website:
     button:
       display: false
       label: 'Donnez votre avis'
-      link: https://grist.numerique.gouv.fr/o/ecospheres/forms/dr3oLSZ7hZUeZchdd5wJE9/4
+      link: https://tally.so/r/wLWrzp
     search:
       display: true
       placeholder:
@@ -106,8 +106,8 @@ website:
     name:
     link:
   notice:
-    display: false
-    content:
+    display: true
+    content: ⚠️ Vous naviguez sur une version de développement d'ecologie.data.gouv.fr ⚠️
     closeable: false
   # satisfaction survey modal, shown after `delay` seconds of browsing until the user ticks "Ne plus afficher"
   survey:
@@ -190,7 +190,7 @@ website:
     - '#A7D4CD'
   matomo:
     host: 'https://stats.data.gouv.fr'
-    siteId: 299
+    siteId:
   datasets:
     # TODO: better place for that?
     add_to_topic:
@@ -211,9 +211,9 @@ website:
       authorized_users:
 
 organizations:
-  datasets: https://raw.githubusercontent.com/opendatateam/udata-front-kit-universe/refs/heads/artifacts/dist/ecospheres-prod/organizations-datasets.json
-  dataservices: https://raw.githubusercontent.com/opendatateam/udata-front-kit-universe/refs/heads/artifacts/dist/ecospheres-prod/organizations-dataservices.json
-  bouquets: https://raw.githubusercontent.com/opendatateam/udata-front-kit-universe/refs/heads/artifacts/dist/ecospheres-prod/organizations-bouquets.json
+  datasets: https://raw.githubusercontent.com/opendatateam/udata-front-kit-universe/refs/heads/artifacts/dist/ecospheres-demo/organizations-datasets.json
+  dataservices: https://raw.githubusercontent.com/opendatateam/udata-front-kit-universe/refs/heads/artifacts/dist/ecospheres-demo/organizations-dataservices.json
+  bouquets: https://raw.githubusercontent.com/opendatateam/udata-front-kit-universe/refs/heads/artifacts/dist/ecospheres-demo/organizations-bouquets.json
   page: # organizations.page is a special case of config.pages
     breadcrumb_title: Contributeurs
     labels:
@@ -444,7 +444,6 @@ pages:
     icon: fr-icon-bar-chart-2-line
     universe_query:
       tag: ecospheres-indicateurs
-      organization: 67884b4da4fca9c97bbef479
     filter_prefix: ecospheres-indicateurs
     title: Indicateurs phares
     breadcrumb_title: Indicateurs phares
@@ -687,7 +686,7 @@ pages:
 #                                   # Network pages stop at the list view — items link to the standard
 #                                   # page sharing their subpath's name (e.g. `datasets` -> /datasets/:id),
 #                                   # so `resources_tabs`/`editable` (detail-view-only) can be omitted.
-x-disabled-networks: # FIXME: rename to `networks` to enable
+networks:
   tag: ecospheres-networks
   entries:
     sieau:
