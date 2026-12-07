@@ -12,14 +12,14 @@ Kit de développement frontend Vue.js permettant de créer des sites thématique
 
 ## ⚙️ Configuration
 
-Chaque verticale est configurée dans un fichier `config.yaml` stocké sous [`configs/$verticale`](configs).
+Chaque verticale est configurée dans un fichier `config.yaml` stocké sous [`configs/{site}`](configs).
 
 La variable d'environnement `VITE_SITE_ID` permet de définir la configuration utilisée au lancement de l'application.
 Cette variable peut être définie dans le fichier [`.env`](.env) ou ses dérivés.
 
 ### Configuration par environnement
 
-Les valeurs propres à un environnement de déploiement (`demo`, `preprod`, `prod`) sont définies dans `configs/$verticale/env/$env.yaml`, sur `main`. Ce fichier ne contient que les clés qui diffèrent de `config.yaml` (URL de data.gouv.fr, client OAuth, `canonical_url`, meta `robots`, Sentry, identifiants de topics/organisations, etc.).
+Les valeurs propres à un environnement de déploiement (`demo`, `preprod`, `prod`) sont définies dans `configs/{site}/env/{env}.yaml`, sur `main`. Ce fichier ne contient que les clés qui diffèrent de `config.yaml` (URL de data.gouv.fr, client OAuth, `canonical_url`, meta `robots`, Sentry, identifiants de topics/organisations, etc.).
 
 La variable `VITE_DEPLOY_ENV` (positionnée automatiquement par le workflow de déploiement, et par les review apps et la CI pour une PR vers une branche `{site}-{env}`) sélectionne l'environnement. Sans elle, seul `config.yaml` est utilisé : c'est le cas en développement local, et sur les review apps et dans la CI pour les autres PR.
 
@@ -440,7 +440,7 @@ L'URL de callback n'est pas configurable : elle vaut toujours `{origine du site}
 
 ### Configuration par environnement
 
-Un client OAuth n'existe que sur l'instance où il a été créé : `base_url` et `oauth_client_id` doivent donc toujours être modifiés ensemble. Ces valeurs sont définies dans `config.yaml`, et surchargées si besoin dans `env/$env.yaml` (voir [Configuration par environnement](#configuration-par-environnement)).
+Un client OAuth n'existe que sur l'instance où il a été créé : `base_url` et `oauth_client_id` doivent donc toujours être modifiés ensemble. Ces valeurs sont définies dans `config.yaml`, et surchargées si besoin dans `env/{env}.yaml` (voir [Configuration par environnement](#configuration-par-environnement)).
 
 Exemple pour `ecospheres` :
 
