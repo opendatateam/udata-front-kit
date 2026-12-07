@@ -1,17 +1,15 @@
 // @vitest-environment node
-import { globSync, readFileSync } from 'node:fs'
+import { globSync } from 'node:fs'
 
-import { load } from 'js-yaml'
 import { describe, expect, it } from 'vitest'
 
-import { CONFIGS_DIR, DEPLOY_ENVS } from '../site-config'
-
-type Yaml = Record<string, unknown>
-
-const readYaml = (path: string) => load(readFileSync(path, 'utf-8')) as Yaml
-
-const isObject = (value: unknown): value is Yaml =>
-  value !== null && typeof value === 'object' && !Array.isArray(value)
+import {
+  CONFIGS_DIR,
+  DEPLOY_ENVS,
+  isObject,
+  readYaml,
+  type Yaml
+} from '../site-config'
 
 // keys an override may add: a top-level sentry block, and any universe_query (API params)
 const mayBeNew = (path: string[]) =>

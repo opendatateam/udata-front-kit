@@ -8,7 +8,7 @@ import { apply } from 'json-merge-patch'
 export const DEPLOY_ENVS = ['demo', 'preprod', 'prod'] as const
 type DeployEnv = (typeof DEPLOY_ENVS)[number]
 
-type Yaml = Record<string, unknown>
+export type Yaml = Record<string, unknown>
 
 export const CONFIGS_DIR = fileURLToPath(
   new URL('../configs/', import.meta.url)
@@ -26,8 +26,15 @@ const baseConfigPath = (siteId: string) => `${CONFIGS_DIR}${siteId}/config.yaml`
 const envConfigPath = (siteId: string, deployEnv: DeployEnv) =>
   `${CONFIGS_DIR}${siteId}/env/${deployEnv}.yaml`
 
-const readYaml = (path: string): Yaml =>
-  (load(readFileSync(path, 'utf-8')) as Yaml | undefined) ?? {}
+export const isObject = (value: unknown): value is Yaml =>
+  value !== null && typeof value === 'object' && !Array.isArray(value)
+
+// an empty file reads as {}, anything else than a mapping throws
+export function readYaml(path: string): Yaml {
+  const content = load(readFileSync(path, 'utf-8')) ?? {}
+  if (!isObject(content)) throw new Error(`${path}: expected a YAML mapping`)
+  return content
+}
 
 export function loadSiteConfig<T = Yaml>(
   siteId: string,
