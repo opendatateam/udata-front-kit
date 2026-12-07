@@ -314,9 +314,9 @@ Un correctif urgent (code ou configuration) est d'abord mergé sur `main`, puis 
 
    ```shell
    git fetch origin
-   git switch -c hotfix/mon-correctif origin/ecospheres-prod
+   git switch -c hotfix/<mon-correctif> origin/<site>-<env>
    git cherry-pick -x <commit-sur-main>
-   git push -u origin hotfix/mon-correctif
+   git push -u origin hotfix/<mon-correctif>
    ```
 
 3. Créer une PR vers `{site}-{env}`. Commenter `/deploy {site}` pour obtenir une review app avec la configuration de cet environnement.
