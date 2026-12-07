@@ -212,15 +212,16 @@ Or abort: git merge --abort"
   if ! git diff --quiet "origin/$source_branch" -- configs/; then
     warn "configs/ differs from $source_branch after merge (drift, or a hotfix $source_branch doesn't have yet):"
     git --no-pager diff --stat "origin/$source_branch" -- configs/
-    read -p "Reset configs/ to $source_branch? [Y/n] " -n 1 -r
+    read -p "Reset configs/ to $source_branch and continue? [Y/n] " -n 1 -r
     echo
-    if [[ ! $REPLY =~ ^[Nn]$ ]]; then
-      # restore (unlike checkout) also removes files missing from the source
-      git restore --source="origin/$source_branch" --staged --worktree -- configs/
-      # no hooks: prettier could rewrite the files and break the exact copy
-      git commit --no-verify -m "chore(config): reset configs/ to $source_branch"
-      info "configs/ reset to $source_branch"
+    if [[ $REPLY =~ ^[Nn]$ ]]; then
+      error "Aborted: update $source_branch from main, then re-run prepare"
     fi
+    # restore (unlike checkout) also removes files missing from the source
+    git restore --source="origin/$source_branch" --staged --worktree -- configs/
+    # no hooks: prettier could rewrite the files and break the exact copy
+    git commit --no-verify -m "chore(config): reset configs/ to $source_branch"
+    info "configs/ reset to $source_branch"
   fi
 
   # Confirm before pushing to remote
