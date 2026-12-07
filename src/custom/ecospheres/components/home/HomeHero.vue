@@ -14,6 +14,8 @@ import type { EcologieHomepageThematicTag } from '../../model/config'
 
 const thematicTags: EcologieHomepageThematicTag[] =
   config.ecospheres.homepage?.thematic_tags ?? []
+const territorySearchEnabled: boolean =
+  config.ecospheres.homepage?.territory_search_enabled ?? false
 
 const networksEntries = useNetworksEntries()
 const networksCatalogs = computed(() =>
@@ -73,6 +75,7 @@ const doSearch = () => {
               />
             </div>
             <HomeTerritorySelect
+              v-if="territorySearchEnabled"
               id="big-select-territory"
               v-model="territory"
               class="big-search__territory"
