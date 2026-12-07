@@ -32,6 +32,28 @@ function unknownKeys(
   })
 }
 
+const kindOf = (value: unknown) =>
+  Array.isArray(value) ? 'array' : isObject(value) ? 'object' : 'scalar'
+
+// override values whose kind differs from base; null is skipped on both sides (base placeholder, override deletion)
+function kindMismatches(
+  base: Yaml,
+  override: Yaml,
+  path: string[] = []
+): string[] {
+  return Object.entries(override).flatMap(([key, value]) => {
+    const baseValue = base[key]
+    if (baseValue == null || value === null) return []
+    const keyPath = [...path, key]
+    if (isObject(baseValue) && isObject(value))
+      return kindMismatches(baseValue, value, keyPath)
+    const [expected, actual] = [kindOf(baseValue), kindOf(value)]
+    return expected === actual
+      ? []
+      : [`${keyPath.join('.')}: ${expected} → ${actual}`]
+  })
+}
+
 // <site>/env/<env>.yaml for every env override file
 const envFiles = globSync('*/env/*.yaml', { cwd: CONFIGS_DIR }).sort()
 
@@ -39,12 +61,27 @@ describe.each(envFiles)('%s', (envFile) => {
   const [site, , file] = envFile.split('/')
 
   it('is named after a deploy env', () => {
-    expect(DEPLOY_ENVS.map((env) => `${env}.yaml`)).toContain(file)
+    expect(
+      DEPLOY_ENVS.map((env) => `${env}.yaml`),
+      `env files must be named after a deploy env (${DEPLOY_ENVS.join(', ')})`
+    ).toContain(file)
   })
 
   it('only overrides keys from config.yaml', () => {
     const base = readYaml(`${CONFIGS_DIR}${site}/config.yaml`)
     const override = readYaml(`${CONFIGS_DIR}${envFile}`)
-    expect(unknownKeys(base, override)).toEqual([])
+    expect(
+      unknownKeys(base, override),
+      `keys missing from ${site}/config.yaml (typo, renamed or removed key?)`
+    ).toEqual([])
+  })
+
+  it('keeps value kinds from config.yaml', () => {
+    const base = readYaml(`${CONFIGS_DIR}${site}/config.yaml`)
+    const override = readYaml(`${CONFIGS_DIR}${envFile}`)
+    expect(
+      kindMismatches(base, override),
+      `values must keep the kind (object/array/scalar) they have in ${site}/config.yaml`
+    ).toEqual([])
   })
 })
