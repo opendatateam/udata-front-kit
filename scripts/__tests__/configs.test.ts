@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { load } from 'js-yaml'
 import { describe, expect, it } from 'vitest'
 
-import { CONFIGS_DIR, DEPLOY_ENVS } from '../../scripts/site-config'
+import { CONFIGS_DIR, DEPLOY_ENVS } from '../site-config'
 
 type Yaml = Record<string, unknown>
 
