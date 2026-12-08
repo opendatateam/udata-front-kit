@@ -25,7 +25,7 @@ const bars = computed(() => {
     value: slice.value,
     width: max === 0 ? 0 : (slice.value / max) * 100,
     share: total === 0 ? 0 : slice.value / total,
-    color: PALETTE[index % PALETTE.length]
+    color: slice.color ?? PALETTE[index % PALETTE.length]
   }))
 })
 </script>

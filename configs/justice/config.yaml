@@ -317,6 +317,14 @@ justice:
           dataset: evolution-du-taux-de-recidivistes-legaux-et-de-reiterants
           resource: a7010e76-b8ea-4312-8777-ffba3f61ac2f
           viz: recidivistes-et-reiterants
+        - title: 'Mesures suivies en milieu ouvert par les SPIP au 1er janvier {annee}, par catégorie et type de mesure'
+          dataset: mesures-post-sentencielles-suivies-en-milieu-ouvert-par-les-spip
+          resource: 70c06661-0bd2-490c-b6ce-def86682ef6b
+          viz: mesures-milieu-ouvert
+          notes: |
+            - Dernière date seulement : les effectifs varient peu depuis 2022, une évolution montrerait surtout des barres plates.
+            - Barres plutôt qu'empilement : les 8 types restent lisibles, même les petits (libération conditionnelle, DDSE).
+            - Couleur par catégorie (post-sentencielles, sûreté), part en % du total des mesures suivies.
     - slug: stupefiants-et-violences
       title: 'Quelle réponse judiciaire aux trafics de stupéfiants et aux violences ?'
       # TODO: placeholder

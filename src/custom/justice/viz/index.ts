@@ -23,6 +23,9 @@ export const vizComponents: Record<string, VizEntry> = {
   'recidivistes-et-reiterants': {
     component: defineAsyncComponent(() => import('./RecidivismRates.vue'))
   },
+  'mesures-milieu-ouvert': {
+    component: defineAsyncComponent(() => import('./ProbationMeasures.vue'))
+  },
   'ordonnances-de-protection-par-issue': {
     component: defineAsyncComponent(
       () => import('./ProtectionOrderOutcomes.vue')

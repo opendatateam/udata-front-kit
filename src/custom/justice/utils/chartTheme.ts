@@ -51,4 +51,6 @@ export type ChartSeries = {
 export type PieSlice = {
   label: string
   value: number
+  // HorizontalBars only, defaults to the palette in order
+  color?: string
 }

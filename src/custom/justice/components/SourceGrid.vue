@@ -1,16 +1,30 @@
 <script lang="ts" setup>
+import { ref } from 'vue'
+
 import VizCard from '@/custom/justice/components/VizCard.vue'
 import type { ThematiqueSourceConf } from '@/custom/justice/model/config'
 import { VIZ_HEIGHT } from '@/custom/justice/utils/chartTheme'
 import { vizComponents } from '@/custom/justice/viz'
 
-defineProps<{
+const props = defineProps<{
   sources: ThematiqueSourceConf[]
   // card title level, below the enclosing heading
   level: 2 | 3
   // prefix for the cards' sources ids, unique on the page
   idPrefix: string
 }>()
+
+// latest year per card, sent by charts that show a single date
+const latestYears = ref<Record<number, number>>({})
+
+// fills a title's `{annee}` once the chart knows it, left out until then
+const titleOf = (index: number) => {
+  const year = latestYears.value[index]
+  const title = props.sources[index].title
+  return year
+    ? title.replace('{annee}', String(year))
+    : title.replace(' {annee}', '')
+}
 </script>
 
 <template>
@@ -22,7 +36,7 @@ defineProps<{
     >
       <VizCard
         :level="level"
-        :title="source.title"
+        :title="titleOf(index)"
         :dataset-id="source.dataset"
         :resource-id="source.resource"
         :source-id="`${idPrefix}-${index}`"
@@ -37,6 +51,7 @@ defineProps<{
             :is="vizComponents[source.viz].component"
             v-bind="vizComponents[source.viz].props"
             :resource-id="source.resource"
+            @latest-year="(year: number) => (latestYears[index] = year)"
           />
         </div>
         <p v-else class="fr-text--sm fr-mb-0">Visualisation à venir.</p>
