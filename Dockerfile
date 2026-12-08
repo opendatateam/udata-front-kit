@@ -30,11 +30,4 @@ COPY --from=builder /app/dist /usr/share/nginx/html
 # alpine-slim is a floating tag: log what it resolved to
 RUN nginx -v && echo "alpine $(cat /etc/alpine-release)"
 
-RUN echo 'server { \
-    listen 80; \
-    location / { \
-        root /usr/share/nginx/html; \
-        try_files $uri $uri/ /index.html; \
-        add_header Cache-Control "public,max-age=0,must-revalidate"; \
-    } \
-}' > /etc/nginx/conf.d/default.conf
+COPY nginx.conf /etc/nginx/conf.d/default.conf
