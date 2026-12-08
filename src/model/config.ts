@@ -51,6 +51,10 @@ export interface PageFilterConf {
   advanced?: boolean
   // Page keys this filter applies to in multi-type search. Defaults to the owning page only.
   applies_to_pages?: string[]
+  // geozone filter only: restricts suggestions to these levels (e.g. fr:region).
+  levels?: string[]
+  // geozone filter only: zone ids also suggested, OR-ed with levels (e.g. country:fr).
+  zones?: string[]
   child: string | null
   color: string | null
   default_option: string | null
