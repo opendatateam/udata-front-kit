@@ -1,5 +1,8 @@
 export const FONT = 'Marianne, arial, sans-serif'
 
+// height of every thématique chart, reserved before it loads so the page doesn't shift
+export const VIZ_HEIGHT = 420
+
 export const BLUE = '#000091'
 export const PURPLE = '#6A6AF4'
 export const RED = '#E1000F'

@@ -7,6 +7,7 @@ import {
   BLUE,
   PURPLE,
   RED,
+  VIZ_HEIGHT,
   type ChartSeries
 } from '@/custom/justice/utils/chartTheme'
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
@@ -65,7 +66,7 @@ const { loading, error } = useSectionLoader(async () => {
       lower-title="Taux d'acceptation"
       lower-format="percent"
       :accessible-label="`Histogramme des demandes d'ordonnance de protection nouvelles et terminées, et courbe du taux d'acceptation, de ${years[0]} à ${years[years.length - 1]}`"
-      :height="420"
+      :height="VIZ_HEIGHT"
     />
   </ChartState>
 </template>

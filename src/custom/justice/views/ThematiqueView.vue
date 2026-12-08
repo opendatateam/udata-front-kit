@@ -1,11 +1,11 @@
 <script lang="ts" setup>
+import { DsfrSummary } from '@gouvminint/vue-dsfr'
 import { computed } from 'vue'
 import { onBeforeRouteUpdate, useRoute } from 'vue-router'
 
 import JusticeSection from '@/custom/justice/components/JusticeSection.vue'
-import VizCard from '@/custom/justice/components/VizCard.vue'
+import SourceGrid from '@/custom/justice/components/SourceGrid.vue'
 import { findThematique } from '@/custom/justice/model/config'
-import { vizComponents } from '@/custom/justice/viz'
 import { useCanonicalUrl, useMeta } from '@/utils/seo'
 
 const route = useRoute()
@@ -19,6 +19,13 @@ onBeforeRouteUpdate((to) => {
     return { name: 'not_found' }
   }
 })
+
+const summaryAnchors = computed(() =>
+  (thematique.value.sections ?? []).map((section) => ({
+    link: `#section-${section.slug}`,
+    name: section.title
+  }))
+)
 
 const links = computed(() => [
   { to: '/', text: 'Accueil' },
@@ -44,29 +51,33 @@ useMeta({
       :title="thematique.title"
       :description="thematique.description"
     >
-      <div class="fr-grid-row fr-grid-row--gutters">
-        <div
-          v-for="(source, index) in thematique.sources"
-          :key="index"
-          class="fr-col-12 fr-col-md-6"
+      <SourceGrid
+        v-if="thematique.sources?.length"
+        :sources="thematique.sources"
+        :level="2"
+        :id-prefix="`sources-${thematique.slug}`"
+      />
+      <template v-if="thematique.sections?.length">
+        <DsfrSummary
+          class="fr-mb-6w"
+          title="Sommaire"
+          :anchors="summaryAnchors"
+        />
+        <JusticeSection
+          v-for="section in thematique.sections"
+          :id="`section-${section.slug}`"
+          :key="section.slug"
+          class="fr-mb-6w"
+          :title="section.title"
+          :description="section.description"
         >
-          <VizCard
-            :level="2"
-            :title="source.title"
-            :dataset-id="source.dataset"
-            :resource-id="source.resource"
-            :source-id="`sources-${thematique.slug}-${index}`"
-          >
-            <component
-              :is="vizComponents[source.viz].component"
-              v-if="source.viz && source.resource && vizComponents[source.viz]"
-              v-bind="vizComponents[source.viz].props"
-              :resource-id="source.resource"
-            />
-            <p v-else class="fr-text--sm fr-mb-0">Visualisation à venir.</p>
-          </VizCard>
-        </div>
-      </div>
+          <SourceGrid
+            :sources="section.sources"
+            :level="3"
+            :id-prefix="`sources-${thematique.slug}-${section.slug}`"
+          />
+        </JusticeSection>
+      </template>
     </JusticeSection>
   </div>
 </template>

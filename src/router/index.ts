@@ -163,7 +163,7 @@ const routerPromise = siteRoutesPromise.then((siteRoutes) => {
       }
       if (to.hash !== '') {
         // Only scroll if the element is already in the DOM. If it isn't (async content),
-        // useHashScroll in the target component can take over if wired.
+        // the target component has to scroll to the hash itself once rendered.
         if (document.querySelector(to.hash)) {
           return { el: to.hash }
         }

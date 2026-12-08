@@ -208,31 +208,49 @@ justice:
       title: 'Combien de temps faut-il pour être jugé ?'
       # TODO: placeholder
       description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
-      sources:
-        - title: "Nombre d'affaires nouvelles et terminées par année aux conseils de prud'hommes"
-          dataset: activite-des-conseils-de-prudhommes
-          resource: 84dcad63-7515-4275-8e50-280df2733583
-          viz: affaires-conseils-de-prudhommes
-        - title: "Délai moyen en mois de procédure des affaires par année aux conseils de prud'hommes"
-          dataset: activite-des-conseils-de-prudhommes
-          resource: 42411a41-a200-491f-88eb-4109791685ee
-          viz: delais-conseils-de-prudhommes
-        - title: "Nombre d'affaires civiles nouvelles et terminées par année aux tribunaux judiciaires et de proximité"
-          dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
-          resource: a7c90a47-20d0-477b-9d29-6b50084bd136
-          viz: affaires-tribunaux-judiciaires
-        - title: 'Délai moyen en mois de procédure des affaires civiles par année aux tribunaux judiciaires et de proximité'
-          dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
-          resource: 2cb8c1e5-fbf4-4c65-acb9-8e9862cf00a1
-          viz: delais-tribunaux-judiciaires
-        - title: "Nombre d'affaires civiles au fond nouvelles et terminées par année aux cours d'appel"
-          dataset: activite-civile-des-cours-dappel
-          resource: 7efd04d1-ddd8-459a-a614-c39d44a6c400
-          viz: affaires-cours-d-appel
-        - title: "Délai moyen en mois de procédure des affaires civiles par année aux cours d'appel"
-          dataset: activite-civile-des-cours-dappel
-          resource: 7efd04d1-ddd8-459a-a614-c39d44a6c400
-          viz: delais-cours-d-appel
+      # sections instead of flat sources: listed in a summary, one heading each
+      sections:
+        - slug: civil-premiere-instance
+          title: 'Justice civile : première instance'
+          sources:
+            - title: "Nombre d'affaires civiles nouvelles et terminées par année aux tribunaux judiciaires et de proximité"
+              dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
+              resource: a7c90a47-20d0-477b-9d29-6b50084bd136
+              viz: affaires-tribunaux-judiciaires
+            - title: 'Délai moyen en mois de procédure des affaires civiles par année aux tribunaux judiciaires et de proximité'
+              dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
+              resource: 2cb8c1e5-fbf4-4c65-acb9-8e9862cf00a1
+              viz: delais-tribunaux-judiciaires
+            - title: "Nombre d'affaires nouvelles et terminées par année aux conseils de prud'hommes"
+              dataset: activite-des-conseils-de-prudhommes
+              resource: 84dcad63-7515-4275-8e50-280df2733583
+              viz: affaires-conseils-de-prudhommes
+            - title: "Délai moyen en mois de procédure des affaires par année aux conseils de prud'hommes"
+              dataset: activite-des-conseils-de-prudhommes
+              resource: 42411a41-a200-491f-88eb-4109791685ee
+              viz: delais-conseils-de-prudhommes
+        - slug: civil-appel-cassation
+          title: 'Justice civile : appel et cassation'
+          sources:
+            - title: "Nombre d'affaires civiles au fond nouvelles et terminées par année aux cours d'appel"
+              dataset: activite-civile-des-cours-dappel
+              resource: 7efd04d1-ddd8-459a-a614-c39d44a6c400
+              viz: affaires-cours-d-appel
+            - title: "Délai moyen en mois de procédure des affaires civiles par année aux cours d'appel"
+              dataset: activite-civile-des-cours-dappel
+              resource: 7efd04d1-ddd8-459a-a614-c39d44a6c400
+              viz: delais-cours-d-appel
+            - title: "Nombre d'affaires nouvelles et réinscriptions et d'affaires terminées à la Cour de cassation par année"
+              dataset: activite-civile-de-la-cour-de-cassation
+              resource: 9d4aecc9-1a16-4b2d-8c47-9457e1e52a3e
+              viz: affaires-cour-de-cassation
+        - slug: penal
+          title: 'Justice pénale'
+          sources:
+            - title: "Nombre d'arrêts prononcés par les cours d'assises et les cours criminelles départementales par année"
+              dataset: activite-des-cours-dassises-de-premier-ressort-et-des-cours-criminelles-departementales
+              resource: e2ada08f-afc5-4ffb-96a4-f846a025f337
+              viz: arrets-cours-criminelles
     - slug: affaires-penales
       title: 'Que devient une affaire pénale, de la plainte à la peine ?'
       # TODO: placeholder

@@ -6,6 +6,7 @@ import TimeSeriesChart from '@/custom/justice/components/TimeSeriesChart.vue'
 import {
   BLUE,
   PURPLE,
+  VIZ_HEIGHT,
   type ChartSeries
 } from '@/custom/justice/utils/chartTheme'
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
@@ -26,6 +27,8 @@ const props = defineProps<{
   fromYear?: number
   // keeps the rows of one `affaire_type`, for files with one row per year and type
   affaireType?: string
+  // new cases column and label, when they differ from `affaires_nouvelles`
+  newCases?: { column: string; label: string }
 }>()
 
 const rows = ref<TabularRow[]>([])
@@ -40,9 +43,9 @@ const valuesOf = (column: string) =>
 
 const series = computed<ChartSeries[]>(() => [
   {
-    label: 'Affaires nouvelles',
+    label: props.newCases?.label ?? 'Affaires nouvelles',
     color: BLUE,
-    data: valuesOf('affaires_nouvelles')
+    data: valuesOf(props.newCases?.column ?? 'affaires_nouvelles')
   },
   {
     label: 'Affaires terminées',
@@ -75,7 +78,7 @@ const { loading, error } = useSectionLoader(async () => {
       :x-every="years.length > 10 ? 5 : 0"
       y-title="Nombre d'affaires"
       :accessible-label="`Histogramme des affaires nouvelles et terminées ${jurisdiction}, de ${years[0]} à ${years[years.length - 1]}`"
-      :height="420"
+      :height="VIZ_HEIGHT"
     />
   </ChartState>
 </template>

@@ -7,6 +7,7 @@ import {
   BLUE,
   PURPLE,
   RED,
+  VIZ_HEIGHT,
   type ChartSeries
 } from '@/custom/justice/utils/chartTheme'
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
@@ -66,7 +67,7 @@ const { loading, error } = useSectionLoader(async () => {
       stack-total
       y-title="Nombre d'affaires terminées"
       :accessible-label="`Histogramme empilé des demandes d'ordonnance de protection terminées, par issue, de ${years[0]} à ${years[years.length - 1]}`"
-      :height="420"
+      :height="VIZ_HEIGHT"
     />
   </ChartState>
 </template>

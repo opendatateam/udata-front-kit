@@ -3,7 +3,11 @@ import { computed, ref } from 'vue'
 
 import ChartState from '@/custom/justice/components/ChartState.vue'
 import TimeSeriesChart from '@/custom/justice/components/TimeSeriesChart.vue'
-import { PALETTE, type ChartSeries } from '@/custom/justice/utils/chartTheme'
+import {
+  PALETTE,
+  VIZ_HEIGHT,
+  type ChartSeries
+} from '@/custom/justice/utils/chartTheme'
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
 import {
   fetchResourceRows,
@@ -75,7 +79,7 @@ const { loading, error } = useSectionLoader(async () => {
       stack-total
       y-title="Nombre de condamnations"
       :accessible-label="`Histogramme empilé des condamnations par nature de peine, de ${years[0]} à ${years[years.length - 1]}`"
-      :height="420"
+      :height="VIZ_HEIGHT"
     />
   </ChartState>
 </template>

@@ -77,6 +77,19 @@ export const vizComponents: Record<string, VizEntry> = {
       affaireType: 'Au fond'
     }
   },
+  'affaires-cour-de-cassation': {
+    component: CaseFlows,
+    props: {
+      jurisdiction: 'de la Cour de cassation',
+      newCases: {
+        column: 'affaires_nouvelles_reinscriptions',
+        label: 'Affaires nouvelles et réinscriptions'
+      }
+    }
+  },
+  'arrets-cours-criminelles': {
+    component: defineAsyncComponent(() => import('./CriminalCourtRulings.vue'))
+  },
   'delais-cours-d-appel': {
     component: CaseDelays,
     props: {

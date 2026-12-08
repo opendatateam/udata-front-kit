@@ -10,11 +10,21 @@ export interface ThematiqueSourceConf {
   viz?: string
 }
 
+export interface ThematiqueSectionConf {
+  // anchor id, unique within the thématique
+  slug: string
+  title: string
+  description?: string | null
+  sources: ThematiqueSourceConf[]
+}
+
+// either flat `sources` or titled `sections`, listed in a summary
 export interface ThematiqueConf {
   slug: string
   title: string
   description: string | null
-  sources: ThematiqueSourceConf[]
+  sources?: ThematiqueSourceConf[]
+  sections?: ThematiqueSectionConf[]
 }
 
 export interface JusticeConf {
@@ -25,4 +35,14 @@ export const justiceConf = config.justice as JusticeConf
 
 export function findThematique(slug: string): ThematiqueConf | undefined {
   return justiceConf.thematiques.find((thematique) => thematique.slug === slug)
+}
+
+// every source of a thématique, sections flattened in order
+export function thematiqueSources(
+  thematique: ThematiqueConf
+): ThematiqueSourceConf[] {
+  return [
+    ...(thematique.sources ?? []),
+    ...(thematique.sections ?? []).flatMap((section) => section.sources)
+  ]
 }
