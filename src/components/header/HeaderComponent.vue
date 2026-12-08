@@ -1,12 +1,11 @@
 <script lang="ts" setup>
 import { useWebsiteConfig } from '@/utils/config'
+import { useSimpleSearch } from '@/utils/search'
 import { DsfrHeader, type DsfrHeaderProps } from '@gouvminint/vue-dsfr'
 import Navigation from '../NavigationComponent.vue'
-import SearchComponent from '../SearchComponent.vue'
 
 type Props = {
   userName: string | undefined
-  customSearch: boolean
   hideSearch?: boolean
 }
 
@@ -15,22 +14,19 @@ withDefaults(defineProps<DsfrHeaderProps & Props>(), {
   operatorImgStyle: () => ({}),
   searchLabel: 'Rechercher',
   quickLinks: () => [],
-  customSearch: false,
   hideSearch: false
 })
 
-// DsfrHeader does not expose the hidemodal function, so we do this to close the modal after a custom search.
+const { query, doSearch, preventEnterSubmit } = useSimpleSearch({
+  trackingSource: () => 'En-tête'
+})
+
+// DsfrHeader does not expose its hidemodal function, close the mobile modal through its button
 const headerRef = useTemplateRef<ComponentPublicInstance>('headerRef')
 
-const closeModal = () => {
-  const closeButton: HTMLButtonElement | undefined | null =
-    headerRef.value?.$el.querySelector('#close-button')
-  if (closeButton) {
-    // we need a timeout because of a '@keydown.enter' in DsfrSearchBar preventing the click to happen
-    setTimeout(() => {
-      closeButton.click()
-    }, 50)
-  }
+const onSearch = (q: string) => {
+  doSearch(q)
+  headerRef.value?.$el.querySelector('#close-button')?.click()
 }
 
 const { header, rf_title, title } = useWebsiteConfig()
@@ -38,16 +34,23 @@ const { logo, title_image, description, beta, search } = header
 </script>
 
 <template>
+  <!-- FIXME: upstream vue-dsfr bug, DsfrHeader moves focus to the close button when opening the mobile menu modal but not the search modal -->
   <DsfrHeader
     ref="headerRef"
+    v-model="query"
     home-to="/"
     :logo-text="rf_title"
     :service-title="title_image ? undefined : title"
     :service-description="description"
     :quick-links
-    :show-search="search.display && !customSearch && !hideSearch"
+    :show-search="search.display && !hideSearch"
+    searchbar-id="header-searchbar"
+    :search-label="searchLabel"
+    :placeholder="searchLabel"
     :home-label="`Retour à l'accueil du site - ${title}`"
     :show-beta="beta"
+    @keydown.enter="preventEnterSubmit"
+    @search="onSearch"
   >
     <!-- needed because of logo + title image -->
     <template v-if="logo || title_image" #operator>
@@ -72,21 +75,9 @@ const { logo, title_image, description, beta, search } = header
       </div>
     </template>
 
-    <template #after-quick-links>
-      <SearchComponent
-        v-if="customSearch && search.display && !hideSearch"
-        id="header-select-search"
-        class="custom-search"
-        :search-label="searchLabel"
-        :placeholder="searchLabel"
-        tracking-source="En-tête"
-        @do-search="closeModal"
-      />
-    </template>
-
-    <!-- @vue-ignore FIXME: upstream bug, hidemodal is not typed in DsfrHeader slot props -->
-    <template #mainnav="{ hidemodal }">
-      <Navigation :on-click="hidemodal" />
+    <!-- router links close the mobile menu themselves, via DsfrHeader's injection -->
+    <template #mainnav>
+      <Navigation />
     </template>
   </DsfrHeader>
 </template>
@@ -138,33 +129,16 @@ const { logo, title_image, description, beta, search } = header
   background-color: var(--background-contrast-blue-cumulus);
   color: var(--text-label-blue-cumulus);
 }
-
-/* desktop only: on mobile the DSFR moves tools into the modal, don't override its display */
-@media (min-width: 62em) {
-  :deep(.fr-header__tools-links) {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.5rem;
-
-    & > div {
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    & > :last-child.custom-search {
-      flex: 0 0 auto;
-      inline-size: 100%;
-      max-inline-size: min(24rem, 100%);
-    }
-  }
+/* DsfrHeader renders menu content in the mobile search modal too, 
+  while DSFR only shows the search bar there -> align to DSFR */
+:deep(
+  #header-navigation:has(.fr-search-bar) :is(#main-nav, .fr-header__menu-links)
+) {
+  display: none;
 }
-:deep(.custom-search) input + .fr-btn {
-  background-color: var(--background-action-high-blue-france);
-  color: var(--text-inverted-blue-france);
-
-  &:hover {
-    background-color: var(--hover-tint);
-  }
+/* DsfrHeader centers the mobile search bar in a flex wrapper, 
+  while DSFR makes it full width -> align to DSFR */
+:deep(#header-navigation .fr-search-bar) {
+  inline-size: 100%;
 }
 </style>
