@@ -226,9 +226,13 @@ justice:
           resource: 2cb8c1e5-fbf4-4c65-acb9-8e9862cf00a1
           viz: delais-tribunaux-judiciaires
         - title: "Nombre d'affaires civiles au fond nouvelles et terminées par année aux cours d'appel"
-          dataset: activite-civile-des-cours-dappel-fond
-          resource: 73260034-41ff-49a9-9ae1-db48a64b73b9
+          dataset: activite-civile-des-cours-dappel
+          resource: 7efd04d1-ddd8-459a-a614-c39d44a6c400
           viz: affaires-cours-d-appel
+        - title: "Délai moyen en mois de procédure des affaires civiles par année aux cours d'appel"
+          dataset: activite-civile-des-cours-dappel
+          resource: 7efd04d1-ddd8-459a-a614-c39d44a6c400
+          viz: delais-cours-d-appel
     - slug: affaires-penales
       title: 'Que devient une affaire pénale, de la plainte à la peine ?'
       # TODO: placeholder

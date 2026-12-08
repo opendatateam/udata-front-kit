@@ -72,6 +72,17 @@ export const vizComponents: Record<string, VizEntry> = {
   },
   'affaires-cours-d-appel': {
     component: CaseFlows,
-    props: { jurisdiction: 'des cours d’appel, au fond' }
+    props: {
+      jurisdiction: 'des cours d’appel, au fond',
+      affaireType: 'Au fond'
+    }
+  },
+  'delais-cours-d-appel': {
+    component: CaseDelays,
+    props: {
+      jurisdiction: 'des cours d’appel',
+      types: ['Ensemble', 'Au fond', 'Référés', 'Autres procédures'],
+      valueColumn: 'delai_moyen_mois'
+    }
   }
 }

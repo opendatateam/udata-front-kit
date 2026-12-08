@@ -12,6 +12,7 @@ import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
 import {
   asNumber,
   fetchResourceRows,
+  normalizeLabel,
   yearsOf,
   type TabularRow
 } from '@/custom/justice/utils/tabular'
@@ -23,6 +24,8 @@ const props = defineProps<{
   jurisdiction: string
   // first year shown, all years when omitted
   fromYear?: number
+  // keeps the rows of one `affaire_type`, for files with one row per year and type
+  affaireType?: string
 }>()
 
 const rows = ref<TabularRow[]>([])
@@ -49,10 +52,18 @@ const series = computed<ChartSeries[]>(() => [
 ])
 
 const { loading, error } = useSectionLoader(async () => {
-  rows.value = await fetchResourceRows(
+  const all = await fetchResourceRows(
     props.resourceId,
     props.fromYear ? { column: 'annee', from: props.fromYear } : undefined
   )
+  // filtered client-side, so charts on the same resource share one request
+  const type = props.affaireType
+  rows.value = type
+    ? all.filter(
+        (row) =>
+          normalizeLabel(String(row.affaire_type)) === normalizeLabel(type)
+      )
+    : all
 })
 </script>
 
