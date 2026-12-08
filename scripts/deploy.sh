@@ -144,6 +144,16 @@ cmd_prepare() {
     error "Branch 'origin/$target_branch' does not exist. Maybe this site deploys from main?"
   fi
 
+  if ! remote_branch_exists "$source_branch"; then
+    error "Branch 'origin/$source_branch' does not exist."
+  fi
+
+  # FIXME: remove once every {site}-{env} branch is deployed from main with env/ configs
+  # an unmigrated source has no env/ configs: the configs/ reset below would copy its env values to the target
+  if ! git cat-file -e "origin/$source_branch:scripts/site-config.ts" 2>/dev/null; then
+    error "'origin/$source_branch' does not support configs/<site>/env/ yet: deploy it from main first (e.g. $0 prepare $site <demo|preprod>)"
+  fi
+
   # Check if we're in the middle of a merge
   if [[ -f .git/MERGE_HEAD ]]; then
     error "Merge is not complete. Finish or abort the merge first."
