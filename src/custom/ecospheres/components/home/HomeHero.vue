@@ -14,6 +14,8 @@ import type { EcologieHomepageThematicTag } from '../../model/config'
 
 const thematicTags: EcologieHomepageThematicTag[] =
   config.ecospheres.homepage?.thematic_tags ?? []
+const territorySearchEnabled: boolean =
+  config.ecospheres.homepage?.territory_search_enabled ?? false
 
 const networksEntries = useNetworksEntries()
 const networksCatalogs = computed(() =>
@@ -54,12 +56,32 @@ const doSearch = () => {
   <section class="hero-section fr-pt-12v fr-pb-10v">
     <div class="fr-container">
       <div class="fr-grid-row">
-        <div class="fr-col-12 fr-col-lg-10 hero-content">
+        <div
+          class="fr-col-12 hero-content"
+          :class="territorySearchEnabled ? 'fr-col-lg-10' : 'fr-col-lg-9'"
+        >
           <h1>
             Retrouvez les données clés de la
             <span class="highlight">transition écologique</span>
           </h1>
-          <form class="big-search" role="search" @submit.prevent="doSearch">
+          <div v-if="!territorySearchEnabled" class="simple-search">
+            <p class="fr-text--bold fr-mb-2v">Recherchez dans tout le site</p>
+            <DsfrSearchBar
+              id="big-searchbar"
+              v-model="searchQuery"
+              label="Recherchez dans tout le site"
+              placeholder="Ex. GES, îlot de chaleur"
+              button-text="Rechercher"
+              :large="true"
+              @search="doSearch"
+            />
+          </div>
+          <form
+            v-else
+            class="big-search"
+            role="search"
+            @submit.prevent="doSearch"
+          >
             <div class="fr-input-group big-search__query">
               <label class="fr-label" for="big-searchbar">
                 Recherchez dans tout le site
@@ -185,6 +207,13 @@ h1 :deep(.highlight),
   box-shadow: inset 0 0 0 1px var(--border-open-blue-france);
   font-size: 1.25rem;
   line-height: 2rem;
+}
+
+/* FIXME: remove with .simple-search when territory_search_enabled config key disappears */
+.simple-search :deep(.fr-search-bar) {
+  .fr-input {
+    box-shadow: inset 0 -2px 0 0 var(--text-default-grey);
+  }
 }
 
 .big-search {
