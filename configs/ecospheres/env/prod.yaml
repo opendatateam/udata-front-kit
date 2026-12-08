@@ -26,9 +26,15 @@ organizations:
   bouquets: https://raw.githubusercontent.com/opendatateam/udata-front-kit-universe/refs/heads/artifacts/dist/ecospheres-prod/organizations-bouquets.json
 
 pages:
+  datasets:
+    search_params: null
   indicators:
     universe_query:
       organization: 67884b4da4fca9c97bbef479
+
+ecospheres:
+  homepage:
+    territory_search_enabled: false
 
 # networks are not enabled in prod yet; prod topics: sieau 6a8eff5ce148bf49b3267152, simm 6a82baef02381db0dc7229cf
 networks: null
