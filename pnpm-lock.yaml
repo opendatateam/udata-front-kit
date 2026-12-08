@@ -59,8 +59,8 @@ importers:
         specifier: ^4.5.1
         version: 4.5.1
       dompurify:
-        specifier: ^3.4.17
-        version: 3.4.17
+        specifier: ^3.5.0
+        version: 3.5.0
       maplibre-gl:
         specifier: ^6.16.0
         version: 6.16.0
@@ -84,7 +84,7 @@ importers:
         version: 13.5.0
       vite-plugin-html:
         specifier: ^3.2.2
-        version: 3.2.2(vite@6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0))
+        version: 3.2.2(vite@6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0))
       vue:
         specifier: ^3.5.45
         version: 3.5.45(typescript@5.7.3)
@@ -130,7 +130,7 @@ importers:
         version: 22.19.1
       '@vitejs/plugin-vue':
         specifier: ^5.2.4
-        version: 5.2.4(vite@6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0))(vue@3.5.45(typescript@5.7.3))
+        version: 5.2.4(vite@6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0))(vue@3.5.45(typescript@5.7.3))
       '@vue/eslint-config-prettier':
         specifier: ^10.2.0
         version: 10.2.0(eslint@9.39.1(supports-color@8.1.1))(prettier@3.6.2)
@@ -199,16 +199,16 @@ importers:
         version: 19.3.0(@vueuse/core@12.8.2(typescript@5.7.3))
       vite:
         specifier: ^6.4.5
-        version: 6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0)
+        version: 6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0)
       vite-plugin-dynamic-import:
         specifier: ^1.6.0
         version: 1.6.0
       vite-plugin-vue-devtools:
         specifier: ^7.7.9
-        version: 7.7.9(rollup@4.62.2)(supports-color@8.1.1)(vite@6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0))(vue@3.5.45(typescript@5.7.3))
+        version: 7.7.9(rollup@4.62.2)(supports-color@8.1.1)(vite@6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0))(vue@3.5.45(typescript@5.7.3))
       vitest:
         specifier: ^5.1.0
-        version: 5.1.0(@types/node@22.19.1)(happy-dom@21.0.4)(vite@6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0))
+        version: 5.1.0(@types/node@22.19.1)(happy-dom@21.0.4)(vite@6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0))
       vue-tsc:
         specifier: ^2.2.12
         version: 2.2.12(typescript@5.7.3)
@@ -2037,8 +2037,8 @@ packages:
   core-util-is@1.0.2:
     resolution: {integrity: sha512-3lqz5YjWTYnW6dlDa5TLaTCcShfar1e40rmcJVwCBJC6mWlFuj0eCHIElmG1g5kyuJ/GD+8Wn4FFCcz4gJPfaQ==}
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   css-select@4.3.0:
@@ -2168,8 +2168,8 @@ packages:
     resolution: {integrity: sha512-GrwoxYN+uWlzO8uhUXRl0P+kHE4GtVPfYzVLcUxPL7KNdHKj66vvlhiweIHqYYXWlw+T8iLMp42Lm67ghw4WMQ==}
     engines: {node: '>= 4'}
 
-  dompurify@3.4.17:
-    resolution: {integrity: sha512-B/pSlYVHQ58kqISD/yDjuJ1yfzI34m1gF4lAod2bwSRhiN4K5Cl3H8Af7hqB2PmTL911tdEudnnXn5FnhRoz0w==}
+  dompurify@3.5.0:
+    resolution: {integrity: sha512-LYC0ZkE8P1V42JsRYTwMdme/2ET8SpOc5AA2eOFjP/IadvRd2fwiT4TVz5vkfy0XUx12aS2UaRkTnfVPNOv9vw==}
 
   domutils@2.8.0:
     resolution: {integrity: sha512-w96Cjofp72M5IIhpjgobBimYEfoPjx1Vx0BSX9P30WBdZW2WIKU0T1Bd0kz2eNZ9ikjKgHbEyKx8BB6H1L3h3A==}
@@ -4273,8 +4273,8 @@ packages:
   tabbable@6.5.0:
     resolution: {integrity: sha512-wieBHXygIm7OyQOu5hQlkk62/WyCFYGlWg7L6/ZCUZwx0o398Zkn4pVmMyfYhfMG8kGrj/Krt8eIk6UKC6VzwA==}
 
-  terser@5.44.1:
-    resolution: {integrity: sha512-t/R3R/n0MSwnnazuPpPNVO60LX0SKL45pyl9YlvxIdkH0Of7D5qM2EVe+yASRIlY5pZ73nclYJfNANGWPwFDZw==}
+  terser@5.51.4:
+    resolution: {integrity: sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -5229,7 +5229,7 @@ snapshots:
       '@vueuse/core': 14.4.0(vue@3.5.45(typescript@5.7.3))
       '@vueuse/router': 14.4.0(vue-router@4.6.4(vue@3.5.45(typescript@5.7.3)))(vue@3.5.45(typescript@5.7.3))
       chart.js: 4.5.1
-      dompurify: 3.4.17
+      dompurify: 3.5.0
       echarts: 6.1.0
       geopf-extensions-openlayers: 1.0.0-beta.15(patch_hash=6187a52a7ab3801da317ae6c18e213419dc95b78fe60500f78f6ca35c7408a08)(supports-color@8.1.1)
       leaflet: 1.9.4
@@ -6136,19 +6136,19 @@ snapshots:
       unhead: 2.1.15
       vue: 3.5.45(typescript@5.7.3)
 
-  '@vitejs/plugin-vue@5.2.4(vite@6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0))(vue@3.5.45(typescript@5.7.3))':
+  '@vitejs/plugin-vue@5.2.4(vite@6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0))(vue@3.5.45(typescript@5.7.3))':
     dependencies:
-      vite: 6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0)
+      vite: 6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0)
       vue: 3.5.45(typescript@5.7.3)
 
-  '@vitest/mocker@5.1.0(vite@6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0))':
+  '@vitest/mocker@5.1.0(vite@6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.0
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      vite: 6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0)
+      vite: 6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0)
 
   '@vitest/spy@5.1.0': {}
 
@@ -6262,14 +6262,14 @@ snapshots:
 
   '@vue/devtools-api@6.6.4': {}
 
-  '@vue/devtools-core@7.7.9(vite@6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0))(vue@3.5.45(typescript@5.7.3))':
+  '@vue/devtools-core@7.7.9(vite@6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0))(vue@3.5.45(typescript@5.7.3))':
     dependencies:
       '@vue/devtools-kit': 7.7.9
       '@vue/devtools-shared': 7.7.9
       mitt: 3.0.1
       nanoid: 5.1.16
       pathe: 2.0.3
-      vite-hot-client: 2.1.0(vite@6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0))
+      vite-hot-client: 2.1.0(vite@6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0))
       vue: 3.5.45(typescript@5.7.3)
     transitivePeerDependencies:
       - vite
@@ -6778,7 +6778,7 @@ snapshots:
 
   core-util-is@1.0.2: {}
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -6955,7 +6955,7 @@ snapshots:
     dependencies:
       domelementtype: 2.3.0
 
-  dompurify@3.4.17:
+  dompurify@3.5.0:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
@@ -7176,7 +7176,7 @@ snapshots:
       '@types/estree': 1.0.8
       ajv: 6.14.0
       chalk: 4.1.2
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       debug: 4.4.3(supports-color@8.1.1)
       escape-string-regexp: 4.0.0
       eslint-scope: 8.4.0
@@ -7249,7 +7249,7 @@ snapshots:
 
   execa@4.1.0:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       get-stream: 5.2.0
       human-signals: 1.1.1
       is-stream: 2.0.1
@@ -7261,7 +7261,7 @@ snapshots:
 
   execa@5.1.1:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       get-stream: 6.0.1
       human-signals: 2.1.0
       is-stream: 2.0.1
@@ -7273,7 +7273,7 @@ snapshots:
 
   execa@8.0.1:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       get-stream: 8.0.1
       human-signals: 5.0.0
       is-stream: 3.0.0
@@ -7286,7 +7286,7 @@ snapshots:
   execa@9.6.0:
     dependencies:
       '@sindresorhus/merge-streams': 4.0.0
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       figures: 6.1.0
       get-stream: 9.0.1
       human-signals: 8.0.1
@@ -7393,7 +7393,7 @@ snapshots:
 
   foreground-child@3.3.1:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       signal-exit: 4.1.0
 
   forever-agent@0.6.1: {}
@@ -7456,7 +7456,7 @@ snapshots:
       clusterize.js: 1.0.0
       date-fns: 4.4.0
       doctoc: 2.4.1(supports-color@8.1.1)
-      dompurify: 3.4.17
+      dompurify: 3.5.0
       eventbusjs: 0.2.0
       geoportal-access-lib: 3.4.7
       lit: 3.3.3
@@ -7723,7 +7723,7 @@ snapshots:
       he: 1.2.0
       param-case: 3.0.4
       relateurl: 0.2.7
-      terser: 5.44.1
+      terser: 5.51.4
 
   html-void-elements@3.0.0: {}
 
@@ -9550,7 +9550,7 @@ snapshots:
 
   tabbable@6.5.0: {}
 
-  terser@5.44.1:
+  terser@5.51.4:
     dependencies:
       '@jridgewell/source-map': 0.3.11
       acorn: 8.17.0
@@ -9851,9 +9851,9 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.3
 
-  vite-hot-client@2.1.0(vite@6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0)):
+  vite-hot-client@2.1.0(vite@6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0)):
     dependencies:
-      vite: 6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0)
+      vite: 6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0)
 
   vite-plugin-dynamic-import@1.6.0:
     dependencies:
@@ -9862,7 +9862,7 @@ snapshots:
       fast-glob: 3.3.3
       magic-string: 0.30.21
 
-  vite-plugin-html@3.2.2(vite@6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0)):
+  vite-plugin-html@3.2.2(vite@6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0)):
     dependencies:
       '@rollup/pluginutils': 4.2.1
       colorette: 2.0.20
@@ -9876,9 +9876,9 @@ snapshots:
       html-minifier-terser: 6.1.0
       node-html-parser: 5.4.2
       pathe: 0.2.0
-      vite: 6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0)
+      vite: 6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0)
 
-  vite-plugin-inspect@0.8.9(rollup@4.62.2)(supports-color@8.1.1)(vite@6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0)):
+  vite-plugin-inspect@0.8.9(rollup@4.62.2)(supports-color@8.1.1)(vite@6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0)):
     dependencies:
       '@antfu/utils': 0.7.10
       '@rollup/pluginutils': 5.3.0(rollup@4.62.2)
@@ -9889,28 +9889,28 @@ snapshots:
       perfect-debounce: 1.0.0
       picocolors: 1.1.1
       sirv: 3.0.2
-      vite: 6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0)
+      vite: 6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0)
     transitivePeerDependencies:
       - rollup
       - supports-color
 
-  vite-plugin-vue-devtools@7.7.9(rollup@4.62.2)(supports-color@8.1.1)(vite@6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0))(vue@3.5.45(typescript@5.7.3)):
+  vite-plugin-vue-devtools@7.7.9(rollup@4.62.2)(supports-color@8.1.1)(vite@6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0))(vue@3.5.45(typescript@5.7.3)):
     dependencies:
-      '@vue/devtools-core': 7.7.9(vite@6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0))(vue@3.5.45(typescript@5.7.3))
+      '@vue/devtools-core': 7.7.9(vite@6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0))(vue@3.5.45(typescript@5.7.3))
       '@vue/devtools-kit': 7.7.9
       '@vue/devtools-shared': 7.7.9
       execa: 9.6.0
       sirv: 3.0.2
-      vite: 6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0)
-      vite-plugin-inspect: 0.8.9(rollup@4.62.2)(supports-color@8.1.1)(vite@6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0))
-      vite-plugin-vue-inspector: 5.3.2(supports-color@8.1.1)(vite@6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0))
+      vite: 6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0)
+      vite-plugin-inspect: 0.8.9(rollup@4.62.2)(supports-color@8.1.1)(vite@6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0))
+      vite-plugin-vue-inspector: 5.3.2(supports-color@8.1.1)(vite@6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0))
       vue: 3.5.45(typescript@5.7.3)
     transitivePeerDependencies:
       - '@nuxt/kit'
       - rollup
       - supports-color
 
-  vite-plugin-vue-inspector@5.3.2(supports-color@8.1.1)(vite@6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0)):
+  vite-plugin-vue-inspector@5.3.2(supports-color@8.1.1)(vite@6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0)):
     dependencies:
       '@babel/core': 7.29.7(supports-color@8.1.1)
       '@babel/plugin-proposal-decorators': 7.28.0(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1)
@@ -9921,11 +9921,11 @@ snapshots:
       '@vue/compiler-dom': 3.5.25
       kolorist: 1.8.0
       magic-string: 0.30.21
-      vite: 6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0)
+      vite: 6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0)
     transitivePeerDependencies:
       - supports-color
 
-  vite@6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0):
+  vite@6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0):
     dependencies:
       esbuild: 0.25.12
       fdir: 6.5.0(picomatch@4.0.7)
@@ -9936,13 +9936,13 @@ snapshots:
     optionalDependencies:
       '@types/node': 22.19.1
       fsevents: 2.3.3
-      terser: 5.44.1
+      terser: 5.51.4
       yaml: 2.9.0
 
-  vitest@5.1.0(@types/node@22.19.1)(happy-dom@21.0.4)(vite@6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0)):
+  vitest@5.1.0(@types/node@22.19.1)(happy-dom@21.0.4)(vite@6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.0(vite@6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0))
+      '@vitest/mocker': 5.1.0(vite@6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -9953,7 +9953,7 @@ snapshots:
       tinybench: 6.2.3
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
-      vite: 6.4.5(@types/node@22.19.1)(terser@5.44.1)(yaml@2.9.0)
+      vite: 6.4.5(@types/node@22.19.1)(terser@5.51.4)(yaml@2.9.0)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 22.19.1
