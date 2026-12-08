@@ -251,6 +251,18 @@ justice:
               dataset: activite-des-cours-dassises-de-premier-ressort-et-des-cours-criminelles-departementales
               resource: e2ada08f-afc5-4ffb-96a4-f846a025f337
               viz: arrets-cours-criminelles
+            - title: 'Nombre de décisions rendues en appel au pénal par formation et par année'
+              dataset: activite-penale-en-appel
+              resource: 79fc50ea-bcf2-406d-bd08-fded029906da
+              viz: decisions-appel-penal
+              notes: |
+                - Seules les décisions sont montrées : les chambres de l'instruction n'ont pas d'affaires nouvelles.
+                - Les cours d'assises d'appel (environ 500 arrêts par an) sont trop peu nombreuses pour être visibles : leur valeur est dans l'infobulle.
+                - Selon la formation, les « décisions » sont des décisions rendues ou des arrêts.
+            - title: 'Nombre d’affaires nouvelles et de décisions rendues à la Cour de cassation en matière pénale par année'
+              dataset: activite-penale-de-la-cour-de-cassation
+              resource: 7b30a10e-3a78-478b-9902-979f92256819
+              viz: affaires-cour-de-cassation-penal
     - slug: affaires-penales
       title: 'Que devient une affaire pénale, de la plainte à la peine ?'
       # TODO: placeholder

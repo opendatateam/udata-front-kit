@@ -29,6 +29,8 @@ const props = defineProps<{
   affaireType?: string
   // new cases column and label, when they differ from `affaires_nouvelles`
   newCases?: { column: string; label: string }
+  // ended cases column and label, when they differ from `affaires_terminees`
+  endedCases?: { column: string; label: string }
 }>()
 
 const rows = ref<TabularRow[]>([])
@@ -48,9 +50,9 @@ const series = computed<ChartSeries[]>(() => [
     data: valuesOf(props.newCases?.column ?? 'affaires_nouvelles')
   },
   {
-    label: 'Affaires terminées',
+    label: props.endedCases?.label ?? 'Affaires terminées',
     color: PURPLE,
-    data: valuesOf('affaires_terminees')
+    data: valuesOf(props.endedCases?.column ?? 'affaires_terminees')
   }
 ])
 
@@ -77,7 +79,7 @@ const { loading, error } = useSectionLoader(async () => {
       :series="series"
       :x-every="years.length > 10 ? 5 : 0"
       y-title="Nombre d'affaires"
-      :accessible-label="`Histogramme des affaires nouvelles et terminées ${jurisdiction}, de ${years[0]} à ${years[years.length - 1]}`"
+      :accessible-label="`Histogramme des ${(newCases?.label ?? 'Affaires nouvelles').toLowerCase()} et des ${(endedCases?.label ?? 'Affaires terminées').toLowerCase()} ${jurisdiction}, de ${years[0]} à ${years[years.length - 1]}`"
       :height="VIZ_HEIGHT"
     />
   </ChartState>

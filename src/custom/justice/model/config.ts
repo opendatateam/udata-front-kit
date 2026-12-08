@@ -8,6 +8,8 @@ export interface ThematiqueSourceConf {
   resource?: string
   // key in `vizComponents` (src/custom/justice/viz)
   viz?: string
+  // reading notes, in markdown; for now our dev notes on the chart's choices
+  notes?: string
 }
 
 export interface ThematiqueSectionConf {

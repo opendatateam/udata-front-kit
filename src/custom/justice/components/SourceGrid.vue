@@ -26,6 +26,7 @@ defineProps<{
         :dataset-id="source.dataset"
         :resource-id="source.resource"
         :source-id="`${idPrefix}-${index}`"
+        :notes="source.notes"
       >
         <!-- reserves the chart's height while its code and data load, so anchors and restored scroll positions stay put -->
         <div

@@ -90,6 +90,16 @@ export const vizComponents: Record<string, VizEntry> = {
   'arrets-cours-criminelles': {
     component: defineAsyncComponent(() => import('./CriminalCourtRulings.vue'))
   },
+  'decisions-appel-penal': {
+    component: defineAsyncComponent(() => import('./PenalAppealDecisions.vue'))
+  },
+  'affaires-cour-de-cassation-penal': {
+    component: CaseFlows,
+    props: {
+      jurisdiction: 'de la Cour de cassation en matière pénale',
+      endedCases: { column: 'decisions', label: 'Décisions rendues' }
+    }
+  },
   'delais-cours-d-appel': {
     component: CaseDelays,
     props: {
