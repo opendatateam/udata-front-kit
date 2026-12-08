@@ -150,7 +150,7 @@ pages:
     object_type: datasets
     list_all: true
     universe_query:
-      topic: 6ae22343c299924210c524a7
+      organization: 534fff93a3a7292c64a77fa2
     filter_prefix:
     title: Jeux de données
     breadcrumb_title: Jeux de données
