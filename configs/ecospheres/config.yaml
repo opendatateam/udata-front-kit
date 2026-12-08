@@ -770,6 +770,7 @@ networks:
 
 ecospheres:
   homepage:
+    territory_search_enabled: true
     thematic_tags:
       - label: Aménagement du territoire
         q: aménagement du territoire

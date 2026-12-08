@@ -24,7 +24,12 @@ describe('Home Page Ecologie', () => {
     cy.get('header .fr-search-bar').should('not.exist')
   })
 
-  it('should search datasets on the selected territory', () => {
+  it('should search datasets on the selected territory', function () {
+    if (
+      !Cypress.expose('siteConfig').ecospheres?.homepage
+        ?.territory_search_enabled
+    )
+      this.skip()
     cy.mockListApis('datasets')
     cy.visit('/')
 
