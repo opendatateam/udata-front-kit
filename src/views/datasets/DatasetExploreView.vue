@@ -45,7 +45,11 @@ useMeta({
 
 onMounted(() => {
   datasetStore
-    .load(itemId, { toasted: false, redirectNotFound: true })
+    .load(itemId, {
+      toasted: false,
+      redirectNotFound: true,
+      authenticated: true
+    })
     .catch((err: unknown) => console.error('Failed to load dataset:', err))
 })
 </script>

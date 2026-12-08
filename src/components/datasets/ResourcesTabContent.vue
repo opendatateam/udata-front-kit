@@ -26,6 +26,7 @@ const route = useRoute()
 const router = useRouter()
 const {
   eligible: resourceExplorerEligible,
+  forced: resourceExplorerForced,
   enabled: resourceExplorerEnabled,
   setEnabled: setResourceExplorerEnabled
 } = useResourceExplorer()
@@ -43,7 +44,7 @@ function toggleResourceExplorer() {
 
 <template>
   <BannerAction
-    v-if="resourceExplorerEligible"
+    v-if="resourceExplorerEligible && !resourceExplorerForced"
     class="fr-mb-2w"
     type="primary"
     :title="
