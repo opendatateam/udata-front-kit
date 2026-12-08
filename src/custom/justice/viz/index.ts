@@ -81,8 +81,19 @@ export const vizComponents: Record<string, VizEntry> = {
     component: CaseDelays,
     props: {
       jurisdiction: 'des cours d’appel',
-      types: ['Ensemble', 'Au fond', 'Référés', 'Autres procédures'],
-      valueColumn: 'delai_moyen_mois'
+      columns: ['delai_total', 'delai_fond', 'delai_refere', 'delai_autres'],
+      // one row per year and `affaire_type`
+      widen: {
+        year: 'annee',
+        key: 'affaire_type',
+        value: 'delai_moyen_mois',
+        columns: {
+          Ensemble: 'delai_total',
+          'Au fond': 'delai_fond',
+          Référés: 'delai_refere',
+          'Autres procédures': 'delai_autres'
+        }
+      }
     }
   }
 }
