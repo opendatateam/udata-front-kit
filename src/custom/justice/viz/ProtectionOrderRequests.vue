@@ -43,12 +43,11 @@ const series = computed<ChartSeries[]>(() => [
     data: valuesOf('affaires_terminees')
   },
   {
-    // FIXME: the source column is spelled "taux_acception"
     label: 'Taux d’acceptation',
     color: RED,
     kind: 'line',
     panel: 'lower',
-    data: valuesOf('taux_acception')
+    data: valuesOf('taux_acceptation')
   }
 ])
 

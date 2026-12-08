@@ -23,13 +23,6 @@ const props = defineProps<{
   resourceId: string
 }>()
 
-// FIXME: the source spells it "Réirérants"; both spellings map to the corrected label
-const STATUS_LABELS: Record<string, string> = {
-  'Récidivistes légaux': 'Récidivistes légaux',
-  Réirérants: 'Réitérants',
-  Réitérants: 'Réitérants'
-}
-
 const SERIES = [
   { status: 'Récidivistes légaux', nature: 'Crimes', color: BLUE },
   { status: 'Récidivistes légaux', nature: 'Délits', color: PURPLE },
@@ -41,15 +34,12 @@ const rows = ref<TabularRow[]>([])
 
 const years = computed(() => yearsOf(rows.value, 'annee'))
 
-// rate per "status|nature" then per year; unknown statuses are skipped
+// rate per "status|nature" then per year
 const rates = computed(() =>
   valuesByKeyAndYear(rows.value, {
     year: 'annee',
     value: 'pourcentage_personnes',
-    key: (row) => {
-      const status = STATUS_LABELS[normalizeLabel(String(row.statut_recidive))]
-      return status ? `${status}|${row.nature_infraction}` : undefined
-    }
+    key: (row) => `${row.statut_recidive}|${row.nature_infraction}`
   })
 )
 

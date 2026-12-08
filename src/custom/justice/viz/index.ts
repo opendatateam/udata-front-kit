@@ -53,7 +53,7 @@ export const vizComponents: Record<string, VizEntry> = {
     component: CaseDelays,
     props: {
       jurisdiction: 'des conseils de prud’hommes',
-      columns: ['delai_total', 'delai_fond', 'delai_defere']
+      columns: ['delai_total', 'delai_fond', 'delai_refere']
     }
   },
   'delais-tribunaux-judiciaires': {

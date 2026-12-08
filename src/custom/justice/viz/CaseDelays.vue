@@ -5,7 +5,6 @@ import ChartState from '@/custom/justice/components/ChartState.vue'
 import TimeSeriesChart from '@/custom/justice/components/TimeSeriesChart.vue'
 import {
   BLUE,
-  ORANGE,
   PURPLE,
   RED,
   TEAL,
@@ -26,8 +25,6 @@ const ALL_COLUMNS = [
   { column: 'delai_total', label: 'Ensemble des affaires', color: BLUE },
   { column: 'delai_fond', label: 'Affaires au fond', color: PURPLE },
   { column: 'delai_refere', label: 'Référé', color: RED },
-  // FIXME: meaning of `delai_defere` to confirm with the producer
-  { column: 'delai_defere', label: 'Déféré', color: ORANGE },
   { column: 'delai_autres', label: 'Autres procédures', color: TEAL }
 ]
 
