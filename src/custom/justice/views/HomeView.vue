@@ -32,7 +32,8 @@ useMeta({
         </JusticeSection>
       </div>
     </div>
-    <div class="band fr-py-6w">
+    <!-- no bottom padding: the footer's top margin already separates it -->
+    <div class="band fr-pt-6w">
       <div class="fr-container">
         <LocalJurisdictions />
       </div>

@@ -207,11 +207,18 @@ interface FooterLogo extends Logo {
   alt?: string
 }
 
+// a titled column of the footer's top band (DSFR "méga-footer")
+type FooterLinkList = {
+  title: string
+  links: FooterExternalLink[]
+}
+
 export type FooterConf = {
   logo?: FooterLogo
   phrase?: string
   external_links?: FooterExternalLink[]
   mandatory_links?: FooterMandatoryLink[]
+  link_lists?: FooterLinkList[]
 }
 
 export type SurveyConf = {
