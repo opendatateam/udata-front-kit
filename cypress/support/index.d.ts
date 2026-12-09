@@ -25,6 +25,7 @@ declare global {
       mockGristRecord(resourceId: string, element: { id: number; [key: string]: unknown }): Chainable<void>
       mockGristRecords(resourceId: string, elements?: { id: number; [key: string]: unknown }[]): Chainable<void>
       mockGristRecordsByIds(resourceId: string, elements: { id: number; [key: string]: unknown }[]): Chainable<void>
+      mockHomePage(): Chainable<void>
       mockListApis(primaryType: 'datasets' | 'dataservices' | 'topics', primaryData?: object[]): Chainable<void>
       mockMatomo(): Chainable<void>
       mockMetricsApi(datasetId: string): Chainable<void>
@@ -36,6 +37,7 @@ declare global {
       mockSpatialZone(): Chainable<void>
       mockSpatialZonesSuggest(): Chainable<void>
       mockStaticDatagouv(): Chainable<void>
+      mockTabularRows(resourceId: string, rows?: object[]): Chainable<void>
       mockTagsSuggest(): Chainable<void>
       mockTopicElements(resourceId: string, elements?: object[]): Chainable<void>
       mockUniverseOrganizations(): Chainable<void>
