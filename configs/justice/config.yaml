@@ -109,9 +109,9 @@ website:
       to: /thematiques
       links:
         - text: Les délais de la justice
-          to: /thematiques/delais-de-jugement
+          to: /thematiques/delais-de-la-justice
         - text: Le parcours d’une affaire pénale
-          to: /thematiques/affaires-penales
+          to: /thematiques/parcours-affaire-penale
         - text: Les victimes et leur protection
           to: /thematiques/victimes
         - text: La justice des mineurs
@@ -222,7 +222,7 @@ pages:
 justice:
   # one page per thématique, one dataviz per source
   thematiques:
-    - slug: delais-de-jugement
+    - slug: delais-de-la-justice
       title: 'Les délais de la justice'
       pictogram: calendar
       short_description: 'Le temps nécessaire pour obtenir une décision, selon l’affaire et le tribunal.'
@@ -285,7 +285,7 @@ justice:
               dataset: activite-penale-de-la-cour-de-cassation
               resource: 7b30a10e-3a78-478b-9902-979f92256819
               viz: affaires-cour-de-cassation-penal
-    - slug: affaires-penales
+    - slug: parcours-affaire-penale
       title: 'Le parcours d’une affaire pénale'
       pictogram: justice
       short_description: 'De la plainte à la peine, chaque étape de la chaîne pénale.'
