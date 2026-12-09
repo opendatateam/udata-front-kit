@@ -1,8 +1,5 @@
 <script lang="ts" setup>
-import {
-  thematiqueSources,
-  type ThematiqueConf
-} from '@/custom/justice/model/config'
+import type { ThematiqueConf } from '@/custom/justice/model/config'
 import { pictograms } from '@/custom/justice/utils/pictograms'
 import { stripFromMarkdown } from '@/utils'
 
@@ -11,12 +8,6 @@ const props = defineProps<{
   // homepage: pictograms and short descriptions
   home?: boolean
 }>()
-
-// counts the cards showing an actual chart, not the "à venir" placeholders
-const vizCount = (thematique: ThematiqueConf) =>
-  thematiqueSources(thematique).filter(
-    (source) => source.viz && source.resource
-  ).length
 
 // the list shows an excerpt, the full description is on the thématique page
 const descriptionOf = (thematique: ThematiqueConf) =>
@@ -45,19 +36,7 @@ const descriptionOf = (thematique: ThematiqueConf) =>
         "
         :to="{ name: 'thematique', params: { slug: thematique.slug } }"
         :download="null"
-      >
-        <template #start-details>
-          <DsfrBadge
-            v-if="vizCount(thematique) > 0"
-            type="info"
-            small
-            no-icon
-            :label="`${vizCount(thematique)} visualisation${vizCount(thematique) > 1 ? 's' : ''}`"
-          />
-          <!-- plain DSFR badge: DsfrBadge always adds a type, so it can't be neutral grey -->
-          <p v-else class="fr-badge fr-badge--sm">À venir</p>
-        </template>
-      </DsfrTile>
+      />
     </li>
   </ul>
 </template>

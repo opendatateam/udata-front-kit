@@ -43,13 +43,3 @@ export const justiceConf = config.justice as JusticeConf
 export function findThematique(slug: string): ThematiqueConf | undefined {
   return justiceConf.thematiques.find((thematique) => thematique.slug === slug)
 }
-
-// every source of a thématique, sections flattened in order
-export function thematiqueSources(
-  thematique: ThematiqueConf
-): ThematiqueSourceConf[] {
-  return [
-    ...(thematique.sources ?? []),
-    ...(thematique.sections ?? []).flatMap((section) => section.sources)
-  ]
-}

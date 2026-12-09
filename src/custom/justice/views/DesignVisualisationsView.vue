@@ -15,7 +15,6 @@ import PieChart from '@/custom/justice/components/PieChart.vue'
 import ResourceTable from '@/custom/justice/components/ResourceTable.vue'
 import TimeSeriesChart from '@/custom/justice/components/TimeSeriesChart.vue'
 import VizCard from '@/custom/justice/components/VizCard.vue'
-import { justiceConf, thematiqueSources } from '@/custom/justice/model/config'
 import {
   BLUE,
   PURPLE,
@@ -32,7 +31,6 @@ import {
 } from '@/custom/justice/utils/geojson'
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
 import type { TabularRow } from '@/custom/justice/utils/tabular'
-import { vizComponents } from '@/custom/justice/viz'
 
 // fictitious values, neutral labels so they can't pass for real figures
 const YEARS = ['2020', '2021', '2022', '2023', '2024', '2025']
@@ -128,18 +126,6 @@ const { loading: mapsLoading, error: mapsError } = useSectionLoader(
     }))
   }
 )
-
-// registry entries with the thématiques using them
-const vizRows = Object.entries(vizComponents).map(([key, entry]) => [
-  key,
-  entry.props ? JSON.stringify(entry.props) : '—',
-  justiceConf.thematiques
-    .filter((thematique) =>
-      thematiqueSources(thematique).some((source) => source.viz === key)
-    )
-    .map((thematique) => thematique.title)
-    .join(', ') || '—'
-])
 </script>
 
 <template>
@@ -342,25 +328,6 @@ const vizRows = Object.entries(vizComponents).map(([key, entry]) => [
       </DesignExample>
       <DesignExample label="Erreur" narrow>
         <ChartState :loading="false" error />
-      </DesignExample>
-    </DesignSection>
-  </DesignGroup>
-
-  <DesignGroup id="registry" title="Visualisations des thématiques">
-    <DesignSection
-      id="viz-registry"
-      title="Clés de visualisation"
-      component="vizComponents"
-    >
-      <DesignExample
-        label="Clé `viz` d’une source dans la configuration, options passées au composant et thématiques qui l’utilisent"
-      >
-        <DsfrTable
-          title="Visualisations des thématiques"
-          no-caption
-          :headers="['Clé', 'Options', 'Thématiques']"
-          :rows="vizRows"
-        />
       </DesignExample>
     </DesignSection>
   </DesignGroup>
