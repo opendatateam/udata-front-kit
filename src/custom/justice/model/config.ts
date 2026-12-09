@@ -28,7 +28,7 @@ export interface ThematiqueConf {
   description: string | null
   sources?: ThematiqueSourceConf[]
   sections?: ThematiqueSectionConf[]
-  // homepage tile pictogram, key in `pictograms` (src/custom/justice/utils/pictograms.ts)
+  // tile pictogram, key in `pictograms` (src/custom/justice/utils/pictograms.ts)
   pictogram?: string
   // short description, for the homepage tile and the page's meta description
   short_description?: string

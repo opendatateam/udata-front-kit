@@ -13,14 +13,6 @@ export const routes: RouteRecordRaw[] = [
     component: async () => await import('./views/HomeView.vue')
   },
   {
-    path: '/thematiques',
-    name: 'thematiques',
-    meta: {
-      title: 'Thématiques'
-    },
-    component: async () => await import('./views/ThematiquesView.vue')
-  },
-  {
     path: '/thematiques/:slug',
     name: 'thematique',
     component: async () => await import('./views/ThematiqueView.vue'),

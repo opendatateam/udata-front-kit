@@ -110,8 +110,6 @@ website:
     - text: Thématiques
       to: /thematiques
       links:
-        - text: Toutes les thématiques
-          to: /thematiques
         - text: Les délais de la justice
           to: /thematiques/delais-de-jugement
         - text: Le parcours d’une affaire pénale

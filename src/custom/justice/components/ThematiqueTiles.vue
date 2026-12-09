@@ -1,21 +1,10 @@
 <script lang="ts" setup>
 import type { ThematiqueConf } from '@/custom/justice/model/config'
 import { pictograms } from '@/custom/justice/utils/pictograms'
-import { stripFromMarkdown } from '@/utils'
 
-const props = defineProps<{
+defineProps<{
   thematiques: ThematiqueConf[]
-  // homepage: pictograms and short descriptions
-  home?: boolean
 }>()
-
-// the list shows an excerpt, the full description is on the thématique page
-const descriptionOf = (thematique: ThematiqueConf) =>
-  props.home && thematique.short_description
-    ? thematique.short_description
-    : thematique.description
-      ? stripFromMarkdown(thematique.description, 160)
-      : undefined
 </script>
 
 <template>
@@ -28,11 +17,9 @@ const descriptionOf = (thematique: ThematiqueConf) =>
       <!-- FIXME: vue-dsfr < 9.0.2 renders download="false" (cmd+click downloads the page), null keeps it out -->
       <DsfrTile
         :title="thematique.title"
-        :description="descriptionOf(thematique)"
+        :description="thematique.short_description"
         :svg-path="
-          home && thematique.pictogram
-            ? pictograms[thematique.pictogram]
-            : undefined
+          thematique.pictogram ? pictograms[thematique.pictogram] : undefined
         "
         :to="{ name: 'thematique', params: { slug: thematique.slug } }"
         :download="null"

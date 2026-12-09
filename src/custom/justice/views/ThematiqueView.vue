@@ -29,7 +29,6 @@ const summaryAnchors = computed(() =>
 
 const links = computed(() => [
   { to: '/', text: 'Accueil' },
-  { to: '/thematiques', text: 'Thématiques' },
   { text: thematique.value.title }
 ])
 
