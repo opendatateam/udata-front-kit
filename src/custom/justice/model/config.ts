@@ -1,7 +1,7 @@
 import config from '@/config'
 
 export interface ThematiqueSourceConf {
-  // `{annee}` is filled by charts emitting `latest-year`
+  // `{annee}` is filled by charts calling `useCardTitleYear`
   title: string
   // dataset id or slug, when already published
   dataset?: string

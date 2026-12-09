@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 
 import ChartState from '@/custom/justice/components/ChartState.vue'
 import HorizontalBars from '@/custom/justice/components/HorizontalBars.vue'
+import { useCardTitleYear } from '@/custom/justice/utils/cardTitle'
 import { BLUE, PURPLE, type PieSlice } from '@/custom/justice/utils/chartTheme'
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
 import {
@@ -17,10 +18,7 @@ const props = defineProps<{
   resourceId: string
 }>()
 
-const emit = defineEmits<{
-  // year shown, for the card title's `{annee}`
-  'latest-year': [year: number]
-}>()
+const setTitleYear = useCardTitleYear()
 
 const CATEGORIES = [
   { key: 'Mesures post-sentencielles', color: BLUE },
@@ -75,7 +73,7 @@ const rows = ref<TabularRow[]>([])
 
 const latest = computed(() => yearsOf(rows.value, 'date').at(-1))
 watch(latest, (year) => {
-  if (year !== undefined) emit('latest-year', year)
+  if (year !== undefined) setTitleYear(year)
 })
 
 // one bar per measure at the latest date, colored by category

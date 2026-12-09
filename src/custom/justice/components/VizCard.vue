@@ -5,8 +5,12 @@ import {
   type DatasetV2WithFullObject
 } from '@datagouv/components-next'
 import type { TitleTag } from '@gouvminint/vue-dsfr'
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, provide, ref } from 'vue'
 
+import {
+  CARD_TITLE_YEAR,
+  fillTitleYear
+} from '@/custom/justice/utils/cardTitle'
 import { loadDataset } from '@/custom/justice/utils/dataset'
 import { useDatasetStore } from '@/store/DatasetStore'
 import { fromMarkdown } from '@/utils'
@@ -27,6 +31,13 @@ const props = defineProps<{
 const dataset = ref<DatasetV2WithFullObject | null>(null)
 const resourceDescription = ref<string | null>(null)
 const titleLevel = computed(() => props.level ?? 3)
+
+// year sent by the chart, for a title with `{annee}`
+const titleYear = ref<number>()
+provide(CARD_TITLE_YEAR, (year) => (titleYear.value = year))
+const displayedTitle = computed(() =>
+  props.title ? fillTitleYear(props.title, titleYear.value) : undefined
+)
 
 const descriptionHtml = computed(
   () => fromMarkdown(resourceDescription.value).html
@@ -76,7 +87,7 @@ onMounted(async () => {
 <template>
   <article class="panel fr-p-3w">
     <component :is="`h${titleLevel}`" v-if="title" class="viz-title">
-      {{ title }}
+      {{ displayedTitle }}
     </component>
     <slot />
     <div class="sources fr-pt-2w">
