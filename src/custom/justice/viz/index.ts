@@ -1,10 +1,20 @@
 import { defineAsyncComponent, type Component } from 'vue'
 
-// a shared component owns its series (label, color…) and props only pick them by column
+import {
+  BLUE,
+  GOLD,
+  ORANGE,
+  PURPLE,
+  TEAL
+} from '@/custom/justice/utils/chartTheme'
+
+// a shared component owns its series (label, color…) and props only pick them by column, except StackedCategories whose categories are given here
 export type VizEntry = {
   component: Component
   // extra props, for components shared by several sources
   props?: Record<string, unknown>
+  // takes its content's height instead of the reserved VIZ_HEIGHT (e.g. a few bars)
+  fitContent?: boolean
 }
 
 const PrisonIndicators = defineAsyncComponent(
@@ -12,6 +22,9 @@ const PrisonIndicators = defineAsyncComponent(
 )
 const CaseFlows = defineAsyncComponent(() => import('./CaseFlows.vue'))
 const CaseDelays = defineAsyncComponent(() => import('./CaseDelays.vue'))
+const StackedCategories = defineAsyncComponent(
+  () => import('./StackedCategories.vue')
+)
 
 // thématique source viz, referenced by a source's `viz` key in the justice config
 export const vizComponents: Record<string, VizEntry> = {
@@ -91,10 +104,76 @@ export const vizComponents: Record<string, VizEntry> = {
     }
   },
   'arrets-cours-criminelles': {
-    component: defineAsyncComponent(() => import('./CriminalCourtRulings.vue'))
+    component: StackedCategories,
+    props: {
+      keyColumn: 'type_cours',
+      valueColumn: 'arrets_prononces',
+      categories: [
+        { key: 'Cour d’assises', color: BLUE },
+        { key: 'Cour criminelle départementale', color: PURPLE }
+      ],
+      yTitle: "Nombre d'arrêts prononcés",
+      subject:
+        'des arrêts prononcés par les cours d’assises et les cours criminelles départementales'
+    }
   },
   'decisions-appel-penal': {
-    component: defineAsyncComponent(() => import('./PenalAppealDecisions.vue'))
+    component: StackedCategories,
+    props: {
+      keyColumn: 'formation',
+      valueColumn: 'decisions',
+      categories: [
+        { key: 'Chambres des appels correctionnels', color: BLUE },
+        { key: 'Chambres de l’instruction', color: PURPLE },
+        { key: 'Chambres de l’application des peines', color: TEAL },
+        { key: 'Cours d’assises d’appel', color: GOLD }
+      ],
+      yTitle: 'Nombre de décisions',
+      subject: 'des décisions rendues en appel au pénal par formation'
+    }
+  },
+  // modes keep the colors of the délais correctionnels chart
+  'decisions-tribunaux-correctionnels': {
+    component: StackedCategories,
+    props: {
+      keyColumn: 'mode_decision',
+      valueColumn: 'decisions',
+      categories: [
+        { key: 'Jugements pénaux', color: PURPLE },
+        { key: 'CRPC', color: TEAL },
+        { key: 'Ordonnances pénales', color: ORANGE }
+      ],
+      yTitle: 'Nombre de décisions',
+      subject: 'des décisions des tribunaux correctionnels par mode de décision'
+    }
+  },
+  'delais-tribunaux-correctionnels': {
+    component: CaseDelays,
+    props: {
+      jurisdiction: 'des tribunaux correctionnels',
+      columns: [
+        'delai_total',
+        'delai_jugements_penaux',
+        'delai_crpc',
+        'delai_ordonnances_penales'
+      ],
+      // one row per year and `mode_decision`
+      widen: {
+        year: 'annee',
+        key: 'mode_decision',
+        value: 'delai_moyen_mois',
+        columns: {
+          Ensemble: 'delai_total',
+          'Jugements pénaux': 'delai_jugements_penaux',
+          CRPC: 'delai_crpc',
+          'Ordonnances pénales': 'delai_ordonnances_penales'
+        }
+      }
+    }
+  },
+  'delais-juridictions-administratives': {
+    component: defineAsyncComponent(() => import('./AdministrativeDelays.vue')),
+    fitContent: true
   },
   'affaires-cour-de-cassation-penal': {
     component: CaseFlows,

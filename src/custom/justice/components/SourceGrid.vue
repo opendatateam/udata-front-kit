@@ -28,10 +28,14 @@ defineProps<{
         :source-id="`${idPrefix}-${index}`"
         :notes="source.notes"
       >
-        <!-- reserves the chart's height while its code and data load, so anchors and restored scroll positions stay put -->
+        <!-- reserves the chart's height while its code and data load, so anchors and restored scroll positions stay put; not for fitContent charts -->
         <div
           v-if="source.viz && source.resource && vizComponents[source.viz]"
-          :style="{ minHeight: `${VIZ_HEIGHT}px` }"
+          :style="{
+            minHeight: vizComponents[source.viz].fitContent
+              ? undefined
+              : `${VIZ_HEIGHT}px`
+          }"
         >
           <component
             :is="vizComponents[source.viz].component"

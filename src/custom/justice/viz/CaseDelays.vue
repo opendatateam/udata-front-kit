@@ -5,6 +5,7 @@ import ChartState from '@/custom/justice/components/ChartState.vue'
 import TimeSeriesChart from '@/custom/justice/components/TimeSeriesChart.vue'
 import {
   BLUE,
+  ORANGE,
   PURPLE,
   RED,
   TEAL,
@@ -26,7 +27,18 @@ const ALL_COLUMNS = [
   { column: 'delai_total', label: 'Ensemble des affaires', color: BLUE },
   { column: 'delai_fond', label: 'Affaires au fond', color: PURPLE },
   { column: 'delai_refere', label: 'Référé', color: RED },
-  { column: 'delai_autres', label: 'Autres procédures', color: TEAL }
+  { column: 'delai_autres', label: 'Autres procédures', color: TEAL },
+  {
+    column: 'delai_jugements_penaux',
+    label: 'Jugements pénaux',
+    color: PURPLE
+  },
+  { column: 'delai_crpc', label: 'CRPC', color: TEAL },
+  {
+    column: 'delai_ordonnances_penales',
+    label: 'Ordonnances pénales',
+    color: ORANGE
+  }
 ]
 
 // shared by the jurisdictions publishing `annee;delai_total;delai_fond;delai_…`

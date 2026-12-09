@@ -15,6 +15,10 @@ const percentFormat = new Intl.NumberFormat('fr-FR', {
 const props = defineProps<{
   slices: PieSlice[]
   accessibleLabel: string
+  // after each value, e.g. "jours"
+  unit?: string
+  // no share of the total, for values that don't add up (e.g. délais)
+  noShare?: boolean
 }>()
 
 const bars = computed(() => {
@@ -42,8 +46,10 @@ const bars = computed(() => {
           />
         </div>
         <p class="figures">
-          <span class="value">{{ integerFormat.format(bar.value) }}</span>
-          <span class="fr-text-mention--grey">{{
+          <span class="value">
+            {{ integerFormat.format(bar.value) }}{{ unit ? ` ${unit}` : '' }}
+          </span>
+          <span v-if="!noShare" class="fr-text-mention--grey">{{
             percentFormat.format(bar.share)
           }}</span>
         </p>

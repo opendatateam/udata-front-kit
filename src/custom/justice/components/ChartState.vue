@@ -2,10 +2,15 @@
 import { VIZ_HEIGHT } from '@/custom/justice/utils/chartTheme'
 
 // shows the chart once its data is loaded, a skeleton of the chart's height or a message otherwise
-defineProps<{
-  loading: boolean
-  error: boolean
-}>()
+withDefaults(
+  defineProps<{
+    loading: boolean
+    error: boolean
+    // skeleton height, for charts shorter than the default
+    height?: number
+  }>(),
+  { height: VIZ_HEIGHT }
+)
 
 // bar heights of the skeleton, in % of the plot area
 const BARS = [55, 70, 48, 82, 64, 90, 58, 74]
@@ -16,7 +21,7 @@ const BARS = [55, 70, 48, 82, 64, 90, 58, 74]
     <span class="fr-sr-only">Préparation du graphique…</span>
     <svg
       class="skeleton"
-      :style="{ height: `${VIZ_HEIGHT}px` }"
+      :style="{ height: `${height}px` }"
       viewBox="0 0 100 100"
       preserveAspectRatio="none"
       aria-hidden="true"

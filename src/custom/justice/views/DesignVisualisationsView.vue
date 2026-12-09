@@ -86,6 +86,12 @@ const coloredSlices: PieSlice[] = [
   { label: 'Groupe B, catégorie 4', value: 50, color: PURPLE }
 ]
 
+const delaySlices: PieSlice[] = [
+  { label: 'Juridiction A', value: 290, color: BLUE },
+  { label: 'Juridiction B', value: 350, color: BLUE },
+  { label: 'Juridiction C', value: 210, color: BLUE }
+]
+
 const tableRows: TabularRow[] = [
   { __id: 1, categories: 'Catégorie 1', '2023': 1200, '2024': 1250.5 },
   { __id: 2, categories: 'Catégorie 2', '2023': 'nc', '2024': 830 },
@@ -203,6 +209,14 @@ const { loading: mapsLoading, error: mapsError } = useSectionLoader(
         <HorizontalBars
           :slices="coloredSlices"
           accessible-label="Exemple de barres horizontales colorées par groupe"
+        />
+      </DesignExample>
+      <DesignExample label="Avec unité, sans part du total" narrow>
+        <HorizontalBars
+          :slices="delaySlices"
+          unit="jours"
+          no-share
+          accessible-label="Exemple de barres horizontales en jours"
         />
       </DesignExample>
     </DesignSection>
