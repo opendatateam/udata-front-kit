@@ -18,4 +18,10 @@ export interface ResourceResponse extends GenericResponse {
   data: Resource[]
 }
 
+// GET /api/2/datasets/resources/:rid/
+export interface SingleResourceResponse {
+  resource: Resource
+  dataset_id: string | null
+}
+
 export type { Resource }
