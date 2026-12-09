@@ -34,3 +34,15 @@ export const routes: RouteRecordRaw[] = [
     pageKey: 'datasets'
   })
 ]
+
+// extra design system pages, under /_design
+export const designRoutes: RouteRecordRaw[] = [
+  {
+    path: 'visualisations',
+    name: 'design_visualisations',
+    meta: {
+      title: 'Visualisations'
+    },
+    component: async () => await import('./views/DesignVisualisationsView.vue')
+  }
+]

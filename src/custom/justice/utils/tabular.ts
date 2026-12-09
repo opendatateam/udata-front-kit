@@ -62,35 +62,12 @@ export function fetchResourceRows(
   return promise
 }
 
-export function yearColumns(rows: TabularRow[]): number[] {
-  const years = new Set<number>()
-  for (const row of rows) {
-    for (const key of Object.keys(row)) {
-      if (/^\d{4}$/.test(key)) years.add(Number(key))
-    }
-  }
-  return [...years].sort((a, b) => a - b)
-}
-
-export function latestYear(rows: TabularRow[]): number | null {
-  const years = yearColumns(rows)
-  return years.length ? years[years.length - 1] : null
-}
-
 // apostrophes and non-breaking spaces vary between source files
 export function normalizeLabel(value: string): string {
   return value
     .replace(/\u00a0/g, ' ')
     .replace(/[’']/g, "'")
     .trim()
-}
-
-export function findRow(
-  rows: TabularRow[],
-  category: string
-): TabularRow | undefined {
-  const target = normalizeLabel(category)
-  return rows.find((row) => normalizeLabel(row.categories) === target)
 }
 
 export function asNumber(

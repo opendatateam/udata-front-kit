@@ -6,35 +6,9 @@ import JurisdictionMap, {
 } from '@/custom/justice/components/JurisdictionMap.vue'
 import JusticeSection from '@/custom/justice/components/JusticeSection.vue'
 import VizCard from '@/custom/justice/components/VizCard.vue'
+import { COURTS, fetchCourtLayers } from '@/custom/justice/utils/courts'
 import { SAMPLE_DATASET_ID } from '@/custom/justice/utils/dataset'
-import {
-  fetchResourceGeoJson,
-  type MapFeature
-} from '@/custom/justice/utils/geojson'
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
-
-const COURTS = [
-  {
-    id: 'tj',
-    label: 'Tribunaux judiciaires',
-    resource: 'e9fd69b3-f5d7-4c27-89bf-97989b201683'
-  },
-  {
-    id: 'tp',
-    label: 'Tribunaux de proximité',
-    resource: '4314cf11-4385-45b9-95bc-962f94950525'
-  },
-  {
-    id: 'cph',
-    label: 'Conseils de prud’hommes',
-    resource: 'eacc14d4-9845-41fe-9644-dedb5d171555'
-  },
-  {
-    id: 'ca',
-    label: 'Cours d’appel',
-    resource: 'db341dde-27b2-4d08-af1f-f3a960fcfaa9'
-  }
-] as const
 
 const layers = ref<JurisdictionLayer[]>([])
 const selectedCourt = ref<string>(COURTS[0].id)
@@ -44,24 +18,8 @@ const selectedResource = computed(
       .resource
 )
 
-function asCourts(features: MapFeature[]): MapFeature[] {
-  return features.map((feature, index) => ({
-    type: 'Feature',
-    id: String(feature.properties.code ?? index),
-    properties: { nom: String(feature.properties.nom ?? '') },
-    geometry: feature.geometry
-  }))
-}
-
 const { loading, error } = useSectionLoader(async () => {
-  const collections = await Promise.all(
-    COURTS.map((court) => fetchResourceGeoJson(court.resource))
-  )
-  layers.value = COURTS.map((court, index) => ({
-    id: court.id,
-    label: court.label,
-    features: asCourts(collections[index] ?? [])
-  }))
+  layers.value = await fetchCourtLayers()
 })
 </script>
 

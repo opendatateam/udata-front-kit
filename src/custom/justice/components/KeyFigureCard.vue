@@ -1,32 +1,20 @@
 <script lang="ts" setup>
 import VizCard from '@/custom/justice/components/VizCard.vue'
 
-// one key figure, with its year and explanation
+// one key figure, with its year
 defineProps<{
-  // already formatted, "—" when missing
+  // already formatted
   value: string
   label: string
-  year?: number | null
-  explanation?: string
-  sourceId?: string
-  datasetId?: string
-  resourceId?: string
+  year?: number
 }>()
 </script>
 
 <template>
-  <VizCard
-    :dataset-id="datasetId"
-    :resource-id="resourceId"
-    :source-id="sourceId"
-  >
+  <VizCard>
     <p class="figure fr-mb-1w">{{ value }}</p>
     <h3 class="stat-title fr-mb-1v">{{ label }}</h3>
     <p v-if="year" class="fr-mb-1w fr-text-mention--grey">En {{ year }}</p>
-    <p v-if="explanation">{{ explanation }}</p>
-    <template #source>
-      <slot name="source" />
-    </template>
   </VizCard>
 </template>
 

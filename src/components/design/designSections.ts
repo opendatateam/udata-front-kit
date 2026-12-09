@@ -33,7 +33,8 @@ export const useDesignGroup = (id: string, title: string) => {
   const group = reactive<DesignGroupMenuItem>({
     id: `design-group-${id}`,
     text: title,
-    expanded: true,
+    // folded, unless it holds the section in the url hash (see useDesignSection)
+    expanded: false,
     menuItems: []
   })
   inject(DesignMenuKey)!.value.push(group)
@@ -43,7 +44,9 @@ export const useDesignGroup = (id: string, title: string) => {
 // lists a section in the side menu entry of its group
 export const useDesignSection = (id: string, title: string) => {
   const route = useRoute()
-  inject(DesignGroupKey)!.menuItems.push(
+  const group = inject(DesignGroupKey)!
+  if (route.hash === `#${id}`) group.expanded = true
+  group.menuItems.push(
     reactive({
       id: `design-section-${id}`,
       to: `${route.path}#${id}`,
