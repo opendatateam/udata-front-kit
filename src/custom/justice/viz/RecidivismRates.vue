@@ -8,7 +8,7 @@ import {
   ORANGE,
   PURPLE,
   RED,
-  VIZ_HEIGHT,
+  useChartHeight,
   type ChartSeries
 } from '@/custom/justice/utils/chartTheme'
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
@@ -60,6 +60,8 @@ const series = computed<ChartSeries[]>(() =>
 const { loading, error } = useSectionLoader(async () => {
   rows.value = await fetchResourceRows(props.resourceId)
 })
+
+const chartHeight = useChartHeight()
 </script>
 
 <template>
@@ -71,7 +73,7 @@ const { loading, error } = useSectionLoader(async () => {
       :x-every="5"
       y-title="Part des personnes condamnées"
       :accessible-label="`Courbes des taux de récidivistes légaux et de réitérants, pour les crimes et les délits, de ${years[0]} à ${years[years.length - 1]}`"
-      :height="VIZ_HEIGHT"
+      :height="chartHeight"
     />
   </ChartState>
 </template>

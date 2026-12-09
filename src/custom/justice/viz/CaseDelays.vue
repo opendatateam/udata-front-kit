@@ -9,7 +9,7 @@ import {
   PURPLE,
   RED,
   TEAL,
-  VIZ_HEIGHT,
+  useChartHeight,
   type ChartSeries
 } from '@/custom/justice/utils/chartTheme'
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
@@ -84,6 +84,8 @@ const { loading, error } = useSectionLoader(async () => {
   const all = await fetchResourceRows(props.resourceId)
   rows.value = props.widen ? widenRows(all, props.widen) : all
 })
+
+const chartHeight = useChartHeight()
 </script>
 
 <template>
@@ -94,7 +96,7 @@ const { loading, error } = useSectionLoader(async () => {
       value-format="month"
       y-title="Durée moyenne en mois"
       :accessible-label="`Courbes des délais moyens de procédure ${jurisdiction}, en mois, de ${years[0]} à ${years[years.length - 1]}`"
-      :height="VIZ_HEIGHT"
+      :height="chartHeight"
     />
   </ChartState>
 </template>

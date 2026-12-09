@@ -8,7 +8,7 @@ import {
   GOLD,
   PURPLE,
   TEAL,
-  VIZ_HEIGHT,
+  useChartHeight,
   type ChartSeries
 } from '@/custom/justice/utils/chartTheme'
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
@@ -87,6 +87,8 @@ const { loading, error } = useSectionLoader(async () => {
     from: FIRST_YEAR
   })
 })
+
+const chartHeight = useChartHeight()
 </script>
 
 <template>
@@ -98,7 +100,7 @@ const { loading, error } = useSectionLoader(async () => {
       stack-total
       y-title="Nombre de personnes au 1er janvier"
       :accessible-label="`Histogramme empilé des personnes écrouées au 1er janvier : détenues condamnées ou prévenues, non détenues sous surveillance électronique ou autres, de ${years[0]} à ${years[years.length - 1]}`"
-      :height="VIZ_HEIGHT"
+      :height="chartHeight"
     />
   </ChartState>
 </template>

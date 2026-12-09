@@ -235,14 +235,18 @@ justice:
         - slug: civil-premiere-instance
           title: 'Justice civile : première instance'
           sources:
-            - title: "Nombre d'affaires civiles nouvelles et terminées par année aux tribunaux judiciaires et de proximité"
-              dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
-              resource: a7c90a47-20d0-477b-9d29-6b50084bd136
-              viz: affaires-tribunaux-judiciaires
             - title: 'Délai moyen en mois de procédure des affaires civiles par année aux tribunaux judiciaires et de proximité'
               dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
               resource: 2cb8c1e5-fbf4-4c65-acb9-8e9862cf00a1
               viz: delais-tribunaux-judiciaires
+              figure:
+                column: delai_total
+                label: 'Délai moyen de procédure des affaires civiles'
+                explanation: 'Durée moyenne, au fond et en référé, des affaires civiles terminées aux tribunaux judiciaires et de proximité.'
+            - title: "Nombre d'affaires civiles nouvelles et terminées par année aux tribunaux judiciaires et de proximité"
+              dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
+              resource: a7c90a47-20d0-477b-9d29-6b50084bd136
+              viz: affaires-tribunaux-judiciaires
             - title: "Nombre d'affaires nouvelles et terminées par année aux conseils de prud'hommes"
               dataset: activite-des-conseils-de-prudhommes
               resource: 84dcad63-7515-4275-8e50-280df2733583

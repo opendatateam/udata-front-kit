@@ -3,7 +3,10 @@ import { computed, ref } from 'vue'
 
 import ChartState from '@/custom/justice/components/ChartState.vue'
 import TimeSeriesChart from '@/custom/justice/components/TimeSeriesChart.vue'
-import { VIZ_HEIGHT, type ChartSeries } from '@/custom/justice/utils/chartTheme'
+import {
+  useChartHeight,
+  type ChartSeries
+} from '@/custom/justice/utils/chartTheme'
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
 import {
   fetchResourceRows,
@@ -54,6 +57,8 @@ const series = computed<ChartSeries[]>(() =>
 const { loading, error } = useSectionLoader(async () => {
   rows.value = await fetchResourceRows(props.resourceId)
 })
+
+const chartHeight = useChartHeight()
 </script>
 
 <template>
@@ -66,7 +71,7 @@ const { loading, error } = useSectionLoader(async () => {
       :x-every="years.length > 10 ? 5 : 0"
       :y-title="yTitle"
       :accessible-label="`Histogramme empilé ${subject}, de ${years[0]} à ${years[years.length - 1]}`"
-      :height="VIZ_HEIGHT"
+      :height="chartHeight"
     />
   </ChartState>
 </template>

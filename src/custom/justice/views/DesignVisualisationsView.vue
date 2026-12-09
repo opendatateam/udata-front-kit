@@ -273,6 +273,17 @@ const { loading: mapsLoading, error: mapsError } = useSectionLoader(
       <DesignExample label="Avec année" narrow>
         <KeyFigureCard value="12 345" label="Libellé du chiffre" :year="2025" />
       </DesignExample>
+      <DesignExample
+        label="Avec explication, en mois (à côté d’un graphique : SourceWithFigure)"
+        narrow
+      >
+        <KeyFigureCard
+          value="8,1 mois"
+          label="Libellé du délai"
+          :year="2025"
+          explanation="Une phrase qui précise ce que mesure le chiffre."
+        />
+      </DesignExample>
     </DesignSection>
 
     <DesignSection

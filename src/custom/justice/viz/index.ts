@@ -13,7 +13,7 @@ export type VizEntry = {
   component: Component
   // extra props, for components shared by several sources
   props?: Record<string, unknown>
-  // takes its content's height instead of the reserved VIZ_HEIGHT (e.g. a few bars)
+  // takes its content's height instead of the reserved chart height (e.g. a few bars)
   fitContent?: boolean
 }
 

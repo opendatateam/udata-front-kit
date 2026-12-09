@@ -6,7 +6,7 @@ import TimeSeriesChart from '@/custom/justice/components/TimeSeriesChart.vue'
 import {
   BLUE,
   RED,
-  VIZ_HEIGHT,
+  useChartHeight,
   type ChartSeries
 } from '@/custom/justice/utils/chartTheme'
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
@@ -85,6 +85,8 @@ const { loading, error } = useSectionLoader(async () => {
     from: FIRST_YEAR
   })
 })
+
+const chartHeight = useChartHeight()
 </script>
 
 <template>
@@ -96,7 +98,7 @@ const { loading, error } = useSectionLoader(async () => {
       :lower-title="lowerTitle"
       lower-format="percent"
       :accessible-label="`Histogramme ${INDICATORS.map((item) => item.label.toLowerCase()).join(' et ')} au 1er janvier, de ${years[0]} à ${years[years.length - 1]}`"
-      :height="VIZ_HEIGHT"
+      :height="chartHeight"
     />
   </ChartState>
 </template>

@@ -1,7 +1,15 @@
+import { inject, type InjectionKey } from 'vue'
+
 export const FONT = 'Marianne, arial, sans-serif'
 
-// height of every thématique chart, reserved before it loads so the page doesn't shift
+// default height of thématique charts, reserved before they load so the page doesn't shift
 export const VIZ_HEIGHT = 420
+
+// provided where charts get another height (e.g. next to a key figure)
+export const CHART_HEIGHT: InjectionKey<number> = Symbol('chartHeight')
+
+// height of the charts here: the provided one, VIZ_HEIGHT otherwise
+export const useChartHeight = (): number => inject(CHART_HEIGHT, VIZ_HEIGHT)
 
 export const BLUE = '#000091'
 export const PURPLE = '#6A6AF4'
@@ -32,6 +40,10 @@ export const decimalFormat = new Intl.NumberFormat('fr-FR', {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1
 })
+
+// durations, e.g. "8,1 mois"
+export const formatMonths = (value: number) =>
+  `${decimalFormat.format(value)} mois`
 
 export const compactFormat = new Intl.NumberFormat('fr-FR', {
   notation: 'compact',

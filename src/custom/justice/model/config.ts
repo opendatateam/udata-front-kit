@@ -11,6 +11,12 @@ export interface ThematiqueSourceConf {
   viz?: string
   // reading notes, in markdown; for now our dev notes on the chart's choices
   notes?: string
+  // key figure shown next to the chart: `column`'s value at the latest year, in months (délais)
+  figure?: {
+    column: string
+    label: string
+    explanation?: string
+  }
 }
 
 export interface ThematiqueSectionConf {
