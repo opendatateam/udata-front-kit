@@ -293,7 +293,7 @@ justice:
           viz: ordonnances-de-protection-demandes
     - slug: mineurs
       title: 'La justice des mineurs'
-      pictogram: school
+      pictogram: avatar
       home_description: 'Protéger les enfants en danger et répondre aux infractions des mineurs.'
       # TODO: placeholder
       description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
