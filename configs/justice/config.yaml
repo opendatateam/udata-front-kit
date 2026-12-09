@@ -85,9 +85,7 @@ website:
   header:
     logo:
     title_image:
-      src: /static/logos/justice-logo.svg
-      width: 205px
-      height: 35px
+    description: 'Repères Justice · Comprendre la justice par ses chiffres'
     admin_shortcut: false
     beta: true
     button:
