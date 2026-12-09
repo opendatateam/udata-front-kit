@@ -11,8 +11,8 @@ const props = defineProps<{
 
 // the list shows an excerpt, the full description is on the thématique page
 const descriptionOf = (thematique: ThematiqueConf) =>
-  props.home && thematique.home_description
-    ? thematique.home_description
+  props.home && thematique.short_description
+    ? thematique.short_description
     : thematique.description
       ? stripFromMarkdown(thematique.description, 160)
       : undefined

@@ -112,8 +112,6 @@ website:
       links:
         - text: Toutes les thématiques
           to: /thematiques
-        - text: Chiffres clés de la Justice
-          to: /thematiques/chiffres-cles
         - text: Les délais de la justice
           to: /thematiques/delais-de-jugement
         - text: Le parcours d’une affaire pénale
@@ -126,8 +124,6 @@ website:
           to: /thematiques/prison
         - text: La récidive et la réinsertion
           to: /thematiques/recidive
-        - text: Quelle réponse judiciaire aux trafics de stupéfiants et aux violences ?
-          to: /thematiques/stupefiants-et-violences
     - text: Jeux de données
       to: /datasets
     - text: La démarche
@@ -230,17 +226,14 @@ pages:
 justice:
   # one page per thématique, one dataviz per source
   thematiques:
-    - slug: chiffres-cles
-      title: 'Chiffres clés de la Justice'
-      # TODO: placeholder
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
-      sources: []
     - slug: delais-de-jugement
       title: 'Les délais de la justice'
       pictogram: calendar
-      home_description: 'Le temps nécessaire pour obtenir une décision, selon l’affaire et le tribunal.'
-      # TODO: placeholder
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      short_description: 'Le temps nécessaire pour obtenir une décision, selon l’affaire et le tribunal.'
+      description: |-
+        Le délai de traitement d’une affaire judiciaire correspond au temps écoulé entre le début de la procédure et la décision rendue par une juridiction. Il constitue un indicateur important du fonctionnement de la justice et de sa capacité à répondre aux demandes des justiciables dans un délai raisonnable.
+
+        Ces délais varient selon la nature de l’affaire, sa complexité, les étapes de la procédure et la juridiction compétente. Ils évoluent aussi avec le volume d’affaires à traiter et les moyens des juridictions.
       # sections instead of flat sources: listed in a summary, one heading each
       sections:
         - slug: civil-premiere-instance
@@ -299,9 +292,11 @@ justice:
     - slug: affaires-penales
       title: 'Le parcours d’une affaire pénale'
       pictogram: justice
-      home_description: 'De la plainte à la peine, chaque étape de la chaîne pénale.'
-      # TODO: placeholder
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      short_description: 'De la plainte à la peine, chaque étape de la chaîne pénale.'
+      description: |-
+        Lorsqu’une infraction est commise, son traitement par la justice mobilise plusieurs acteurs et suit différentes étapes : plainte ou signalement, décision du procureur de la République, puis éventuellement jugement et exécution de la peine.
+
+        Toutes les affaires ne donnent pas lieu à un procès. Selon les faits et les éléments recueillis, l’affaire peut être classée sans suite, faire l’objet d’une mesure alternative aux poursuites ou être portée devant une juridiction.
       sources:
         - title: 'Nombre de condamnations par nature de peine et par année'
           dataset: condamnations-selon-la-nature-de-la-peine-principale
@@ -310,9 +305,11 @@ justice:
     - slug: victimes
       title: 'Les victimes et leur protection'
       pictogram: human-cooperation
-      home_description: 'Protéger, accompagner et indemniser les victimes.'
-      # TODO: placeholder
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      short_description: 'Protéger, accompagner et indemniser les victimes.'
+      description: |-
+        La justice intervient à différentes étapes pour reconnaître les droits des victimes d’infractions, assurer leur protection et leur permettre d’obtenir réparation. De la révélation des faits à la décision judiciaire, elles peuvent bénéficier de dispositifs d’information, d’accompagnement et de protection.
+
+        Le parcours d’une victime mobilise la police et la gendarmerie, les juridictions, les associations d’aide aux victimes, les professionnels du droit et les organismes d’indemnisation.
       sources:
         - title: "Nombre d'affaires terminées par issue"
           dataset: ordonnances-de-protection-dans-le-cadre-de-violences-intrafamiliales
@@ -325,16 +322,20 @@ justice:
     - slug: mineurs
       title: 'La justice des mineurs'
       pictogram: avatar
-      home_description: 'Protéger les enfants en danger et répondre aux infractions des mineurs.'
-      # TODO: placeholder
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      short_description: 'Protéger les enfants en danger et répondre aux infractions des mineurs.'
+      description: |-
+        La justice des mineurs repose sur des règles adaptées à l’âge, à la situation et aux besoins des enfants et des adolescents. Elle protège les mineurs en danger et apporte une réponse éducative et judiciaire aux mineurs ayant commis une infraction.
+
+        Ces missions mobilisent les magistrats, la protection judiciaire de la jeunesse, l’aide sociale à l’enfance des départements et les établissements et services éducatifs.
       sources: []
     - slug: prison
       title: 'La prison en chiffres'
       pictogram: base
-      home_description: 'Personnes détenues, places disponibles et conditions de détention.'
-      # TODO: placeholder
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      short_description: 'Personnes détenues, places disponibles et conditions de détention.'
+      description: |-
+        L’administration pénitentiaire prend en charge les personnes placées sous écrou, détenues en établissement ou suivies en milieu ouvert. Elle met en œuvre les décisions de justice, garantit la sécurité et prépare la sortie et la réinsertion des personnes condamnées.
+
+        Population carcérale, capacités d’accueil et conditions de détention permettent de comprendre le fonctionnement des prisons et les enjeux auxquels elles font face.
       sources:
         - title: "Nombre de personnes écrouées par situation d'écrou par année"
           dataset: statistiques-de-ladministration-penitentiaire-milieu-ferme
@@ -352,9 +353,11 @@ justice:
     - slug: recidive
       title: 'La récidive et la réinsertion'
       pictogram: compass
-      home_description: 'Le suivi des personnes condamnées et la prévention de la récidive.'
-      # TODO: placeholder
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
+      short_description: 'Le suivi des personnes condamnées et la prévention de la récidive.'
+      description: |-
+        La prévention de la récidive et la réinsertion des personnes condamnées sont des enjeux majeurs de la politique pénale et pénitentiaire. Après une condamnation, la peine peut être exécutée de différentes façons, avec un accompagnement adapté.
+
+        Ces actions reposent sur le suivi des personnes condamnées, l’accès à la formation et à l’emploi et la préparation à la sortie. Elles mobilisent les services pénitentiaires d’insertion et de probation, les juges de l’application des peines et leurs partenaires.
       sources:
         - title: "Taux de récidivistes légaux et de réitérants, par nature d'infraction et par année"
           dataset: evolution-du-taux-de-recidivistes-legaux-et-de-reiterants
@@ -368,8 +371,3 @@ justice:
             - Dernière date seulement : les effectifs varient peu depuis 2022, une évolution montrerait surtout des barres plates.
             - Barres plutôt qu'empilement : les 8 types restent lisibles, même les petits (libération conditionnelle, DDSE).
             - Couleur par catégorie (post-sentencielles, sûreté), part en % du total des mesures suivies.
-    - slug: stupefiants-et-violences
-      title: 'Quelle réponse judiciaire aux trafics de stupéfiants et aux violences ?'
-      # TODO: placeholder
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse.'
-      sources: []

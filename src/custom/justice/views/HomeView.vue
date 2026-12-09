@@ -7,10 +7,6 @@ import ThematiqueTiles from '@/custom/justice/components/ThematiqueTiles.vue'
 import { justiceConf } from '@/custom/justice/model/config'
 import { useCanonicalUrl, useMeta } from '@/utils/seo'
 
-const homeThematiques = justiceConf.thematiques.filter(
-  (thematique) => thematique.home_description
-)
-
 useMeta({
   description: () => config.website.homepage.meta_description,
   canonicalUrl: useCanonicalUrl()
@@ -28,7 +24,7 @@ useMeta({
     <div class="band fr-py-6w">
       <div class="fr-container">
         <JusticeSection title="Thématiques">
-          <ThematiqueTiles :thematiques="homeThematiques" home />
+          <ThematiqueTiles :thematiques="justiceConf.thematiques" home />
         </JusticeSection>
       </div>
     </div>

@@ -30,8 +30,8 @@ export interface ThematiqueConf {
   sections?: ThematiqueSectionConf[]
   // homepage tile pictogram, key in `pictograms` (src/custom/justice/utils/pictograms.ts)
   pictogram?: string
-  // short description of the homepage tile, which lists only thématiques having one
-  home_description?: string
+  // short description, for the homepage tile and the page's meta description
+  short_description?: string
 }
 
 export interface JusticeConf {

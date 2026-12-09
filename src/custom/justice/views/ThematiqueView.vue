@@ -35,7 +35,7 @@ const links = computed(() => [
 
 useMeta({
   title: () => thematique.value.title,
-  description: () => thematique.value.description ?? undefined,
+  description: () => thematique.value.short_description,
   canonicalUrl: useCanonicalUrl()
 })
 </script>

@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-withDefaults(
+const props = withDefaults(
   defineProps<{
     title: string
     description?: string | null
@@ -19,6 +19,11 @@ withDefaults(
     errorLabel: 'Les données n’ont pas pu être chargées.'
   }
 )
+
+// one lead paragraph per block of the description, split on blank lines
+const paragraphs = computed(() =>
+  props.description ? props.description.split(/\n\s*\n/) : []
+)
 </script>
 
 <template>
@@ -27,8 +32,12 @@ withDefaults(
     <component :is="`h${level}`" :class="['section-title', `fr-h${level}`]">
       {{ title }}
     </component>
-    <p v-if="description" class="section-lead fr-text--lead">
-      {{ description }}
+    <p
+      v-for="(paragraph, index) in paragraphs"
+      :key="index"
+      class="section-lead fr-text--lead"
+    >
+      {{ paragraph }}
     </p>
     <p v-if="loading">{{ loadingLabel }}</p>
     <p v-else-if="error">{{ errorLabel }}</p>
