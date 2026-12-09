@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 
 import JusticeSection from '@/custom/justice/components/JusticeSection.vue'
+import KeyFigureCard from '@/custom/justice/components/KeyFigureCard.vue'
 import PieChart from '@/custom/justice/components/PieChart.vue'
 import ResourceTable from '@/custom/justice/components/ResourceTable.vue'
 import VizCard from '@/custom/justice/components/VizCard.vue'
@@ -145,23 +146,19 @@ const { loading, error } = useSectionLoader(async () => {
         :key="indicator.id"
         class="fr-col-12 fr-col-md-4"
       >
-        <VizCard
+        <KeyFigureCard
+          :value="
+            indicator.value == null
+              ? '—'
+              : integerFormat.format(indicator.value)
+          "
+          :label="indicator.label"
+          :year="indicator.year"
+          :explanation="indicator.explanation"
           :dataset-id="SAMPLE_DATASET_ID"
           :resource-id="indicator.resource"
           :source-id="`sources-${indicator.id}`"
         >
-          <p class="figure fr-mb-1w">
-            {{
-              indicator.value == null
-                ? '—'
-                : integerFormat.format(indicator.value)
-            }}
-          </p>
-          <h3 class="stat-title fr-mb-1v">{{ indicator.label }}</h3>
-          <p v-if="indicator.year" class="fr-mb-1w fr-text-mention--grey">
-            En {{ indicator.year }}
-          </p>
-          <p>{{ indicator.explanation }}</p>
           <template #source>
             <ResourceTable
               :rows="indicator.rows"
@@ -169,7 +166,7 @@ const { loading, error } = useSectionLoader(async () => {
               :caption="`Détail de la ressource pour ${indicator.label}`"
             />
           </template>
-        </VizCard>
+        </KeyFigureCard>
       </div>
     </div>
     <div class="fr-grid-row fr-grid-row--gutters fr-mt-4w">
@@ -214,17 +211,3 @@ const { loading, error } = useSectionLoader(async () => {
     </div>
   </JusticeSection>
 </template>
-
-<style scoped>
-.figure {
-  color: var(--text-title-blue-france);
-  font-size: clamp(2rem, 1.5vw + 1.25rem, 2.75rem);
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.stat-title {
-  font-size: 1.125rem;
-  text-wrap: balance;
-}
-</style>

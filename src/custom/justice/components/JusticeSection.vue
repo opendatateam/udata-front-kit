@@ -23,7 +23,10 @@ withDefaults(
 
 <template>
   <section>
-    <component :is="`h${level}`" class="section-title">{{ title }}</component>
+    <!-- DSFR heading sizes, above the smaller global h1/h2 ones (src/assets/main.css) -->
+    <component :is="`h${level}`" :class="['section-title', `fr-h${level}`]">
+      {{ title }}
+    </component>
     <p v-if="description" class="section-lead fr-text--lead">
       {{ description }}
     </p>

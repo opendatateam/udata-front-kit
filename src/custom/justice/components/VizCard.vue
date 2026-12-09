@@ -20,7 +20,8 @@ const props = defineProps<{
   title?: string
   // 2 when the card sits directly under a page title
   level?: 2 | 3
-  sourceId: string
+  // id of the sources accordion, which is left out without it
+  sourceId?: string
   source?: string
   datasetId?: string
   resourceId?: string
@@ -90,7 +91,7 @@ onMounted(async () => {
       {{ displayedTitle }}
     </component>
     <slot />
-    <div class="sources fr-pt-2w">
+    <div v-if="sourceId" class="sources fr-pt-2w">
       <DsfrAccordion
         v-if="notesHtml"
         :id="`${sourceId}-notes`"
