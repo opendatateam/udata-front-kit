@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import config from '@/config'
+import CarriedBy from '@/custom/justice/components/CarriedBy.vue'
 import JusticeSection from '@/custom/justice/components/JusticeSection.vue'
 import KeyFigures from '@/custom/justice/components/KeyFigures.vue'
 import LocalJurisdictions from '@/custom/justice/components/LocalJurisdictions.vue'
@@ -26,6 +27,11 @@ useMeta({
         <JusticeSection title="Explorer les chiffres de la justice">
           <ThematiqueTiles :thematiques="justiceConf.thematiques" />
         </JusticeSection>
+      </div>
+    </div>
+    <div class="band fr-py-6w">
+      <div class="fr-container">
+        <CarriedBy />
       </div>
     </div>
     <!-- no bottom padding: the footer's top margin already separates it -->

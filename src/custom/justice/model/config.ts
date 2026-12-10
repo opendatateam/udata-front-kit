@@ -42,6 +42,8 @@ export interface ThematiqueConf {
 
 export interface JusticeConf {
   thematiques: ThematiqueConf[]
+  // institutions carrying the site, linked to their sites; without logo, the DSFR bloc-marque of the header
+  carried_by: { name: string; url: string; logo?: string }[]
 }
 
 export const justiceConf = config.justice as JusticeConf

@@ -226,6 +226,16 @@ pages:
 
 # justice.data.gouv.fr specific settings
 justice:
+  # homepage band "Une plateforme portée par"; logos in public/static/justice/logos, none for the ministry (header's bloc-marque)
+  carried_by:
+    - name: 'Ministère de la Justice'
+      url: 'https://www.justice.gouv.fr'
+    - name: 'Conseil d’État'
+      url: 'https://www.conseil-etat.fr'
+      logo: /static/justice/logos/conseil-etat.svg
+    - name: 'Cour de cassation'
+      url: 'https://www.courdecassation.fr'
+      logo: /static/justice/logos/cour-de-cassation.svg
   # one page per thématique, one dataviz per source
   thematiques:
     - slug: delais-de-la-justice
