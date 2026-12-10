@@ -341,8 +341,12 @@ Cypress.Commands.add('mockHomePage', () => {
   cy.mockDatagouvObjectList('topics', [])
   // some site home pages fetch tabular data, datasets by id or slug and resources (eg justice)
   cy.mockTabularRows('*')
-  // not `?`: leaves dataset lists alone
-  cy.mockDatagouvObject('datasets', '[^/?]+', datasetFactory.one())
+  // a single dataset only: not dataset lists, search or sub-paths like resources
+  cy.mockDatagouvObject(
+    'datasets',
+    '(?!search/)[^/?]+/?(\\?.*)?$',
+    datasetFactory.one()
+  )
   cy.mockDatagouvObject('datasets/resources', '[^/]+', {
     resource: { url: 'https://static.data.gouv.fr/resources/mock.geojson' }
   })

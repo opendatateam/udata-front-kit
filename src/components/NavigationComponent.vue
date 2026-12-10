@@ -73,22 +73,14 @@ const navItems = computed(() => {
     )::before
 ) {
   --icon-size: 1rem;
+  position: static;
+  width: var(--icon-size);
+  height: var(--icon-size);
   margin-top: 0.25rem;
   background-color: var(--text-action-high-blue-france);
 }
 
 /* on the current page, DSFR's marker bar would replace the icon: we keep the icon and draw the bar another way */
-:deep(
-  .fr-menu
-    .fr-nav__link[class*='fr-icon-'][aria-current]:not(
-      [aria-current='false']
-    )::before
-) {
-  position: static;
-  width: var(--icon-size);
-  height: var(--icon-size);
-}
-
 :deep(
   .fr-menu
     .fr-nav__link[class*='fr-icon-'][aria-current]:not([aria-current='false'])
