@@ -4,6 +4,7 @@ import { onBeforeRouteUpdate, useRoute } from 'vue-router'
 
 import JusticeSection from '@/custom/justice/components/JusticeSection.vue'
 import SourceGrid from '@/custom/justice/components/SourceGrid.vue'
+import ThematiqueSection from '@/custom/justice/components/ThematiqueSection.vue'
 import ThematiqueSideMenu from '@/custom/justice/components/ThematiqueSideMenu.vue'
 import { findThematique } from '@/custom/justice/model/config'
 import { useCanonicalUrl, useMeta } from '@/utils/seo'
@@ -53,30 +54,13 @@ useMeta({
           :title="thematique.title"
           :description="thematique.description"
         >
-          <JusticeSection
+          <ThematiqueSection
             v-for="section in thematique.sections"
-            :id="`section-${section.slug}`"
             :key="section.slug"
-            class="fr-mb-6w"
-            :title="section.title"
-            :description="section.description"
-          >
-            <JusticeSection
-              v-for="sub in section.sections ?? []"
-              :id="`section-${sub.slug}`"
-              :key="sub.slug"
-              class="fr-mb-4w"
-              :level="3"
-              :title="sub.title"
-              :description="sub.description"
-            >
-              <SourceGrid
-                :sources="sub.sources ?? []"
-                :level="4"
-                :id-prefix="`sources-${thematique.slug}-${sub.slug}`"
-              />
-            </JusticeSection>
-          </JusticeSection>
+            :section="section"
+            :level="2"
+            :id-prefix="`sources-${thematique.slug}`"
+          />
         </JusticeSection>
       </div>
     </div>

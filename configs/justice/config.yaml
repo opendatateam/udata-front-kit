@@ -108,8 +108,8 @@ website:
     - text: Explorer les chiffres de la justice
       to: /thematiques
       links:
-        - text: Les délais de la justice
-          to: /thematiques/delais-de-la-justice
+        - text: Les temps de la justice
+          to: /thematiques/temps-de-la-justice
           icon: fr-icon-time-line
         - text: Le parcours d’une affaire pénale
           to: /thematiques/parcours-affaire-penale
@@ -238,8 +238,8 @@ justice:
       logo: /static/justice/logos/cour-de-cassation.svg
   # one page per thématique, one dataviz per source
   thematiques:
-    - slug: delais-de-la-justice
-      title: 'Les délais de la justice'
+    - slug: temps-de-la-justice
+      title: 'Les temps de la justice'
       pictogram: calendar
       short_description: 'Le temps nécessaire pour obtenir une décision, selon l’affaire et le tribunal.'
       description: |-
@@ -252,36 +252,47 @@ justice:
           title: 'Les délais de la justice'
           sections:
             - slug: delais-civile
-              title: 'Civile'
-              sources:
-                - title: 'Délai moyen en mois de procédure des affaires civiles par année aux tribunaux judiciaires et de proximité'
-                  dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
-                  resource: 2cb8c1e5-fbf4-4c65-acb9-8e9862cf00a1
-                  viz: delais-tribunaux-judiciaires
-                  figure:
-                    column: delai_total
-                    label: 'Délai moyen de procédure des affaires civiles'
-                    explanation: 'Durée moyenne, au fond et en référé, des affaires civiles terminées aux tribunaux judiciaires et de proximité.'
-                - title: "Délai moyen en mois de procédure des affaires civiles par année aux cours d'appel"
-                  dataset: activite-civile-des-cours-dappel
-                  resource: 7efd04d1-ddd8-459a-a614-c39d44a6c400
-                  viz: delais-cours-d-appel
+              title: 'Des affaires civiles'
+              menu_title: 'Civile'
+              # third level: on the page only, not in the side menu
+              sections:
+                - slug: delais-civile-premiere-instance
+                  title: 'Première instance civile'
+                  sources:
+                    - title: 'Délai moyen en mois de procédure des affaires civiles par année aux tribunaux judiciaires et de proximité'
+                      dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
+                      resource: 2cb8c1e5-fbf4-4c65-acb9-8e9862cf00a1
+                      viz: delais-tribunaux-judiciaires
+                      figure:
+                        column: delai_total
+                        label: 'Délai moyen de procédure des affaires civiles'
+                        explanation: 'Durée moyenne, au fond et en référé, des affaires civiles terminées aux tribunaux judiciaires et de proximité.'
+                - slug: delais-civile-appel
+                  title: 'Cours d’appel'
+                  sources:
+                    - title: "Délai moyen en mois de procédure des affaires civiles par année aux cours d'appel"
+                      dataset: activite-civile-des-cours-dappel
+                      resource: 7efd04d1-ddd8-459a-a614-c39d44a6c400
+                      viz: delais-cours-d-appel
             - slug: delais-prudhommale
-              title: 'Prud’hommale'
+              title: 'Des affaires prud’hommales'
+              menu_title: 'Prud’hommale'
               sources:
                 - title: "Délai moyen en mois de procédure des affaires par année aux conseils de prud'hommes"
                   dataset: activite-des-conseils-de-prudhommes
                   resource: 42411a41-a200-491f-88eb-4109791685ee
                   viz: delais-conseils-de-prudhommes
             - slug: delais-penale
-              title: 'Pénale'
+              title: 'Des affaires pénales'
+              menu_title: 'Pénale'
               sources:
                 - title: 'Délai moyen de jugement au tribunal correctionnel par mode de décision et par année'
                   dataset: activite-des-tribunaux-correctionnels
                   resource: 29705316-7f12-436a-a5b6-7985dffb5052
                   viz: delais-tribunaux-correctionnels
             - slug: delais-administrative
-              title: 'Administrative'
+              title: 'Des affaires administratives'
+              menu_title: 'Administrative'
               sources:
                 - title: 'Délai moyen de jugement en {annee} par juridiction administrative'
                   dataset: activite-de-lordre-administratif
@@ -295,7 +306,8 @@ justice:
           title: 'Le nombre d’affaires'
           sections:
             - slug: affaires-civile
-              title: 'Civile'
+              title: 'Des affaires civiles'
+              menu_title: 'Civiles'
               sources:
                 - title: "Nombre d'affaires civiles nouvelles et terminées par année aux tribunaux judiciaires et de proximité"
                   dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
@@ -310,14 +322,16 @@ justice:
                   resource: 9d4aecc9-1a16-4b2d-8c47-9457e1e52a3e
                   viz: affaires-cour-de-cassation
             - slug: affaires-prudhommale
-              title: 'Prud’hommale'
+              title: 'Des affaires prud’hommales'
+              menu_title: 'Prud’hommales'
               sources:
                 - title: "Nombre d'affaires nouvelles et terminées par année aux conseils de prud'hommes"
                   dataset: activite-des-conseils-de-prudhommes
                   resource: 84dcad63-7515-4275-8e50-280df2733583
                   viz: affaires-conseils-de-prudhommes
             - slug: affaires-penale
-              title: 'Pénale'
+              title: 'Des affaires pénales'
+              menu_title: 'Pénales'
               sources:
                 - title: 'Décisions des tribunaux correctionnels par mode de décision et par année'
                   dataset: activite-des-tribunaux-correctionnels
@@ -339,6 +353,11 @@ justice:
                   dataset: activite-penale-de-la-cour-de-cassation
                   resource: 7b30a10e-3a78-478b-9902-979f92256819
                   viz: affaires-cour-de-cassation-penal
+            - slug: affaires-administrative
+              title: 'Des affaires administratives'
+              menu_title: 'Administratives'
+              # no data yet: shown as such on the page
+              sources: []
     - slug: parcours-affaire-penale
       title: 'Le parcours d’une affaire pénale'
       pictogram: justice

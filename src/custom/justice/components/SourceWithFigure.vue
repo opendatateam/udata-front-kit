@@ -10,7 +10,7 @@ defineProps<{
     figure: NonNullable<ThematiqueSourceConf['figure']>
     resource: string
   }
-  level: 2 | 3 | 4
+  level: 2 | 3 | 4 | 5
   sourceId: string
 }>()
 

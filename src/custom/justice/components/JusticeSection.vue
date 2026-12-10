@@ -4,7 +4,7 @@ const props = withDefaults(
     title: string
     description?: string | null
     // 1 when the section is the page itself (thématique page)
-    level?: 1 | 2 | 3
+    level?: 1 | 2 | 3 | 4
     loading?: boolean
     error?: boolean
     loadingLabel?: string

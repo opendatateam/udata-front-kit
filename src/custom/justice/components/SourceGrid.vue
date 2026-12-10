@@ -6,7 +6,7 @@ import type { ThematiqueSourceConf } from '@/custom/justice/model/config'
 defineProps<{
   sources: ThematiqueSourceConf[]
   // card title level, below the enclosing heading
-  level: 2 | 3 | 4
+  level: 2 | 3 | 4 | 5
   // prefix for the cards' sources ids, unique on the page
   idPrefix: string
 }>()
