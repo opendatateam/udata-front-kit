@@ -298,6 +298,10 @@ justice:
                   dataset: activite-des-tribunaux-correctionnels
                   resource: 29705316-7f12-436a-a5b6-7985dffb5052
                   viz: delais-tribunaux-correctionnels
+                  figure:
+                    column: delai_total
+                    label: 'Délai moyen de procédure des affaires pénales'
+                    explanation: 'Durée moyenne entre l’arrivée de l’affaire au parquet et la décision du tribunal correctionnel, tous modes de décision confondus.'
             - slug: delais-administrative
               title: 'Des affaires administratives'
               menu_title: 'Administrative'

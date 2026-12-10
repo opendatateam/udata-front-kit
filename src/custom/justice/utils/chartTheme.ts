@@ -41,9 +41,13 @@ export const decimalFormat = new Intl.NumberFormat('fr-FR', {
   maximumFractionDigits: 1
 })
 
-// durations, e.g. "8,1 mois"
+// durations, one decimal at most, e.g. "8,1 mois", "9 mois"
+const monthsFormat = new Intl.NumberFormat('fr-FR', {
+  maximumFractionDigits: 1
+})
+
 export const formatMonths = (value: number) =>
-  `${decimalFormat.format(value)} mois`
+  `${monthsFormat.format(value)} mois`
 
 export const compactFormat = new Intl.NumberFormat('fr-FR', {
   notation: 'compact',
