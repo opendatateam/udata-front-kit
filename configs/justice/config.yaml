@@ -278,17 +278,17 @@ justice:
                         column: delai_total
                         label: 'Délai moyen de procédure des affaires civiles en appel'
                         explanation: 'Durée moyenne, toutes procédures confondues, des affaires civiles terminées aux cours d’appel.'
-            - slug: delais-prudhommale
-              title: 'Des affaires prud’hommales'
-              menu_title: 'Prud’hommale'
+            - slug: delais-prudhomale
+              title: 'Des affaires prud’homales'
+              menu_title: 'Prud’homale'
               sources:
-                - title: 'Délai moyen de procédure des affaires prud’hommales'
+                - title: 'Délai moyen de procédure des affaires prud’homales'
                   dataset: activite-des-conseils-de-prudhommes
                   resource: 42411a41-a200-491f-88eb-4109791685ee
                   viz: delais-conseils-de-prudhommes
                   figure:
                     column: delai_total
-                    label: 'Délai moyen de procédure des affaires prud’hommales'
+                    label: 'Délai moyen de procédure des affaires prud’homales'
                     explanation: 'Durée moyenne, au fond et en référé, des affaires terminées aux conseils de prud’hommes.'
             - slug: delais-penale
               title: 'Des affaires pénales'
@@ -333,9 +333,9 @@ justice:
                   dataset: activite-civile-de-la-cour-de-cassation
                   resource: 9d4aecc9-1a16-4b2d-8c47-9457e1e52a3e
                   viz: affaires-cour-de-cassation
-            - slug: affaires-prudhommale
-              title: 'Des affaires prud’hommales'
-              menu_title: 'Prud’hommales'
+            - slug: affaires-prudhomale
+              title: 'Des affaires prud’homales'
+              menu_title: 'Prud’homales'
               sources:
                 - title: "Nombre d'affaires nouvelles et terminées par année aux conseils de prud'hommes"
                   dataset: activite-des-conseils-de-prudhommes
