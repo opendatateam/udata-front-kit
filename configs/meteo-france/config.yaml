@@ -71,6 +71,10 @@ website:
               description: 'Archive de la vigilance météorologique pour l’Hexagone, la Nouvelle-Calédonie et la Polynésie.'
               url: 'datasets?category=vigilance'
               image_url: '/static/meteo-france/assets/vigilance.png'
+            - name: 'Bulletins Climatiques'
+              description: 'Archive des bulletins climatiques de Meteo-France'
+              url: 'datasets?category=bulletins-clim'
+              image_url: '/static/meteo-france/assets/bulletins-clim.png'
         sub_section_tiles:
           title:
           tiles:
@@ -78,7 +82,7 @@ website:
     meta_description:
   footer:
     logo:
-      src: https://static.data.gouv.fr/avatars/81/6374003e904fad9ddac7436315fd15-100.png
+      src: /static/meteo-france/assets/meteo-france-logo.png
       width: 92px
       height: 92px
     phrase: 'Ce site est une déclinaison thématique de data.gouv.fr sur les données relatives à la météo et au climat réalisé en collaboration avec Météo-France.'
@@ -104,7 +108,7 @@ website:
   header:
     admin_shortcut: false
     logo:
-      src: https://static.data.gouv.fr/avatars/81/6374003e904fad9ddac7436315fd15-100.png
+      src: /static/meteo-france/assets/meteo-france-logo.png
       width: 60px
       height: 60px
     title_image:
@@ -241,6 +245,8 @@ pages:
             name: Archive des bulletins météorologiques
           - id: vigilance
             name: Archive de la vigilance météorologique
+          - id: bulletins-clim
+            name: Archive des bulletins climatiques
       - name: Sous-catégories
         default_option: Toutes les sous-catégories
         id: subcategory

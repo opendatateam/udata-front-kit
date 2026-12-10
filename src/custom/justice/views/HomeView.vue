@@ -1,10 +1,11 @@
 <script lang="ts" setup>
 import config from '@/config'
-import CivilActivity from '@/custom/justice/components/CivilActivity.vue'
-import EducationalAssistance from '@/custom/justice/components/EducationalAssistance.vue'
-import JusticeCustody from '@/custom/justice/components/JusticeCustody.vue'
+import CarriedBy from '@/custom/justice/components/CarriedBy.vue'
+import JusticeSection from '@/custom/justice/components/JusticeSection.vue'
+import KeyFigures from '@/custom/justice/components/KeyFigures.vue'
 import LocalJurisdictions from '@/custom/justice/components/LocalJurisdictions.vue'
-import PenalIndicators from '@/custom/justice/components/PenalIndicators.vue'
+import ThematiqueTiles from '@/custom/justice/components/ThematiqueTiles.vue'
+import { justiceConf } from '@/custom/justice/model/config'
 import { useCanonicalUrl, useMeta } from '@/utils/seo'
 
 useMeta({
@@ -18,27 +19,25 @@ useMeta({
   <div class="bands">
     <div class="band fr-py-6w">
       <div class="fr-container">
-        <CivilActivity />
+        <KeyFigures />
       </div>
     </div>
     <div class="band fr-py-6w">
       <div class="fr-container">
-        <PenalIndicators />
+        <JusticeSection title="Explorer les chiffres de la justice">
+          <ThematiqueTiles :thematiques="justiceConf.thematiques" />
+        </JusticeSection>
       </div>
     </div>
     <div class="band fr-py-6w">
       <div class="fr-container">
-        <EducationalAssistance />
+        <CarriedBy />
       </div>
     </div>
-    <div class="band fr-py-6w">
+    <!-- bottom padding as tall as the footer's top margin, which is removed here (see styles) -->
+    <div class="band fr-pt-6w fr-pb-16w">
       <div class="fr-container">
         <LocalJurisdictions />
-      </div>
-    </div>
-    <div class="band fr-py-6w">
-      <div class="fr-container">
-        <JusticeCustody />
       </div>
     </div>
   </div>
@@ -51,5 +50,12 @@ useMeta({
 
 .band:nth-child(even) {
   background: var(--background-alt-blue-france);
+}
+</style>
+
+<style>
+/* the last band takes over the footer's top margin (fr-mt-16w, see template), so the gap has its color */
+body:has(.bands) .fr-footer {
+  margin-top: 0 !important;
 }
 </style>

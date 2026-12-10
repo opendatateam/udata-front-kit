@@ -6,12 +6,14 @@ import TimeSeriesChart from '@/custom/justice/components/TimeSeriesChart.vue'
 import {
   BLUE,
   PURPLE,
+  useChartHeight,
   type ChartSeries
 } from '@/custom/justice/utils/chartTheme'
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
 import {
   asNumber,
   fetchResourceRows,
+  normalizeLabel,
   yearsOf,
   type TabularRow
 } from '@/custom/justice/utils/tabular'
@@ -23,6 +25,12 @@ const props = defineProps<{
   jurisdiction: string
   // first year shown, all years when omitted
   fromYear?: number
+  // keeps the rows of one `affaire_type`, for files with one row per year and type
+  affaireType?: string
+  // new cases column and label, when they differ from `affaires_nouvelles`
+  newCases?: { column: string; label: string }
+  // ended cases column and label, when they differ from `affaires_terminees`
+  endedCases?: { column: string; label: string }
 }>()
 
 const rows = ref<TabularRow[]>([])
@@ -37,23 +45,33 @@ const valuesOf = (column: string) =>
 
 const series = computed<ChartSeries[]>(() => [
   {
-    label: 'Affaires nouvelles',
+    label: props.newCases?.label ?? 'Affaires nouvelles',
     color: BLUE,
-    data: valuesOf('affaires_nouvelles')
+    data: valuesOf(props.newCases?.column ?? 'affaires_nouvelles')
   },
   {
-    label: 'Affaires terminées',
+    label: props.endedCases?.label ?? 'Affaires terminées',
     color: PURPLE,
-    data: valuesOf('affaires_terminees')
+    data: valuesOf(props.endedCases?.column ?? 'affaires_terminees')
   }
 ])
 
 const { loading, error } = useSectionLoader(async () => {
-  rows.value = await fetchResourceRows(
+  const all = await fetchResourceRows(
     props.resourceId,
     props.fromYear ? { column: 'annee', from: props.fromYear } : undefined
   )
+  // filtered client-side, so charts on the same resource share one request
+  const type = props.affaireType
+  rows.value = type
+    ? all.filter(
+        (row) =>
+          normalizeLabel(String(row.affaire_type)) === normalizeLabel(type)
+      )
+    : all
 })
+
+const chartHeight = useChartHeight()
 </script>
 
 <template>
@@ -63,8 +81,8 @@ const { loading, error } = useSectionLoader(async () => {
       :series="series"
       :x-every="years.length > 10 ? 5 : 0"
       y-title="Nombre d'affaires"
-      :accessible-label="`Histogramme des affaires nouvelles et terminées ${jurisdiction}, de ${years[0]} à ${years[years.length - 1]}`"
-      :height="420"
+      :accessible-label="`Histogramme des ${(newCases?.label ?? 'Affaires nouvelles').toLowerCase()} et des ${(endedCases?.label ?? 'Affaires terminées').toLowerCase()} ${jurisdiction}, de ${years[0]} à ${years[years.length - 1]}`"
+      :height="chartHeight"
     />
   </ChartState>
 </template>

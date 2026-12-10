@@ -1,10 +1,10 @@
 <script lang="ts" setup>
-withDefaults(
+const props = withDefaults(
   defineProps<{
     title: string
     description?: string | null
     // 1 when the section is the page itself (thématique page)
-    level?: 1 | 2
+    level?: 1 | 2 | 3
     loading?: boolean
     error?: boolean
     loadingLabel?: string
@@ -19,13 +19,29 @@ withDefaults(
     errorLabel: 'Les données n’ont pas pu être chargées.'
   }
 )
+
+// one lead paragraph per block of the description, split on blank lines
+const paragraphs = computed(() =>
+  props.description ? props.description.split(/\n\s*\n/) : []
+)
 </script>
 
 <template>
   <section>
-    <component :is="`h${level}`" class="section-title">{{ title }}</component>
-    <p v-if="description" class="section-lead fr-text--lead">
-      {{ description }}
+    <!-- DSFR heading sizes, above the smaller global h1/h2 ones (src/assets/main.css) -->
+    <component :is="`h${level}`" :class="['section-title', `fr-h${level}`]">
+      {{ title }}
+    </component>
+    <p
+      v-for="(paragraph, index) in paragraphs"
+      :key="index"
+      :class="[
+        'section-lead fr-text--lead',
+        // page chapo: as far from the content as sections are from each other
+        { 'fr-mb-6w': level === 1 && index === paragraphs.length - 1 }
+      ]"
+    >
+      {{ paragraph }}
     </p>
     <p v-if="loading">{{ loadingLabel }}</p>
     <p v-else-if="error">{{ errorLabel }}</p>
