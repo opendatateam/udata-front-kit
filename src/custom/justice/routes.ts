@@ -15,6 +15,8 @@ export const routes: RouteRecordRaw[] = [
   {
     path: '/thematiques/:slug',
     name: 'thematique',
+    // highlights the "Explorer les chiffres de la justice" menu entry
+    meta: { activeMenuLink: '/thematiques' },
     component: async () => await import('./views/ThematiqueView.vue'),
     beforeEnter: (to) => {
       if (!findThematique(to.params.slug as string)) {

@@ -246,7 +246,7 @@ justice:
         Le délai de traitement d’une affaire judiciaire correspond au temps écoulé entre le début de la procédure et la décision rendue par une juridiction. Il constitue un indicateur important du fonctionnement de la justice et de sa capacité à répondre aux demandes des justiciables dans un délai raisonnable.
 
         Ces délais varient selon la nature de l’affaire, sa complexité, les étapes de la procédure et la juridiction compétente. Ils évoluent aussi avec le volume d’affaires à traiter et les moyens des juridictions.
-      # two levels of sections, listed in the side menu; sources in the second level
+      # sections up to three levels, the side menu lists two; sources in the last level
       sections:
         - slug: delais
           title: 'Les délais de la justice'
