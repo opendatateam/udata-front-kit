@@ -3,9 +3,10 @@ import { computed } from 'vue'
 import { onBeforeRouteUpdate, useRoute } from 'vue-router'
 
 import JusticeSection from '@/custom/justice/components/JusticeSection.vue'
-import VizCard from '@/custom/justice/components/VizCard.vue'
+import SourceGrid from '@/custom/justice/components/SourceGrid.vue'
+import ThematiqueSection from '@/custom/justice/components/ThematiqueSection.vue'
+import ThematiqueSideMenu from '@/custom/justice/components/ThematiqueSideMenu.vue'
 import { findThematique } from '@/custom/justice/model/config'
-import { vizComponents } from '@/custom/justice/viz'
 import { useCanonicalUrl, useMeta } from '@/utils/seo'
 
 const route = useRoute()
@@ -20,53 +21,52 @@ onBeforeRouteUpdate((to) => {
   }
 })
 
-const links = computed(() => [
-  { to: '/', text: 'Accueil' },
-  { to: '/thematiques', text: 'Thématiques' },
-  { text: thematique.value.title }
-])
-
 useMeta({
   title: () => thematique.value.title,
-  description: () => thematique.value.description ?? undefined,
+  description: () => thematique.value.short_description,
   canonicalUrl: useCanonicalUrl()
 })
 </script>
 
 <template>
-  <div class="fr-container">
-    <DsfrBreadcrumb class="fr-mb-1v" :links="links" />
-  </div>
-  <div class="fr-container fr-pb-6w">
+  <div class="fr-container fr-py-6w">
+    <!-- sectioned thématiques: side menu on the left, sections and their sub-sections on the right -->
+    <div
+      v-if="thematique.sections?.length"
+      :key="thematique.slug"
+      class="fr-grid-row fr-grid-row--gutters"
+    >
+      <div class="fr-col-12 fr-col-md-3">
+        <ThematiqueSideMenu :sections="thematique.sections" />
+      </div>
+      <div class="fr-col-12 fr-col-md-9">
+        <JusticeSection
+          :level="1"
+          :title="thematique.title"
+          :description="thematique.description"
+        >
+          <ThematiqueSection
+            v-for="section in thematique.sections"
+            :key="section.slug"
+            :section="section"
+            :level="2"
+            :id-prefix="`sources-${thematique.slug}`"
+          />
+        </JusticeSection>
+      </div>
+    </div>
     <JusticeSection
+      v-else
       :key="thematique.slug"
       :level="1"
       :title="thematique.title"
       :description="thematique.description"
     >
-      <div class="fr-grid-row fr-grid-row--gutters">
-        <div
-          v-for="(source, index) in thematique.sources"
-          :key="index"
-          class="fr-col-12 fr-col-md-6"
-        >
-          <VizCard
-            :level="2"
-            :title="source.title"
-            :dataset-id="source.dataset"
-            :resource-id="source.resource"
-            :source-id="`sources-${thematique.slug}-${index}`"
-          >
-            <component
-              :is="vizComponents[source.viz].component"
-              v-if="source.viz && source.resource && vizComponents[source.viz]"
-              v-bind="vizComponents[source.viz].props"
-              :resource-id="source.resource"
-            />
-            <p v-else class="fr-text--sm fr-mb-0">Visualisation à venir.</p>
-          </VizCard>
-        </div>
-      </div>
+      <SourceGrid
+        :sources="thematique.sources ?? []"
+        :level="2"
+        :id-prefix="`sources-${thematique.slug}`"
+      />
     </JusticeSection>
   </div>
 </template>

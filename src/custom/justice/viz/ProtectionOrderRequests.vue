@@ -7,6 +7,7 @@ import {
   BLUE,
   PURPLE,
   RED,
+  useChartHeight,
   type ChartSeries
 } from '@/custom/justice/utils/chartTheme'
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
@@ -43,18 +44,19 @@ const series = computed<ChartSeries[]>(() => [
     data: valuesOf('affaires_terminees')
   },
   {
-    // FIXME: the source column is spelled "taux_acception"
     label: 'Taux d’acceptation',
     color: RED,
     kind: 'line',
     panel: 'lower',
-    data: valuesOf('taux_acception')
+    data: valuesOf('taux_acceptation')
   }
 ])
 
 const { loading, error } = useSectionLoader(async () => {
   rows.value = await fetchResourceRows(props.resourceId)
 })
+
+const chartHeight = useChartHeight()
 </script>
 
 <template>
@@ -66,7 +68,7 @@ const { loading, error } = useSectionLoader(async () => {
       lower-title="Taux d'acceptation"
       lower-format="percent"
       :accessible-label="`Histogramme des demandes d'ordonnance de protection nouvelles et terminées, et courbe du taux d'acceptation, de ${years[0]} à ${years[years.length - 1]}`"
-      :height="420"
+      :height="chartHeight"
     />
   </ChartState>
 </template>

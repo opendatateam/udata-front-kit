@@ -1,9 +1,12 @@
 import config from '@/config'
 
+// any row read by column, from the API or rebuilt client-side
+export type Row = Record<string, string | number | null>
+
 export type TabularRow = {
   __id: number
   categories: string
-} & Record<string, string | number | null>
+} & Row
 
 type TabularResponse = {
   data: TabularRow[]
@@ -59,35 +62,12 @@ export function fetchResourceRows(
   return promise
 }
 
-export function yearColumns(rows: TabularRow[]): number[] {
-  const years = new Set<number>()
-  for (const row of rows) {
-    for (const key of Object.keys(row)) {
-      if (/^\d{4}$/.test(key)) years.add(Number(key))
-    }
-  }
-  return [...years].sort((a, b) => a - b)
-}
-
-export function latestYear(rows: TabularRow[]): number | null {
-  const years = yearColumns(rows)
-  return years.length ? years[years.length - 1] : null
-}
-
 // apostrophes and non-breaking spaces vary between source files
 export function normalizeLabel(value: string): string {
   return value
     .replace(/\u00a0/g, ' ')
     .replace(/[’']/g, "'")
     .trim()
-}
-
-export function findRow(
-  rows: TabularRow[],
-  category: string
-): TabularRow | undefined {
-  const target = normalizeLabel(category)
-  return rows.find((row) => normalizeLabel(row.categories) === target)
 }
 
 export function asNumber(
@@ -107,12 +87,12 @@ export function cellNumber(
 }
 
 // year of a row, from an `annee` (2025) or `date` (2025-01-01) column
-function yearOf(row: TabularRow, column: string): number {
+function yearOf(row: Row, column: string): number {
   return Number(String(row[column]).slice(0, 4))
 }
 
 // distinct years found in a column, ascending
-export function yearsOf(rows: TabularRow[], column: string): number[] {
+export function yearsOf(rows: Row[], column: string): number[] {
   return [...new Set(rows.map((row) => yearOf(row, column)))]
     .filter((year) => Number.isFinite(year))
     .sort((a, b) => a - b)
@@ -144,4 +124,31 @@ export function valuesByKeyAndYear(
     byKey.set(rowKey, perYear)
   }
   return byKey
+}
+
+// `columns` maps a `key` value to its column in the widened rows
+export type WidenSpec = {
+  year: string
+  key: string
+  value: string
+  columns: Record<string, string>
+}
+
+// long-format rows → one row per year, one column per mapped key; unmapped keys are skipped
+export function widenRows(
+  rows: TabularRow[],
+  { year, key, value, columns }: WidenSpec
+): Row[] {
+  const byKey = valuesByKeyAndYear(rows, {
+    year,
+    value,
+    key: (row) => String(row[key])
+  })
+  return yearsOf(rows, year).map((rowYear) => {
+    const row: Row = { [year]: rowYear }
+    for (const [label, column] of Object.entries(columns)) {
+      row[column] = byKey.get(normalizeLabel(label))?.get(rowYear) ?? null
+    }
+    return row
+  })
 }

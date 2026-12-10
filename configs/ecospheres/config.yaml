@@ -72,6 +72,12 @@ website:
         href: 'https://www.data.gouv.fr/fr/suivi/'
       - label: 'Accessibilité : partiellement conforme'
         to: '/accessibility'
+    # link_lists:                     # optional, titled columns of links above the footer (DSFR "méga-footer"), shown only when set
+    #   - title: {string}             # column title
+    #     links:                      # external links, opened in a new tab
+    #       - label: {string}
+    #         href: {string}
+    #         title: {string}         # "{label} - nouvelle fenêtre"
   homepage:
     title:
     subtitle:
