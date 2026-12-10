@@ -286,6 +286,10 @@ justice:
                   dataset: activite-des-conseils-de-prudhommes
                   resource: 42411a41-a200-491f-88eb-4109791685ee
                   viz: delais-conseils-de-prudhommes
+                  figure:
+                    column: delai_total
+                    label: 'Délai moyen de procédure des affaires prud’hommales'
+                    explanation: 'Durée moyenne, au fond et en référé, des affaires terminées aux conseils de prud’hommes.'
             - slug: delais-penale
               title: 'Des affaires pénales'
               menu_title: 'Pénale'
