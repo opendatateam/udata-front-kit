@@ -34,8 +34,8 @@ useMeta({
         <CarriedBy />
       </div>
     </div>
-    <!-- no bottom padding: the footer's top margin already separates it -->
-    <div class="band fr-pt-6w">
+    <!-- bottom padding as tall as the footer's top margin, which is removed here (see styles) -->
+    <div class="band fr-pt-6w fr-pb-16w">
       <div class="fr-container">
         <LocalJurisdictions />
       </div>
@@ -50,5 +50,12 @@ useMeta({
 
 .band:nth-child(even) {
   background: var(--background-alt-blue-france);
+}
+</style>
+
+<style>
+/* the last band takes over the footer's top margin (fr-mt-16w, see template), so the gap has its color */
+body:has(.bands) .fr-footer {
+  margin-top: 0 !important;
 }
 </style>
