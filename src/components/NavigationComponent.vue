@@ -30,9 +30,10 @@ const navItems = computed(() => {
         title: item.text,
         active,
         // exact match: a sub-link sharing its parent's prefix would match every page
-        links: links.map(({ to, text }) => ({
+        links: links.map(({ to, text, icon }) => ({
           to,
           text,
+          icon,
           'aria-current': route.path === to ? 'page' : undefined,
           onClick: () =>
             trackEvent('Navigation principale', 'Clic onglet', text)

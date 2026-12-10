@@ -105,21 +105,27 @@ website:
   menu:
     - text: Accueil
       to: /
-    - text: Thématiques
+    - text: Explorer les chiffres de la justice
       to: /thematiques
       links:
         - text: Les délais de la justice
           to: /thematiques/delais-de-la-justice
+          icon: fr-icon-time-line
         - text: Le parcours d’une affaire pénale
           to: /thematiques/parcours-affaire-penale
+          icon: fr-icon-road-map-line
         - text: Les victimes et leur protection
           to: /thematiques/victimes
+          icon: fr-icon-shield-line
         - text: La justice des mineurs
           to: /thematiques/mineurs
+          icon: fr-icon-team-line
         - text: La prison en chiffres
           to: /thematiques/prison
+          icon: fr-icon-government-line
         - text: La récidive et la réinsertion
           to: /thematiques/recidive
+          icon: fr-icon-user-heart-line
     - text: Jeux de données
       to: /datasets
     - text: La démarche

@@ -32,6 +32,8 @@ export interface MenuConfig {
   external?: boolean
   // renders the entry as a dropdown of these links
   links?: MenuConfig[]
+  // DSFR icon class before a dropdown link's text (e.g. fr-icon-calendar-line)
+  icon?: string
 }
 
 export interface PageFilterValueConf {

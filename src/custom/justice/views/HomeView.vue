@@ -23,7 +23,7 @@ useMeta({
     </div>
     <div class="band fr-py-6w">
       <div class="fr-container">
-        <JusticeSection title="Thématiques">
+        <JusticeSection title="Explorer les chiffres de la justice">
           <ThematiqueTiles :thematiques="justiceConf.thematiques" />
         </JusticeSection>
       </div>
