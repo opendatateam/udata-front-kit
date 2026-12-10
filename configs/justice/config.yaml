@@ -257,7 +257,6 @@ justice:
               # third level: on the page only, not in the side menu
               sections:
                 - slug: delais-civile-premiere-juridiction
-                  title: 'Première juridiction civile'
                   sources:
                     - title: 'Délai moyen de procédure des affaires civiles aux tribunaux judiciaires et de proximité'
                       dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
@@ -268,7 +267,6 @@ justice:
                         label: 'Délai moyen de procédure des affaires civiles en première instance'
                         explanation: 'Durée moyenne, au fond et en référé, des affaires civiles terminées aux tribunaux judiciaires et de proximité.'
                 - slug: delais-civile-appel
-                  title: 'Cours d’appel'
                   sources:
                     - title: 'Délai moyen de procédure des affaires civiles en appel'
                       dataset: activite-civile-des-cours-dappel
