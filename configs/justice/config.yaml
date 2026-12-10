@@ -274,6 +274,10 @@ justice:
                       dataset: activite-civile-des-cours-dappel
                       resource: 7efd04d1-ddd8-459a-a614-c39d44a6c400
                       viz: delais-cours-d-appel
+                      figure:
+                        column: delai_total
+                        label: 'Délai moyen de procédure des affaires civiles en appel'
+                        explanation: 'Durée moyenne, toutes procédures confondues, des affaires civiles terminées aux cours d’appel.'
             - slug: delais-prudhommale
               title: 'Des affaires prud’hommales'
               menu_title: 'Prud’hommale'
