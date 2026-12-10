@@ -265,7 +265,7 @@ justice:
                       viz: delais-tribunaux-judiciaires
                       figure:
                         column: delai_total
-                        label: 'Délai moyen de procédure des affaires civiles'
+                        label: 'Délai moyen de procédure des affaires civiles en première instance'
                         explanation: 'Durée moyenne, au fond et en référé, des affaires civiles terminées aux tribunaux judiciaires et de proximité.'
                 - slug: delais-civile-appel
                   title: 'Cours d’appel'
