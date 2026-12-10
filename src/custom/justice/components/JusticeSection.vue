@@ -35,7 +35,11 @@ const paragraphs = computed(() =>
     <p
       v-for="(paragraph, index) in paragraphs"
       :key="index"
-      class="section-lead fr-text--lead"
+      :class="[
+        'section-lead fr-text--lead',
+        // page chapo: as far from the content as sections are from each other
+        { 'fr-mb-6w': level === 1 && index === paragraphs.length - 1 }
+      ]"
     >
       {{ paragraph }}
     </p>
