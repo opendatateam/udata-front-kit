@@ -246,84 +246,99 @@ justice:
         Le délai de traitement d’une affaire judiciaire correspond au temps écoulé entre le début de la procédure et la décision rendue par une juridiction. Il constitue un indicateur important du fonctionnement de la justice et de sa capacité à répondre aux demandes des justiciables dans un délai raisonnable.
 
         Ces délais varient selon la nature de l’affaire, sa complexité, les étapes de la procédure et la juridiction compétente. Ils évoluent aussi avec le volume d’affaires à traiter et les moyens des juridictions.
-      # sections instead of flat sources: listed in a summary, one heading each
+      # two levels of sections, listed in the side menu; sources in the second level
       sections:
-        - slug: civil-premiere-instance
-          title: 'Justice civile : première instance'
-          sources:
-            - title: 'Délai moyen en mois de procédure des affaires civiles par année aux tribunaux judiciaires et de proximité'
-              dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
-              resource: 2cb8c1e5-fbf4-4c65-acb9-8e9862cf00a1
-              viz: delais-tribunaux-judiciaires
-              figure:
-                column: delai_total
-                label: 'Délai moyen de procédure des affaires civiles'
-                explanation: 'Durée moyenne, au fond et en référé, des affaires civiles terminées aux tribunaux judiciaires et de proximité.'
-            - title: "Nombre d'affaires civiles nouvelles et terminées par année aux tribunaux judiciaires et de proximité"
-              dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
-              resource: a7c90a47-20d0-477b-9d29-6b50084bd136
-              viz: affaires-tribunaux-judiciaires
-            - title: "Nombre d'affaires nouvelles et terminées par année aux conseils de prud'hommes"
-              dataset: activite-des-conseils-de-prudhommes
-              resource: 84dcad63-7515-4275-8e50-280df2733583
-              viz: affaires-conseils-de-prudhommes
-            - title: "Délai moyen en mois de procédure des affaires par année aux conseils de prud'hommes"
-              dataset: activite-des-conseils-de-prudhommes
-              resource: 42411a41-a200-491f-88eb-4109791685ee
-              viz: delais-conseils-de-prudhommes
-        - slug: civil-appel-cassation
-          title: 'Justice civile : appel et cassation'
-          sources:
-            - title: "Nombre d'affaires civiles au fond nouvelles et terminées par année aux cours d'appel"
-              dataset: activite-civile-des-cours-dappel
-              resource: 7efd04d1-ddd8-459a-a614-c39d44a6c400
-              viz: affaires-cours-d-appel
-            - title: "Délai moyen en mois de procédure des affaires civiles par année aux cours d'appel"
-              dataset: activite-civile-des-cours-dappel
-              resource: 7efd04d1-ddd8-459a-a614-c39d44a6c400
-              viz: delais-cours-d-appel
-            - title: "Nombre d'affaires nouvelles et réinscriptions et d'affaires terminées à la Cour de cassation par année"
-              dataset: activite-civile-de-la-cour-de-cassation
-              resource: 9d4aecc9-1a16-4b2d-8c47-9457e1e52a3e
-              viz: affaires-cour-de-cassation
-        - slug: penal
-          title: 'Justice pénale'
-          sources:
-            - title: 'Décisions des tribunaux correctionnels par mode de décision et par année'
-              dataset: activite-des-tribunaux-correctionnels
-              resource: 8b45cded-b612-4b44-b425-01f55b0ab949
-              viz: decisions-tribunaux-correctionnels
-            - title: 'Délai moyen de jugement au tribunal correctionnel par mode de décision et par année'
-              dataset: activite-des-tribunaux-correctionnels
-              resource: 29705316-7f12-436a-a5b6-7985dffb5052
-              viz: delais-tribunaux-correctionnels
-            - title: "Nombre d'arrêts prononcés par les cours d'assises et les cours criminelles départementales par année"
-              dataset: activite-des-cours-dassises-de-premier-ressort-et-des-cours-criminelles-departementales
-              resource: e2ada08f-afc5-4ffb-96a4-f846a025f337
-              viz: arrets-cours-criminelles
-            - title: 'Nombre de décisions rendues en appel au pénal par formation et par année'
-              dataset: activite-penale-en-appel
-              resource: 79fc50ea-bcf2-406d-bd08-fded029906da
-              viz: decisions-appel-penal
-              notes: |
-                - Seules les décisions sont montrées : les chambres de l'instruction n'ont pas d'affaires nouvelles.
-                - Les cours d'assises d'appel (environ 500 arrêts par an) sont trop peu nombreuses pour être visibles : leur valeur est dans l'infobulle.
-                - Selon la formation, les « décisions » sont des décisions rendues ou des arrêts.
-            - title: 'Nombre d’affaires nouvelles et de décisions rendues à la Cour de cassation en matière pénale par année'
-              dataset: activite-penale-de-la-cour-de-cassation
-              resource: 7b30a10e-3a78-478b-9902-979f92256819
-              viz: affaires-cour-de-cassation-penal
-        - slug: justice-administrative
-          title: 'Justice administrative'
-          sources:
-            - title: 'Délai moyen de jugement en {annee} par juridiction administrative'
-              dataset: activite-de-lordre-administratif
-              resource: e060dc94-176f-49c7-8c04-9b2b9bfd27b7
-              viz: delais-juridictions-administratives
-              notes: |
-                - Une seule année publiée pour l'instant : des barres plutôt qu'une évolution.
-                - Délais en jours, comme dans les données ; les autres délais de la page sont en mois.
-                - Affaires enregistrées et jugées non montrées : les volumes des tribunaux administratifs écrasent les autres juridictions (environ 30 fois ceux du Conseil d'État), en attendant plusieurs années.
+        - slug: delais
+          title: 'Les délais de la justice'
+          sections:
+            - slug: delais-civile
+              title: 'Civile'
+              sources:
+                - title: 'Délai moyen en mois de procédure des affaires civiles par année aux tribunaux judiciaires et de proximité'
+                  dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
+                  resource: 2cb8c1e5-fbf4-4c65-acb9-8e9862cf00a1
+                  viz: delais-tribunaux-judiciaires
+                  figure:
+                    column: delai_total
+                    label: 'Délai moyen de procédure des affaires civiles'
+                    explanation: 'Durée moyenne, au fond et en référé, des affaires civiles terminées aux tribunaux judiciaires et de proximité.'
+                - title: "Délai moyen en mois de procédure des affaires civiles par année aux cours d'appel"
+                  dataset: activite-civile-des-cours-dappel
+                  resource: 7efd04d1-ddd8-459a-a614-c39d44a6c400
+                  viz: delais-cours-d-appel
+            - slug: delais-prudhommale
+              title: 'Prud’hommale'
+              sources:
+                - title: "Délai moyen en mois de procédure des affaires par année aux conseils de prud'hommes"
+                  dataset: activite-des-conseils-de-prudhommes
+                  resource: 42411a41-a200-491f-88eb-4109791685ee
+                  viz: delais-conseils-de-prudhommes
+            - slug: delais-penale
+              title: 'Pénale'
+              sources:
+                - title: 'Délai moyen de jugement au tribunal correctionnel par mode de décision et par année'
+                  dataset: activite-des-tribunaux-correctionnels
+                  resource: 29705316-7f12-436a-a5b6-7985dffb5052
+                  viz: delais-tribunaux-correctionnels
+            - slug: delais-administrative
+              title: 'Administrative'
+              sources:
+                - title: 'Délai moyen de jugement en {annee} par juridiction administrative'
+                  dataset: activite-de-lordre-administratif
+                  resource: e060dc94-176f-49c7-8c04-9b2b9bfd27b7
+                  viz: delais-juridictions-administratives
+                  notes: |
+                    - Une seule année publiée pour l'instant : des barres plutôt qu'une évolution.
+                    - Délais en jours, comme dans les données ; les autres délais de la page sont en mois.
+                    - Affaires enregistrées et jugées non montrées : les volumes des tribunaux administratifs écrasent les autres juridictions (environ 30 fois ceux du Conseil d'État), en attendant plusieurs années.
+        - slug: affaires
+          title: 'Le nombre d’affaires'
+          sections:
+            - slug: affaires-civile
+              title: 'Civile'
+              sources:
+                - title: "Nombre d'affaires civiles nouvelles et terminées par année aux tribunaux judiciaires et de proximité"
+                  dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
+                  resource: a7c90a47-20d0-477b-9d29-6b50084bd136
+                  viz: affaires-tribunaux-judiciaires
+                - title: "Nombre d'affaires civiles au fond nouvelles et terminées par année aux cours d'appel"
+                  dataset: activite-civile-des-cours-dappel
+                  resource: 7efd04d1-ddd8-459a-a614-c39d44a6c400
+                  viz: affaires-cours-d-appel
+                - title: "Nombre d'affaires nouvelles et réinscriptions et d'affaires terminées à la Cour de cassation par année"
+                  dataset: activite-civile-de-la-cour-de-cassation
+                  resource: 9d4aecc9-1a16-4b2d-8c47-9457e1e52a3e
+                  viz: affaires-cour-de-cassation
+            - slug: affaires-prudhommale
+              title: 'Prud’hommale'
+              sources:
+                - title: "Nombre d'affaires nouvelles et terminées par année aux conseils de prud'hommes"
+                  dataset: activite-des-conseils-de-prudhommes
+                  resource: 84dcad63-7515-4275-8e50-280df2733583
+                  viz: affaires-conseils-de-prudhommes
+            - slug: affaires-penale
+              title: 'Pénale'
+              sources:
+                - title: 'Décisions des tribunaux correctionnels par mode de décision et par année'
+                  dataset: activite-des-tribunaux-correctionnels
+                  resource: 8b45cded-b612-4b44-b425-01f55b0ab949
+                  viz: decisions-tribunaux-correctionnels
+                - title: "Nombre d'arrêts prononcés par les cours d'assises et les cours criminelles départementales par année"
+                  dataset: activite-des-cours-dassises-de-premier-ressort-et-des-cours-criminelles-departementales
+                  resource: e2ada08f-afc5-4ffb-96a4-f846a025f337
+                  viz: arrets-cours-criminelles
+                - title: 'Nombre de décisions rendues en appel au pénal par formation et par année'
+                  dataset: activite-penale-en-appel
+                  resource: 79fc50ea-bcf2-406d-bd08-fded029906da
+                  viz: decisions-appel-penal
+                  notes: |
+                    - Seules les décisions sont montrées : les chambres de l'instruction n'ont pas d'affaires nouvelles.
+                    - Les cours d'assises d'appel (environ 500 arrêts par an) sont trop peu nombreuses pour être visibles : leur valeur est dans l'infobulle.
+                    - Selon la formation, les « décisions » sont des décisions rendues ou des arrêts.
+                - title: 'Nombre d’affaires nouvelles et de décisions rendues à la Cour de cassation en matière pénale par année'
+                  dataset: activite-penale-de-la-cour-de-cassation
+                  resource: 7b30a10e-3a78-478b-9902-979f92256819
+                  viz: affaires-cour-de-cassation-penal
     - slug: parcours-affaire-penale
       title: 'Le parcours d’une affaire pénale'
       pictogram: justice

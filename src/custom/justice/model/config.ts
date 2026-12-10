@@ -19,15 +19,17 @@ export interface ThematiqueSourceConf {
   }
 }
 
+// a first-level section holds `sections`, a second-level one holds `sources`
 export interface ThematiqueSectionConf {
   // anchor id, unique within the thématique
   slug: string
   title: string
   description?: string | null
-  sources: ThematiqueSourceConf[]
+  sources?: ThematiqueSourceConf[]
+  sections?: ThematiqueSectionConf[]
 }
 
-// either flat `sources` or titled `sections`, listed in a summary
+// either flat `sources` or two levels of `sections`, listed in a side menu
 export interface ThematiqueConf {
   slug: string
   title: string

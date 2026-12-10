@@ -19,7 +19,7 @@ import { Tab } from '@/utils/tabs'
 const props = defineProps<{
   title?: string
   // 2 when the card sits directly under a page title
-  level?: 2 | 3
+  level?: 2 | 3 | 4
   // id of the sources accordion, which is left out without it
   sourceId?: string
   source?: string

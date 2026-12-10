@@ -1,10 +1,10 @@
 <script lang="ts" setup>
-import { DsfrSummary } from '@gouvminint/vue-dsfr'
 import { computed } from 'vue'
 import { onBeforeRouteUpdate, useRoute } from 'vue-router'
 
 import JusticeSection from '@/custom/justice/components/JusticeSection.vue'
 import SourceGrid from '@/custom/justice/components/SourceGrid.vue'
+import ThematiqueSideMenu from '@/custom/justice/components/ThematiqueSideMenu.vue'
 import { findThematique } from '@/custom/justice/model/config'
 import { useCanonicalUrl, useMeta } from '@/utils/seo'
 
@@ -20,15 +20,9 @@ onBeforeRouteUpdate((to) => {
   }
 })
 
-const summaryAnchors = computed(() =>
-  (thematique.value.sections ?? []).map((section) => ({
-    link: `#section-${section.slug}`,
-    name: section.title
-  }))
-)
-
 const links = computed(() => [
   { to: '/', text: 'Accueil' },
+  { text: 'Explorer les chiffres de la justice' },
   { text: thematique.value.title }
 ])
 
@@ -44,39 +38,60 @@ useMeta({
     <DsfrBreadcrumb class="fr-mb-1v" :links="links" />
   </div>
   <div class="fr-container fr-pb-6w">
+    <!-- sectioned thématiques: side menu on the left, sections and their sub-sections on the right -->
+    <div
+      v-if="thematique.sections?.length"
+      :key="thematique.slug"
+      class="fr-grid-row fr-grid-row--gutters"
+    >
+      <div class="fr-col-12 fr-col-md-3">
+        <ThematiqueSideMenu :sections="thematique.sections" />
+      </div>
+      <div class="fr-col-12 fr-col-md-9">
+        <JusticeSection
+          :level="1"
+          :title="thematique.title"
+          :description="thematique.description"
+        >
+          <JusticeSection
+            v-for="section in thematique.sections"
+            :id="`section-${section.slug}`"
+            :key="section.slug"
+            class="fr-mb-6w"
+            :title="section.title"
+            :description="section.description"
+          >
+            <JusticeSection
+              v-for="sub in section.sections ?? []"
+              :id="`section-${sub.slug}`"
+              :key="sub.slug"
+              class="fr-mb-4w"
+              :level="3"
+              :title="sub.title"
+              :description="sub.description"
+            >
+              <SourceGrid
+                :sources="sub.sources ?? []"
+                :level="4"
+                :id-prefix="`sources-${thematique.slug}-${sub.slug}`"
+              />
+            </JusticeSection>
+          </JusticeSection>
+        </JusticeSection>
+      </div>
+    </div>
     <JusticeSection
+      v-else
       :key="thematique.slug"
       :level="1"
       :title="thematique.title"
       :description="thematique.description"
     >
       <SourceGrid
-        v-if="thematique.sources?.length"
-        :sources="thematique.sources"
+        :sources="thematique.sources ?? []"
         :level="2"
         :id-prefix="`sources-${thematique.slug}`"
       />
-      <template v-if="thematique.sections?.length">
-        <DsfrSummary
-          class="fr-mb-6w"
-          title="Sommaire"
-          :anchors="summaryAnchors"
-        />
-        <JusticeSection
-          v-for="section in thematique.sections"
-          :id="`section-${section.slug}`"
-          :key="section.slug"
-          class="fr-mb-6w"
-          :title="section.title"
-          :description="section.description"
-        >
-          <SourceGrid
-            :sources="section.sources"
-            :level="3"
-            :id-prefix="`sources-${thematique.slug}-${section.slug}`"
-          />
-        </JusticeSection>
-      </template>
     </JusticeSection>
   </div>
 </template>

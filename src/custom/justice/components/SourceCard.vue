@@ -7,7 +7,7 @@ import { vizComponents } from '@/custom/justice/viz'
 // a config source as a card, with its chart from the registry
 defineProps<{
   source: ThematiqueSourceConf
-  level: 2 | 3
+  level: 2 | 3 | 4
   sourceId: string
 }>()
 

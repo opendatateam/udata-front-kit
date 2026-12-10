@@ -10,7 +10,7 @@ withDefaults(
     year?: number
     explanation?: string
     // heading level of the label
-    level?: 2 | 3
+    level?: 2 | 3 | 4
     // sources accordion, left out without sourceId
     sourceId?: string
     datasetId?: string
