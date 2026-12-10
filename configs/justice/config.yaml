@@ -259,7 +259,7 @@ justice:
                 - slug: delais-civile-premiere-instance
                   title: 'Première instance civile'
                   sources:
-                    - title: 'Délai moyen en mois de procédure des affaires civiles par année aux tribunaux judiciaires et de proximité'
+                    - title: 'Délai moyen de procédure des affaires civiles aux tribunaux judiciaires et de proximité'
                       dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
                       resource: 2cb8c1e5-fbf4-4c65-acb9-8e9862cf00a1
                       viz: delais-tribunaux-judiciaires
@@ -270,7 +270,7 @@ justice:
                 - slug: delais-civile-appel
                   title: 'Cours d’appel'
                   sources:
-                    - title: "Délai moyen en mois de procédure des affaires civiles par année aux cours d'appel"
+                    - title: 'Délai moyen de procédure des affaires civiles en appel'
                       dataset: activite-civile-des-cours-dappel
                       resource: 7efd04d1-ddd8-459a-a614-c39d44a6c400
                       viz: delais-cours-d-appel
@@ -282,7 +282,7 @@ justice:
               title: 'Des affaires prud’hommales'
               menu_title: 'Prud’hommale'
               sources:
-                - title: "Délai moyen en mois de procédure des affaires par année aux conseils de prud'hommes"
+                - title: 'Délai moyen de procédure des affaires prud’hommales'
                   dataset: activite-des-conseils-de-prudhommes
                   resource: 42411a41-a200-491f-88eb-4109791685ee
                   viz: delais-conseils-de-prudhommes
@@ -294,13 +294,13 @@ justice:
               title: 'Des affaires pénales'
               menu_title: 'Pénale'
               sources:
-                - title: 'Délai moyen de jugement au tribunal correctionnel par mode de décision et par année'
+                - title: 'Délai moyen de jugement au tribunal correctionnel par mode de décision'
                   dataset: activite-des-tribunaux-correctionnels
                   resource: 29705316-7f12-436a-a5b6-7985dffb5052
                   viz: delais-tribunaux-correctionnels
                   figure:
                     column: delai_total
-                    label: 'Délai moyen de procédure des affaires pénales'
+                    label: 'Délai moyen de jugement au tribunal correctionnel'
                     explanation: 'Durée moyenne entre l’arrivée de l’affaire au parquet et la décision du tribunal correctionnel, tous modes de décision confondus.'
             - slug: delais-administrative
               title: 'Des affaires administratives'
