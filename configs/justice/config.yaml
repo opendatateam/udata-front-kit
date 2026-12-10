@@ -256,8 +256,8 @@ justice:
               menu_title: 'Civile'
               # third level: on the page only, not in the side menu
               sections:
-                - slug: delais-civile-premiere-instance
-                  title: 'Première instance civile'
+                - slug: delais-civile-premiere-juridiction
+                  title: 'Première juridiction civile'
                   sources:
                     - title: 'Délai moyen de procédure des affaires civiles aux tribunaux judiciaires et de proximité'
                       dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
