@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import JusticeSection from '@/custom/justice/components/JusticeSection.vue'
 import { justiceConf } from '@/custom/justice/model/config'
 import { useWebsiteConfig } from '@/utils/config'
 
@@ -8,8 +7,10 @@ const { rf_title } = useWebsiteConfig()
 </script>
 
 <template>
-  <JusticeSection title="Une plateforme portée par">
-    <ul class="logos fr-raw-list" role="list">
+  <!-- a lighter credits band: centered, smaller title than the content sections -->
+  <section>
+    <h2 class="fr-h4 fr-mb-4w text-center">Une plateforme portée par</h2>
+    <ul class="carried-by-logos fr-raw-list" role="list">
       <li v-for="institution in justiceConf.carried_by" :key="institution.name">
         <a
           :href="institution.url"
@@ -23,34 +24,35 @@ const { rf_title } = useWebsiteConfig()
             :alt="institution.name"
           />
           <!-- eslint-disable-next-line vue/no-v-html -->
-          <p v-else class="fr-logo" v-html="rf_title" />
+          <p v-else class="fr-logo fr-mb-0" v-html="rf_title" />
         </a>
       </li>
     </ul>
-  </JusticeSection>
+  </section>
 </template>
 
 <style scoped>
-.logos {
+.carried-by-logos {
   display: flex;
   flex-flow: row wrap;
-  gap: 2.5rem;
-  align-items: center;
+  gap: 2.5rem 5rem;
+  align-items: flex-end;
+  justify-content: center;
 }
 
 /* logos, not text links: no DSFR underline nor new-window icon (the title says it) */
-.logos a {
+.carried-by-logos a {
   display: block;
   background-image: none;
 }
 
-.logos a::after {
+.carried-by-logos a::after {
   content: none;
 }
 
-.logos img {
+.carried-by-logos img {
   display: block;
   max-block-size: 80px;
-  max-inline-size: 320px;
+  max-inline-size: 240px;
 }
 </style>
