@@ -13,16 +13,10 @@ export const routes: RouteRecordRaw[] = [
     component: async () => await import('./views/HomeView.vue')
   },
   {
-    path: '/thematiques',
-    name: 'thematiques',
-    meta: {
-      title: 'Thématiques'
-    },
-    component: async () => await import('./views/ThematiquesView.vue')
-  },
-  {
     path: '/thematiques/:slug',
     name: 'thematique',
+    // highlights the "Explorer les chiffres de la justice" menu entry
+    meta: { activeMenuLink: '/thematiques' },
     component: async () => await import('./views/ThematiqueView.vue'),
     beforeEnter: (to) => {
       if (!findThematique(to.params.slug as string)) {
@@ -33,4 +27,16 @@ export const routes: RouteRecordRaw[] = [
   useGlobalSearchPageRoutes({
     pageKey: 'datasets'
   })
+]
+
+// extra design system pages, under /_design
+export const designRoutes: RouteRecordRaw[] = [
+  {
+    path: 'visualisations',
+    name: 'design_visualisations',
+    meta: {
+      title: 'Visualisations'
+    },
+    component: async () => await import('./views/DesignVisualisationsView.vue')
+  }
 ]

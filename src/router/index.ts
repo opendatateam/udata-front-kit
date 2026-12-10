@@ -125,15 +125,21 @@ if (config.website.sitemap != null) {
   })
 }
 
-// custom routes from site-specific routes definition
-async function loadRoutes(): Promise<RouteRecordRaw[]> {
+// custom routes from site-specific routes definition, and optional extra design system pages
+async function loadRoutes(): Promise<{
+  routes: RouteRecordRaw[]
+  designRoutes: RouteRecordRaw[]
+}> {
   const importedModule = await import(
     `../custom/${import.meta.env.VITE_SITE_ID}/routes.ts`
   ).catch(() => {
     console.info('No custom routes for this site')
     return { routes: [] }
   })
-  return importedModule.routes
+  return {
+    routes: importedModule.routes,
+    designRoutes: importedModule.designRoutes ?? []
+  }
 }
 
 const siteRoutesPromise = loadRoutes()
@@ -142,10 +148,12 @@ const routesMap = new Map()
 defaultRoutes.forEach((route) => {
   routesMap.set(route.path, route)
 })
-const routerPromise = siteRoutesPromise.then((siteRoutes) => {
-  siteRoutes.forEach((route) => {
+const routerPromise = siteRoutesPromise.then((site) => {
+  site.routes.forEach((route) => {
     routesMap.set(route.path, route)
   })
+  // site design pages, listed in the design system side menu with the default ones
+  routesMap.get('/_design')?.children?.push(...site.designRoutes)
   const routes = Array.from(routesMap.values())
   routes.push(...pages)
   // catch all 404 (keep at the end of the list)
@@ -163,7 +171,7 @@ const routerPromise = siteRoutesPromise.then((siteRoutes) => {
       }
       if (to.hash !== '') {
         // Only scroll if the element is already in the DOM. If it isn't (async content),
-        // useHashScroll in the target component can take over if wired.
+        // the target component has to scroll to the hash itself once rendered.
         if (document.querySelector(to.hash)) {
           return { el: to.hash }
         }

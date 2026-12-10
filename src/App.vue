@@ -122,7 +122,7 @@ onMounted(() => {
 })
 
 const { footer, rf_title, title } = useWebsiteConfig()
-const { logo, phrase, external_links, mandatory_links } = footer
+const { logo, phrase, external_links, mandatory_links, link_lists } = footer
 
 const skipLinksComp =
   useTemplateRef<InstanceType<typeof SkipLinks>>('skipLinksComp')
@@ -193,7 +193,31 @@ provide(AccessibilityPropertiesKey, setAccessibilityProperties)
     :ecosystem-links="external_links"
     :mandatory-links="mandatory_links"
     :home-title="`Retour à l'accueil du site - ${title}`"
-  />
+  >
+    <!-- only when set: any slot content, even empty, shows the top band -->
+    <template v-if="link_lists?.length" #footer-link-lists>
+      <div
+        v-for="list in link_lists"
+        :key="list.title"
+        class="fr-col-12 fr-col-sm-3 fr-col-md-2"
+      >
+        <h3 class="fr-footer__top-cat">{{ list.title }}</h3>
+        <ul class="fr-footer__top-list">
+          <li v-for="link in list.links" :key="link.href">
+            <a
+              class="fr-footer__top-link"
+              :href="link.href"
+              :title="link.title"
+              target="_blank"
+              rel="noopener"
+            >
+              {{ link.label }}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </template>
+  </DsfrFooter>
   <SurveyModal />
 </template>
 

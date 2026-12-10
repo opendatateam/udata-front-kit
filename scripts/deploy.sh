@@ -6,7 +6,7 @@ set -eu
 
 # Discover valid sites from configs directory
 VALID_SITES=$(find configs -maxdepth 1 -mindepth 1 -type d -exec basename {} \; | sort | tr '\n' ' ')
-VALID_ENVS="demo preprod prod"
+DEPLOY_ENVS="demo preprod prod"
 
 # Workflow that tags the deploy branch, builds the image and creates the release
 DEPLOY_WORKFLOW="deploy-site.yml"
@@ -42,10 +42,10 @@ Commands:
 
 Arguments (prepare):
   site       Site name (${VALID_SITES})
-  env        Environment (${VALID_ENVS})
+  env        Environment (${DEPLOY_ENVS})
 
 Arguments (deploy):
-  pr         PR number or URL
+  pr         PR number or URL, targeting {site}-{env}
 
 Options:
   --source <branch>   Source branch (required for prod, defaults to main for demo/preprod)
@@ -77,8 +77,8 @@ validate_site() {
 
 validate_env() {
   local env=$1
-  if [[ ! " $VALID_ENVS " =~ " $env " ]]; then
-    error "Invalid environment '$env'. Must be: $VALID_ENVS"
+  if [[ ! " $DEPLOY_ENVS " =~ " $env " ]]; then
+    error "Invalid environment '$env'. Must be: $DEPLOY_ENVS"
   fi
 }
 
@@ -144,6 +144,16 @@ cmd_prepare() {
     error "Branch 'origin/$target_branch' does not exist. Maybe this site deploys from main?"
   fi
 
+  if ! remote_branch_exists "$source_branch"; then
+    error "Branch 'origin/$source_branch' does not exist."
+  fi
+
+  # FIXME: remove once every {site}-{env} branch is deployed from main with env/ configs
+  # an unmigrated source has no env/ configs: the configs/ reset below would copy its env values to the target
+  if ! git cat-file -e "origin/$source_branch:scripts/site-config.ts" 2>/dev/null; then
+    error "'origin/$source_branch' does not support configs/<site>/env/ yet: deploy it from main first (e.g. $0 prepare $site <demo|preprod>)"
+  fi
+
   # Check if we're in the middle of a merge
   if [[ -f .git/MERGE_HEAD ]]; then
     error "Merge is not complete. Finish or abort the merge first."
@@ -206,6 +216,22 @@ Please resolve conflicts manually:
 
 Or abort: git merge --abort"
     fi
+  fi
+
+  # configs/ must match the source after merge: git keeps env-only edits when the source didn't touch those lines
+  if ! git diff --quiet "origin/$source_branch" -- configs/; then
+    warn "configs/ differs from $source_branch after merge (drift, or a hotfix $source_branch doesn't have yet):"
+    git --no-pager diff --stat "origin/$source_branch" -- configs/
+    read -p "Reset configs/ to $source_branch and continue? [Y/n] " -n 1 -r
+    echo
+    if [[ $REPLY =~ ^[Nn]$ ]]; then
+      error "Aborted: update $source_branch from main, then re-run prepare"
+    fi
+    # restore (unlike checkout) also removes files missing from the source
+    git restore --source="origin/$source_branch" --staged --worktree -- configs/
+    # no hooks: prettier could rewrite the files and break the exact copy
+    git commit --no-verify -m "chore(config): reset configs/ to $source_branch"
+    info "configs/ reset to $source_branch"
   fi
 
   # Confirm before pushing to remote
@@ -287,12 +313,12 @@ cmd_deploy() {
     fi
   fi
 
-  local merge_branch=$(echo "$pr_json" | jq -r '.headRefName')
+  local head_branch=$(echo "$pr_json" | jq -r '.headRefName')
   local target_branch=$(echo "$pr_json" | jq -r '.baseRefName')
 
-  # Parse site and env from branch name ({site}-{env}-merge)
-  if [[ ! "$merge_branch" =~ ^(.+)-([^-]+)-merge$ ]]; then
-    error "Cannot parse site/env from branch name: $merge_branch"
+  # Parse site and env from target branch ({site}-{env})
+  if [[ ! "$target_branch" =~ ^(.+)-([^-]+)$ ]]; then
+    error "Cannot parse site/env from target branch: $target_branch"
   fi
   local site="${BASH_REMATCH[1]}"
   local env="${BASH_REMATCH[2]}"
@@ -301,10 +327,15 @@ cmd_deploy() {
   validate_site "$site"
   validate_env "$env"
 
-  info "Deploying: $merge_branch → $target_branch"
+  # Head branch is deleted after merge: refuse long-lived branches
+  if [[ "$head_branch" == "main" || "$head_branch" =~ -(${DEPLOY_ENVS// /|})$ ]]; then
+    error "PR head '$head_branch' is a long-lived branch and would be deleted after merge. Use a temporary branch (e.g. via '$0 prepare')."
+  fi
+
+  info "Deploying: $head_branch → $target_branch"
   info "Site: $site, Env: $env"
 
-  # Merge PR and delete merge branches locally and remotely
+  # Merge PR and delete head branch locally and remotely
   local commit_msg="${pr_title} #${pr_number}"
   info "Merging PR #$pr_number with message: $commit_msg"
   local admin_flag=""

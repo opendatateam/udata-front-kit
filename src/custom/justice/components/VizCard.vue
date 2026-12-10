@@ -5,8 +5,12 @@ import {
   type DatasetV2WithFullObject
 } from '@datagouv/components-next'
 import type { TitleTag } from '@gouvminint/vue-dsfr'
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, provide, ref } from 'vue'
 
+import {
+  CARD_TITLE_YEAR,
+  fillTitleYear
+} from '@/custom/justice/utils/cardTitle'
 import { loadDataset } from '@/custom/justice/utils/dataset'
 import { useDatasetStore } from '@/store/DatasetStore'
 import { fromMarkdown } from '@/utils'
@@ -15,19 +19,33 @@ import { Tab } from '@/utils/tabs'
 const props = defineProps<{
   title?: string
   // 2 when the card sits directly under a page title
-  level?: 2 | 3
-  sourceId: string
+  level?: 2 | 3 | 4
+  // id of the sources accordion, which is left out without it
+  sourceId?: string
   source?: string
   datasetId?: string
   resourceId?: string
+  // reading notes, in markdown
+  notes?: string
 }>()
 
 const dataset = ref<DatasetV2WithFullObject | null>(null)
 const resourceDescription = ref<string | null>(null)
 const titleLevel = computed(() => props.level ?? 3)
 
+// year sent by the chart, for a title with `{annee}`
+const titleYear = ref<number>()
+provide(CARD_TITLE_YEAR, (year) => (titleYear.value = year))
+const displayedTitle = computed(() =>
+  props.title ? fillTitleYear(props.title, titleYear.value) : undefined
+)
+
 const descriptionHtml = computed(
   () => fromMarkdown(resourceDescription.value).html
+)
+
+const notesHtml = computed(() =>
+  props.notes ? fromMarkdown(props.notes).html : null
 )
 
 const datasetUrl = computed(() =>
@@ -70,10 +88,23 @@ onMounted(async () => {
 <template>
   <article class="panel fr-p-3w">
     <component :is="`h${titleLevel}`" v-if="title" class="viz-title">
-      {{ title }}
+      {{ displayedTitle }}
     </component>
     <slot />
-    <div class="sources fr-pt-2w">
+    <div v-if="sourceId" class="sources fr-pt-2w">
+      <DsfrAccordion
+        v-if="notesHtml"
+        :id="`${sourceId}-notes`"
+        title="Notes de lecture"
+        :title-tag="`h${titleLevel + 1}` as TitleTag"
+      >
+        <!-- dev notes for now, until the reading notes are written -->
+        <p class="fr-badge fr-badge--sm fr-badge--warning fr-mb-2w">
+          Notes de développement
+        </p>
+        <!-- eslint-disable-next-line vue/no-v-html -->
+        <div v-html="notesHtml" />
+      </DsfrAccordion>
       <DsfrAccordion
         :id="sourceId"
         title="Sources et description"

@@ -8,6 +8,7 @@ import {
   ORANGE,
   PURPLE,
   RED,
+  useChartHeight,
   type ChartSeries
 } from '@/custom/justice/utils/chartTheme'
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
@@ -23,13 +24,6 @@ const props = defineProps<{
   resourceId: string
 }>()
 
-// FIXME: the source spells it "Réirérants"; both spellings map to the corrected label
-const STATUS_LABELS: Record<string, string> = {
-  'Récidivistes légaux': 'Récidivistes légaux',
-  Réirérants: 'Réitérants',
-  Réitérants: 'Réitérants'
-}
-
 const SERIES = [
   { status: 'Récidivistes légaux', nature: 'Crimes', color: BLUE },
   { status: 'Récidivistes légaux', nature: 'Délits', color: PURPLE },
@@ -41,15 +35,12 @@ const rows = ref<TabularRow[]>([])
 
 const years = computed(() => yearsOf(rows.value, 'annee'))
 
-// rate per "status|nature" then per year; unknown statuses are skipped
+// rate per "status|nature" then per year
 const rates = computed(() =>
   valuesByKeyAndYear(rows.value, {
     year: 'annee',
     value: 'pourcentage_personnes',
-    key: (row) => {
-      const status = STATUS_LABELS[normalizeLabel(String(row.statut_recidive))]
-      return status ? `${status}|${row.nature_infraction}` : undefined
-    }
+    key: (row) => `${row.statut_recidive}|${row.nature_infraction}`
   })
 )
 
@@ -69,6 +60,8 @@ const series = computed<ChartSeries[]>(() =>
 const { loading, error } = useSectionLoader(async () => {
   rows.value = await fetchResourceRows(props.resourceId)
 })
+
+const chartHeight = useChartHeight()
 </script>
 
 <template>
@@ -80,7 +73,7 @@ const { loading, error } = useSectionLoader(async () => {
       :x-every="5"
       y-title="Part des personnes condamnées"
       :accessible-label="`Courbes des taux de récidivistes légaux et de réitérants, pour les crimes et les délits, de ${years[0]} à ${years[years.length - 1]}`"
-      :height="420"
+      :height="chartHeight"
     />
   </ChartState>
 </template>

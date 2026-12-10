@@ -6,6 +6,7 @@ import {
   compactFormat,
   decimalFormat,
   FONT,
+  formatMonths,
   integerFormat,
   type ChartSeries
 } from '@/custom/justice/utils/chartTheme'
@@ -43,7 +44,7 @@ const canvas = ref<HTMLCanvasElement | null>(null)
 let chart: Chart | null = null
 
 function formatValue(value: number, format: ValueFormat): string {
-  if (format === 'month') return `${decimalFormat.format(value)} mois`
+  if (format === 'month') return formatMonths(value)
   if (format === 'percent') return `${decimalFormat.format(value)} %`
   return integerFormat.format(value)
 }

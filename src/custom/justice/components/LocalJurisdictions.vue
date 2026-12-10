@@ -1,67 +1,23 @@
 <script lang="ts" setup>
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 
 import JurisdictionMap, {
   type JurisdictionLayer
 } from '@/custom/justice/components/JurisdictionMap.vue'
 import JusticeSection from '@/custom/justice/components/JusticeSection.vue'
 import VizCard from '@/custom/justice/components/VizCard.vue'
-import { SAMPLE_DATASET_ID } from '@/custom/justice/utils/dataset'
-import {
-  fetchResourceGeoJson,
-  type MapFeature
-} from '@/custom/justice/utils/geojson'
+import { COURTS, fetchCourtLayers } from '@/custom/justice/utils/courts'
 import { useSectionLoader } from '@/custom/justice/utils/sectionLoader'
 
-const COURTS = [
-  {
-    id: 'tj',
-    label: 'Tribunaux judiciaires',
-    resource: 'e9fd69b3-f5d7-4c27-89bf-97989b201683'
-  },
-  {
-    id: 'tp',
-    label: 'Tribunaux de proximité',
-    resource: '4314cf11-4385-45b9-95bc-962f94950525'
-  },
-  {
-    id: 'cph',
-    label: 'Conseils de prud’hommes',
-    resource: 'eacc14d4-9845-41fe-9644-dedb5d171555'
-  },
-  {
-    id: 'ca',
-    label: 'Cours d’appel',
-    resource: 'db341dde-27b2-4d08-af1f-f3a960fcfaa9'
-  }
-] as const
+const DATASET_ID =
+  'liste-des-juridictions-competentes-pour-les-communes-de-france'
+const RESOURCE_ID = '56423a8b-be50-4e96-acf1-23283e44bf85'
 
 const layers = ref<JurisdictionLayer[]>([])
 const selectedCourt = ref<string>(COURTS[0].id)
-const selectedResource = computed(
-  () =>
-    (COURTS.find((court) => court.id === selectedCourt.value) ?? COURTS[0])
-      .resource
-)
-
-function asCourts(features: MapFeature[]): MapFeature[] {
-  return features.map((feature, index) => ({
-    type: 'Feature',
-    id: String(feature.properties.code ?? index),
-    properties: { nom: String(feature.properties.nom ?? '') },
-    geometry: feature.geometry
-  }))
-}
 
 const { loading, error } = useSectionLoader(async () => {
-  const collections = await Promise.all(
-    COURTS.map((court) => fetchResourceGeoJson(court.resource))
-  )
-  layers.value = COURTS.map((court, index) => ({
-    id: court.id,
-    label: court.label,
-    features: asCourts(collections[index] ?? [])
-  }))
+  layers.value = await fetchCourtLayers()
 })
 </script>
 
@@ -74,9 +30,10 @@ const { loading, error } = useSectionLoader(async () => {
     :loading="loading"
     :error="error"
   >
+    <!-- FIXME: rework those data, the map's contours come from the sample dataset 6ae223be71218d1466f1af54 (one resource per court type, utils/courts.ts) -->
     <VizCard
-      :dataset-id="SAMPLE_DATASET_ID"
-      :resource-id="selectedResource"
+      :dataset-id="DATASET_ID"
+      :resource-id="RESOURCE_ID"
       source-id="sources-juridictions"
       source="Le contour est le ressort de la juridiction, le territoire sur lequel elle est compétente. Le survol assombrit la zone et affiche son nom."
     >
