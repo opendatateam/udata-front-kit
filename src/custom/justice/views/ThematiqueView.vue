@@ -21,12 +21,6 @@ onBeforeRouteUpdate((to) => {
   }
 })
 
-const links = computed(() => [
-  { to: '/', text: 'Accueil' },
-  { text: 'Explorer les chiffres de la justice' },
-  { text: thematique.value.title }
-])
-
 useMeta({
   title: () => thematique.value.title,
   description: () => thematique.value.short_description,
@@ -35,10 +29,7 @@ useMeta({
 </script>
 
 <template>
-  <div class="fr-container">
-    <DsfrBreadcrumb class="fr-mb-1v" :links="links" />
-  </div>
-  <div class="fr-container fr-pb-6w">
+  <div class="fr-container fr-py-6w">
     <!-- sectioned thématiques: side menu on the left, sections and their sub-sections on the right -->
     <div
       v-if="thematique.sections?.length"
