@@ -19,7 +19,7 @@ export interface ThematiqueSourceConf {
   }
 }
 
-// a section holds either `sources` or its own `sections` (up to three levels, the side menu lists two)
+// a section holds either `sources` or its own `sections` (two levels, both listed in the side menu)
 export interface ThematiqueSectionConf {
   // anchor id, unique within the thématique
   slug: string

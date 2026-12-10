@@ -20,7 +20,7 @@ const props = defineProps<{
     figure: NonNullable<ThematiqueSourceConf['figure']>
     resource: string
   }
-  level: 2 | 3 | 4 | 5
+  level: 2 | 3 | 4
   sourceId: string
 }>()
 

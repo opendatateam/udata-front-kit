@@ -246,7 +246,7 @@ justice:
         Le délai de traitement d’une affaire judiciaire correspond au temps écoulé entre le début de la procédure et la décision rendue par une juridiction. Il constitue un indicateur important du fonctionnement de la justice et de sa capacité à répondre aux demandes des justiciables dans un délai raisonnable.
 
         Ces délais varient selon la nature de l’affaire, sa complexité, les étapes de la procédure et la juridiction compétente. Ils évoluent aussi avec le volume d’affaires à traiter et les moyens des juridictions.
-      # sections up to three levels, the side menu lists two; sources in the last level
+      # two levels of sections, listed in the side menu; sources in the second level
       sections:
         - slug: delais
           title: 'Les délais de la justice'
@@ -254,28 +254,23 @@ justice:
             - slug: delais-civile
               title: 'Des affaires civiles'
               menu_title: 'Civile'
-              # third level: on the page only, not in the side menu
-              sections:
-                - slug: delais-civile-premiere-juridiction
-                  sources:
-                    - title: 'Délai moyen de procédure des affaires civiles aux tribunaux judiciaires et de proximité'
-                      dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
-                      resource: 2cb8c1e5-fbf4-4c65-acb9-8e9862cf00a1
-                      viz: delais-tribunaux-judiciaires
-                      figure:
-                        column: delai_total
-                        label: 'Délai moyen de procédure des affaires civiles en première instance'
-                        explanation: 'Durée moyenne, au fond et en référé, des affaires civiles terminées aux tribunaux judiciaires et de proximité.'
-                - slug: delais-civile-appel
-                  sources:
-                    - title: 'Délai moyen de procédure des affaires civiles en appel'
-                      dataset: activite-civile-des-cours-dappel
-                      resource: 7efd04d1-ddd8-459a-a614-c39d44a6c400
-                      viz: delais-cours-d-appel
-                      figure:
-                        column: delai_total
-                        label: 'Délai moyen de procédure des affaires civiles en appel'
-                        explanation: 'Durée moyenne, toutes procédures confondues, des affaires civiles terminées aux cours d’appel.'
+              sources:
+                - title: 'Délai moyen de procédure des affaires civiles aux tribunaux judiciaires et de proximité'
+                  dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
+                  resource: 2cb8c1e5-fbf4-4c65-acb9-8e9862cf00a1
+                  viz: delais-tribunaux-judiciaires
+                  figure:
+                    column: delai_total
+                    label: 'Délai moyen de procédure des affaires civiles en première instance'
+                    explanation: 'Durée moyenne, au fond et en référé, des affaires civiles terminées aux tribunaux judiciaires et de proximité.'
+                - title: 'Délai moyen de procédure des affaires civiles en appel'
+                  dataset: activite-civile-des-cours-dappel
+                  resource: 7efd04d1-ddd8-459a-a614-c39d44a6c400
+                  viz: delais-cours-d-appel
+                  figure:
+                    column: delai_total
+                    label: 'Délai moyen de procédure des affaires civiles en appel'
+                    explanation: 'Durée moyenne, toutes procédures confondues, des affaires civiles terminées aux cours d’appel.'
             - slug: delais-prudhomale
               title: 'Des affaires prud’homales'
               menu_title: 'Prud’homale'
