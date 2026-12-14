@@ -309,12 +309,20 @@ solidarites:
   webinaires:
     webinaires:
       # Le 1er webinaire sera affiché sur la page d'accueil
+      - title: '2eme Rendez-vous des Données de Solidarités : le portail Géofragilité'
+        date: 17 décembre 2026, de 9h à 10h
+        description: |
+          Le 17 décembre 2026, participez au deuxième Rendez-vous des Données de
+          Solidarités pour découvrir le portail Géofragilité.
+        href: https://www.eventbrite.fr/e/billets-les-rendez-vous-des-donnees-des-solidarites-1998754332012
+        href_title: Lien d'inscription
+        img: /static/solidarites/assets/webinaires/webinaires-decembre_geofragilite.png
       - title: '1er Rendez-vous des Données de Solidarités : les indicateurs sociaux départementaux'
         date: 19 novembre 2026, de 9h à 10 h
         description: |
           Le 19 novembre 2026, participez au premier Rendez-vous des Données de
           Solidarités pour découvrir les indicateurs sociaux départementaux (ISD), les
           nouveaux jeux de données et l’outil de datavisualisation VILAS de la DREES.
-        href: https://www.eventbrite.fr/e/billets-les-rendez-vous-des-donnees-des-solidarites-1998754332012
-        href_title: Lien d'inscription
+        href: https://fichiers.numerique.gouv.fr/explorer/items/files/06ee876a-16ab-485b-8973-344f46e17a59
+        href_title: Revisionnez le webinaire
         img: /static/solidarites/assets/webinaires/nos-webinaires.png
