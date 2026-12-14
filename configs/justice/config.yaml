@@ -474,16 +474,16 @@ justice:
 
         Population carcérale, capacités d’accueil et conditions de détention permettent de comprendre le fonctionnement des prisons et les enjeux auxquels elles font face.
       sources:
-        - title: "Nombre de personnes écrouées par situation d'écrou par année"
+        - title: 'Évolution du nombre de personnes écrouées selon leur situation'
           dataset: statistiques-de-ladministration-penitentiaire-milieu-ferme
           resource: 55da78b1-2f3c-4332-8712-9087743361ac
           viz: personnes-ecrouees-par-situation
-        - title: "Indicateurs annuels de l'administration pénitentiaire : milieu fermé"
+        - title: 'Évolution du nombre de places opérationnelles et de la densité carcérale'
           dataset: statistiques-de-ladministration-penitentiaire-milieu-ferme
           resource: 7995b1d1-09d1-444b-a79d-667e4ab1fd2e
           viz: indicateurs-penitentiaires
         # not in the Grist export: second viz on the same resource
-        - title: 'Établissements pénitentiaires'
+        - title: 'Nombre d’établissements pénitentiaires'
           dataset: statistiques-de-ladministration-penitentiaire-milieu-ferme
           resource: 7995b1d1-09d1-444b-a79d-667e4ab1fd2e
           viz: etablissements-penitentiaires
