@@ -374,7 +374,7 @@ justice:
 
         Toutes les affaires ne donnent pas lieu à un procès. Selon les faits et les éléments recueillis, l’affaire peut être classée sans suite, faire l’objet d’une mesure alternative aux poursuites ou être portée devant une juridiction.
       sources:
-        - title: 'Nombre de condamnations par nature de peine et par année'
+        - title: 'Évolution du nombre de condamnations par nature de peine'
           dataset: condamnations-selon-la-nature-de-la-peine-principale
           resource: 849da263-c504-4e68-aca0-5af5721af9aa
           viz: condamnations-par-nature-de-peine
