@@ -21,16 +21,6 @@ const userStore = useUserStore()
 const route = useRoute()
 const isNoticeClosed = ref(false)
 
-const skipLinks: SkipLinksProps['links'] = [
-  {
-    id: 'main-content',
-    text: 'Aller au contenu'
-  },
-  {
-    id: 'main-nav',
-    text: 'Aller au menu principal'
-  }
-]
 const liveInfos: Ref<InfoToAnnounce[] | undefined> = ref()
 
 const noticeContent = computed(() => {
@@ -43,6 +33,42 @@ const isLoggedIn = computed(() => userStore.$state.isLoggedIn)
 const hideHeaderSearch = computed(
   () => route.name === 'home' && !!config.website.header.search.hide_on_home
 )
+
+// on mobile, the header menu and search live in modals only opened by their header buttons
+// focus the button first so the modal returns focus to it when closing
+const openMobileModal = (buttonSelector: string) => (event: MouseEvent) => {
+  const button = document.querySelector<HTMLButtonElement>(buttonSelector)
+  if (button?.checkVisibility()) {
+    event.preventDefault()
+    button.focus()
+    button.click()
+  }
+}
+
+const skipLinks = computed<SkipLinksProps['links']>(() => [
+  {
+    id: 'main-content',
+    text: 'Aller au contenu'
+  },
+  {
+    id: 'main-nav',
+    text: 'Aller au menu principal',
+    onClick: openMobileModal('header #button-menu')
+  },
+  ...(config.website.header.search.display && !hideHeaderSearch.value
+    ? [
+        {
+          id: 'header-searchbar',
+          text: 'Aller à la recherche',
+          onClick: openMobileModal('header .fr-btn--search')
+        }
+      ]
+    : []),
+  {
+    id: 'footer',
+    text: 'Aller au pied de page'
+  }
+])
 
 const userName = computed(() => userStore.userName)
 const quickLinks = computed(() => {
@@ -96,7 +122,7 @@ onMounted(() => {
 })
 
 const { footer, rf_title, title } = useWebsiteConfig()
-const { logo, phrase, external_links, mandatory_links } = footer
+const { logo, phrase, external_links, mandatory_links, link_lists } = footer
 
 const skipLinksComp =
   useTemplateRef<InstanceType<typeof SkipLinks>>('skipLinksComp')
@@ -144,17 +170,17 @@ provide(AccessibilityPropertiesKey, setAccessibilityProperties)
     v-if="!route.meta.fullscreen"
     :user-name="userName"
     :quick-links="quickLinks"
-    :custom-search="true"
     :hide-search="hideHeaderSearch"
   />
 
-  <main id="main-content" :class="siteID" role="main">
+  <main id="main-content" :class="siteID" role="main" tabindex="-1">
     <RouterView />
   </main>
 
   <DsfrFooter
     v-if="!route.meta.fullscreen"
     :class="[siteID, 'fr-mt-16w']"
+    tabindex="-1"
     :logo-text="rf_title"
     :operator-img-src="logo?.src"
     :operator-img-style="{
@@ -167,13 +193,37 @@ provide(AccessibilityPropertiesKey, setAccessibilityProperties)
     :ecosystem-links="external_links"
     :mandatory-links="mandatory_links"
     :home-title="`Retour à l'accueil du site - ${title}`"
-  />
+  >
+    <!-- only when set: any slot content, even empty, shows the top band -->
+    <template v-if="link_lists?.length" #footer-link-lists>
+      <div
+        v-for="list in link_lists"
+        :key="list.title"
+        class="fr-col-12 fr-col-sm-3 fr-col-md-2"
+      >
+        <h3 class="fr-footer__top-cat">{{ list.title }}</h3>
+        <ul class="fr-footer__top-list">
+          <li v-for="link in list.links" :key="link.href">
+            <a
+              class="fr-footer__top-link"
+              :href="link.href"
+              :title="link.title"
+              target="_blank"
+              rel="noopener"
+            >
+              {{ link.label }}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </template>
+  </DsfrFooter>
   <SurveyModal />
 </template>
 
 <!-- global styles -->
 <style>
-.es__tiles__list {
+.tiles-list {
   list-style-type: none;
 }
 .justify-end {

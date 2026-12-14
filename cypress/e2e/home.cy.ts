@@ -1,12 +1,6 @@
 describe('Home Page', () => {
   beforeEach(() => {
-    // Visit the home page before each test
-    cy.mockMatomo()
-    cy.mockStaticDatagouv()
-    // some site home pages use Grist (eg culture), loosely mock records fetching
-    cy.mockGristRecords('*')
-    // some site home pages fetch topics (eg ecospheres)
-    cy.mockDatagouvObjectList('topics', [])
+    cy.mockHomePage()
     cy.visit('/')
   })
 
@@ -31,9 +25,9 @@ describe('Home Page', () => {
   it('should display search bar if configured', () => {
     // This test will check if search bar exists, but won't fail if it's disabled in config
     cy.get('body').then(($body) => {
-      if ($body.find('input#header-select-search').length > 0) {
-        cy.get('input#header-select-search').should('be.visible')
-        cy.get('input#header-select-search').should('exist')
+      if ($body.find('input#header-searchbar').length > 0) {
+        cy.get('input#header-searchbar').should('be.visible')
+        cy.get('input#header-searchbar').should('exist')
       } else {
         // Log that search bar is not configured/displayed
         cy.log('Search bar is not configured or not displayed')
@@ -43,7 +37,7 @@ describe('Home Page', () => {
 
   it('should be responsive', () => {
     // Test mobile viewport
-    cy.viewport(375, 667)
+    cy.viewport('iphone-se2')
     cy.get('header[role="banner"]').should('be.visible')
     cy.get('h1').should('be.visible')
 

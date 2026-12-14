@@ -1,11 +1,6 @@
 <script setup lang="ts">
 import VIconDsfr from '@/components/VIconDsfr.vue'
-import { trackSearchValidated } from '@/utils/tracking'
-import { ref } from 'vue'
-
-import { useRouter } from 'vue-router'
-
-const router = useRouter()
+import { useSimpleSearch } from '@/utils/search'
 
 const props = defineProps({
   searchLabel: {
@@ -51,33 +46,11 @@ const selectedQuery = defineModel({
   default: ''
 })
 
-const emits = defineEmits(['doSearch'])
-
-const query = ref('')
-
-const buildSearchQueryParams = (q: string) => {
-  return { ...props.searchEndpointParams, q }
-}
-
-const doSimpleSearch = (event: string) => {
-  // DsfrSearchBar's native form submit on Enter fires @search a second time, asynchronously
-  // and after our own reset below — reading the already-emptied value. A real search is
-  // never empty, so just ignore it rather than race that delayed, duplicate event.
-  if (!event) return
-
-  if (!props.isFilter) {
-    trackSearchValidated(event, props.trackingSource)
-  }
-  router
-    .push({
-      path: props.searchEndpoint || router.resolve({ name: 'datasets' }).href,
-      query: buildSearchQueryParams(event)
-    })
-    .then(() => {
-      query.value = ''
-    })
-  emits('doSearch')
-}
+const { query, doSearch, preventEnterSubmit } = useSimpleSearch({
+  trackingSource: () => props.trackingSource,
+  endpoint: () => props.searchEndpoint,
+  endpointParams: () => props.searchEndpointParams
+})
 </script>
 
 <template>
@@ -104,7 +77,8 @@ const doSimpleSearch = (event: string) => {
     v-model="query"
     :label="searchLabel"
     :placeholder="placeholder"
-    @search="doSimpleSearch"
+    @keydown.enter="preventEnterSubmit"
+    @search="doSearch"
   />
 </template>
 

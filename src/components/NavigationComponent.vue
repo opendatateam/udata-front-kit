@@ -8,13 +8,6 @@ import type { MenuConfig } from '@/model/config'
 
 const route = useRoute()
 
-const props = defineProps({
-  onClick: {
-    type: Function as PropType<(id: string) => void>,
-    default: () => {}
-  }
-})
-
 const isActive = (link: string) => {
   // explicit override for routes that don't share a path prefix with their nav
   // menu entry at all (e.g. /organizations/:oid highlighting "Contributeurs" at /contributors)
@@ -27,37 +20,73 @@ const isActive = (link: string) => {
   })
 }
 
+// extra keys (aria-current, target, rel) fall through to the rendered link
 const navItems = computed(() => {
   const menuConfig: MenuConfig[] = config.website.menu ?? []
-  return menuConfig.map((item) => {
+  return menuConfig.map(({ external, links, ...item }) => {
+    const active = isActive(item.to)
+    if (links?.length) {
+      return {
+        title: item.text,
+        active,
+        // exact match: a sub-link sharing its parent's prefix would match every page
+        links: links.map(({ to, text, icon }) => ({
+          to,
+          text,
+          icon,
+          'aria-current': route.path === to ? 'page' : undefined,
+          onClick: () =>
+            trackEvent('Navigation principale', 'Clic onglet', text)
+        }))
+      }
+    }
+    if (external) {
+      return { ...item, target: '_blank', rel: 'noopener noreferrer' }
+    }
     return {
       ...item,
-      'aria-current': isActive(item.to) ? 'page' : undefined
+      'aria-current': active ? 'page' : undefined,
+      onClick: () =>
+        trackEvent('Navigation principale', 'Clic onglet', item.text)
     }
   })
 })
 </script>
 
 <template>
-  <!-- pass a dummy nav-items to satisfy props check, we're overriding the slot anyway -->
-  <DsfrNavigation id="main-nav" :nav-items="[]">
-    <DsfrNavigationItem v-for="(navItem, idx) of navItems" :key="idx">
-      <a
-        v-if="navItem.to && navItem.text && navItem.external"
-        class="fr-nav__link"
-        :href="navItem.to"
-        target="_blank"
-        rel="noopener noreferrer"
-        >{{ navItem.text }}</a
-      >
-      <DsfrNavigationMenuLink
-        v-else-if="navItem.to && navItem.text"
-        v-bind="navItem"
-        @toggle-id="props.onClick"
-        @click="
-          trackEvent('Navigation principale', 'Clic onglet', navItem.text)
-        "
-      />
-    </DsfrNavigationItem>
-  </DsfrNavigation>
+  <DsfrNavigation id="main-nav" tabindex="-1" :nav-items="navItems" />
 </template>
+
+<style scoped>
+/* dropdown menu links with an icon: a small blue icon before the text, the text left-aligned next to it, long labels wrapping under the text rather than under the icon */
+:deep(.fr-menu .fr-nav__link[class*='fr-icon-']) {
+  column-gap: 0.75rem;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+:deep(.fr-menu .fr-nav__link[class*='fr-icon-']::before),
+:deep(
+  .fr-menu
+    .fr-nav__link[class*='fr-icon-'][aria-current]:not(
+      [aria-current='false']
+    )::before
+) {
+  --icon-size: 1rem;
+  position: static;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  margin-top: 0.25rem;
+  background-color: var(--text-action-high-blue-france);
+}
+
+/* on the current page, DSFR's marker bar would replace the icon: we keep the icon and draw the bar another way */
+:deep(
+  .fr-menu
+    .fr-nav__link[class*='fr-icon-'][aria-current]:not([aria-current='false'])
+) {
+  box-shadow:
+    inset 2px 0 0 0 var(--border-active-blue-france),
+    0 calc(-1rem - 1px) 0 -1rem var(--border-default-grey);
+}
+</style>

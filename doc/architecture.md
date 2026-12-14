@@ -27,7 +27,10 @@
 
 ```
 .
-├── configs/          # Fichiers de configuration, 1 fichier YAML par verticale
+├── configs/          # Fichiers de configuration, 1 dossier par verticale
+│   └── <site_id>/
+│       ├── config.yaml     # Configuration de la verticale
+│       └── env/<env>.yaml  # Surcharges par environnement de déploiement
 ├── cypress/          # Tests end-to-end
 ├── doc/              # Documentation générale
 ├── public/           # Ensemble des ressources publiques, dont les pages statiques de chaque verticale
@@ -48,6 +51,8 @@
 Chaque verticale possède un fichier `configs/<site_id>/config.yaml` qui centralise **toute la configuration fonctionnelle** : titre du site, URL de l'API data.gouv.fr, pages disponibles, filtres, univers, etc. Ce fichier YAML est classé dans un sous-dossier au nom de la verticale (`<site_id>`).
 
 La variable d'environnement `VITE_SITE_ID` détermine quelle configuration est chargée au démarrage.
+
+`VITE_DEPLOY_ENV` sélectionne les surcharges `env/<env>.yaml` (voir [Configuration par environnement](../README.md#configuration-par-environnement)).
 
 ### Sources des composants
 

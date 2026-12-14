@@ -160,7 +160,7 @@ onMounted(() => {
       <template #search>
         <div class="big-search">
           <SearchComponent
-            id="big-select-search"
+            id="big-searchbar"
             :placeholder="config.website.header.search.placeholder"
             search-label="Rechercher"
             tracking-source="Accueil"
@@ -277,8 +277,7 @@ onMounted(() => {
 
         <section
           v-else-if="section.fields.type === 'tags'"
-          class="fr-container--fluid fr-py-8w"
-          style="background-color: #e9f9dd"
+          class="fr-container--fluid fr-py-8w bg-tags"
         >
           <div class="fr-container">
             <h2 class="fr-h2">{{ section.fields.section_title }}</h2>
@@ -452,6 +451,9 @@ onMounted(() => {
 <style scoped>
 .bg-light {
   background-color: var(--background-alt-grey);
+}
+.bg-tags {
+  background-color: #e9f9dd;
 }
 
 .bg-blue {
