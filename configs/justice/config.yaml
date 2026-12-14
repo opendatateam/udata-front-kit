@@ -82,6 +82,15 @@ website:
         href: 'https://www.data.gouv.fr/fr/suivi/'
       - label: 'Accessibilité : non conforme'
         to: '/accessibility'
+    # same logos as the homepage band, both as sub partners: neither comes first; name is the logo's alt
+    partners:
+      sub:
+        - name: 'Conseil d’État - nouvelle fenêtre'
+          href: 'https://www.conseil-etat.fr'
+          logo: /static/justice/logos/conseil-etat.svg
+        - name: 'Cour de cassation - nouvelle fenêtre'
+          href: 'https://www.courdecassation.fr'
+          logo: /static/justice/logos/cour-de-cassation.svg
   header:
     logo:
     title_image:
