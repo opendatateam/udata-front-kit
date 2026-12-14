@@ -64,36 +64,55 @@ function render() {
     return
   }
   const hasLowerPanel = props.series.some((item) => item.panel === 'lower')
+  // areas draw their own shape: yearly vertical gridlines only clutter them
+  const allAreas = props.series.every((item) => item.kind === 'area')
   const mixed =
     props.series.some((item) => item.kind === 'line') &&
     props.series.some((item) => (item.kind ?? 'bar') === 'bar')
   chart?.destroy()
   const config: ChartConfiguration = {
-    type: props.series.every((item) => item.kind === 'line') ? 'line' : 'bar',
+    type: props.series.every((item) => item.kind && item.kind !== 'bar')
+      ? 'line'
+      : 'bar',
     data: {
       labels: props.labels,
       datasets: props.series.map((item) =>
-        item.kind === 'line'
+        item.kind === 'area'
           ? {
               type: 'line' as const,
               label: item.label,
               data: item.data,
               borderColor: item.color,
               backgroundColor: item.color,
-              tension: 0.2,
-              yAxisID: item.panel === 'lower' ? 'lower' : 'y',
-              order: mixed ? 1 : 0
-            }
-          : {
-              type: 'bar' as const,
-              label: item.label,
-              data: item.data,
-              backgroundColor: item.color,
-              borderWidth: 0,
+              fill: 'stack',
+              // no smoothing: curves would overlap the stacked areas
+              tension: 0,
+              pointRadius: 0,
+              pointHoverRadius: 4,
               stack: props.stacked ? 'values' : undefined,
-              yAxisID: item.panel === 'lower' ? 'lower' : 'y',
-              order: mixed ? 2 : 0
+              yAxisID: 'y'
             }
+          : item.kind === 'line'
+            ? {
+                type: 'line' as const,
+                label: item.label,
+                data: item.data,
+                borderColor: item.color,
+                backgroundColor: item.color,
+                tension: 0.2,
+                yAxisID: item.panel === 'lower' ? 'lower' : 'y',
+                order: mixed ? 1 : 0
+              }
+            : {
+                type: 'bar' as const,
+                label: item.label,
+                data: item.data,
+                backgroundColor: item.color,
+                borderWidth: 0,
+                stack: props.stacked ? 'values' : undefined,
+                yAxisID: item.panel === 'lower' ? 'lower' : 'y',
+                order: mixed ? 2 : 0
+              }
       )
     },
     options: {
@@ -136,6 +155,7 @@ function render() {
       scales: {
         x: {
           stacked: props.stacked,
+          grid: { display: !allAreas },
           ticks: {
             autoSkip: props.xEvery === 0,
             maxRotation: 0,

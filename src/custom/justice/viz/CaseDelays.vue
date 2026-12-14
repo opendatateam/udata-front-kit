@@ -25,6 +25,8 @@ import {
 // a measure keeps its color whichever jurisdiction shows it
 const ALL_COLUMNS = [
   { column: 'delai_total', label: 'Ensemble des affaires', color: BLUE },
+  // files with a single délai
+  { column: 'delai_moyen_mois', label: 'Délai moyen', color: BLUE },
   { column: 'delai_fond', label: 'Affaires au fond', color: PURPLE },
   { column: 'delai_refere', label: 'Référé', color: RED },
   { column: 'delai_autres', label: 'Autres procédures', color: TEAL },
@@ -37,6 +39,12 @@ const ALL_COLUMNS = [
   {
     column: 'delai_ordonnances_penales',
     label: 'Ordonnances pénales',
+    color: ORANGE
+  },
+  { column: 'delai_cabinet', label: 'En audience de cabinet', color: PURPLE },
+  {
+    column: 'delai_tribunal_enfants',
+    label: 'Au tribunal pour enfants',
     color: ORANGE
   }
 ]
