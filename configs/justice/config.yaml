@@ -226,6 +226,8 @@ pages:
 
 # justice.data.gouv.fr specific settings
 justice:
+  # shows the sources' `notes` (team notes on the charts' choices) on their cards; off in prod
+  dev_notes: true
   # homepage band "Une plateforme portée par"; logos in public/static/justice/logos, none for the ministry (header's bloc-marque)
   carried_by:
     - name: 'Ministère de la Justice'

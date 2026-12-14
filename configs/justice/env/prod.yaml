@@ -13,3 +13,6 @@ website:
       robots: 'index, follow'
   notice:
     display: false
+
+justice:
+  dev_notes: false

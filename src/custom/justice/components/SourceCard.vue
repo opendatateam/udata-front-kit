@@ -1,6 +1,9 @@
 <script lang="ts" setup>
 import VizCard from '@/custom/justice/components/VizCard.vue'
-import type { ThematiqueSourceConf } from '@/custom/justice/model/config'
+import {
+  justiceConf,
+  type ThematiqueSourceConf
+} from '@/custom/justice/model/config'
 import { useChartHeight } from '@/custom/justice/utils/chartTheme'
 import { vizComponents } from '@/custom/justice/viz'
 
@@ -21,7 +24,7 @@ const chartHeight = useChartHeight()
     :dataset-id="source.dataset"
     :resource-id="source.resource"
     :source-id="sourceId"
-    :notes="source.notes"
+    :notes="justiceConf.dev_notes ? source.notes : undefined"
   >
     <!-- reserves the chart's height while its code and data load, so anchors and restored scroll positions stay put; not for fitContent charts -->
     <div

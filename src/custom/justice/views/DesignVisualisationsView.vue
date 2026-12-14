@@ -324,7 +324,7 @@ const { loading: mapsLoading, error: mapsError } = useSectionLoader(
           />
         </VizCard>
       </DesignExample>
-      <DesignExample label="Avec notes de lecture" narrow>
+      <DesignExample label="Avec notes de développement" narrow>
         <VizCard
           title="Titre de la visualisation"
           source-id="design-viz-card-notes"

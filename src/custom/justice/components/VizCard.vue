@@ -25,7 +25,7 @@ const props = defineProps<{
   source?: string
   datasetId?: string
   resourceId?: string
-  // reading notes, in markdown
+  // team notes on the chart's choices, in markdown
   notes?: string
 }>()
 
@@ -95,13 +95,9 @@ onMounted(async () => {
       <DsfrAccordion
         v-if="notesHtml"
         :id="`${sourceId}-notes`"
-        title="Notes de lecture"
+        title="🚧 Notes de développement"
         :title-tag="`h${titleLevel + 1}` as TitleTag"
       >
-        <!-- dev notes for now, until the reading notes are written -->
-        <p class="fr-badge fr-badge--sm fr-badge--warning fr-mb-2w">
-          Notes de développement
-        </p>
         <!-- eslint-disable-next-line vue/no-v-html -->
         <div v-html="notesHtml" />
       </DsfrAccordion>
