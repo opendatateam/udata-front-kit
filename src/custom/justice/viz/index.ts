@@ -202,16 +202,16 @@ export const vizComponents: Record<string, VizEntry> = {
       subject: 'des décisions rendues en appel au pénal par formation'
     }
   },
-  // modes keep the colors of the délais correctionnels chart
+  // starts from blue like the other stacked charts, not the délais correctionnels colors (blue is their total there)
   'decisions-tribunaux-correctionnels': {
     component: StackedCategories,
     props: {
       keyColumn: 'mode_decision',
       valueColumn: 'decisions',
       categories: [
-        { key: 'Jugements pénaux', color: PURPLE },
-        { key: 'CRPC', color: TEAL },
-        { key: 'Ordonnances pénales', color: ORANGE }
+        { key: 'Jugements pénaux', color: BLUE },
+        { key: 'CRPC', color: PURPLE },
+        { key: 'Ordonnances pénales', color: TEAL }
       ],
       yTitle: 'Nombre de décisions',
       subject: 'des décisions des tribunaux correctionnels par mode de décision'
