@@ -496,11 +496,11 @@ justice:
 
         Ces actions reposent sur le suivi des personnes condamnées, l’accès à la formation et à l’emploi et la préparation à la sortie. Elles mobilisent les services pénitentiaires d’insertion et de probation, les juges de l’application des peines et leurs partenaires.
       sources:
-        - title: "Taux de récidivistes légaux et de réitérants, par nature d'infraction et par année"
+        - title: 'Évolution des taux de récidive légale et de réitération selon la nature de l’infraction'
           dataset: evolution-du-taux-de-recidivistes-legaux-et-de-reiterants
           resource: a7010e76-b8ea-4312-8777-ffba3f61ac2f
           viz: recidivistes-et-reiterants
-        - title: 'Mesures suivies en milieu ouvert par les SPIP au 1er janvier {annee}, par catégorie et type de mesure'
+        - title: 'Sanctions et mesures suivies hors de prison au 1er janvier {annee}'
           dataset: mesures-post-sentencielles-suivies-en-milieu-ouvert-par-les-spip
           resource: 70c06661-0bd2-490c-b6ce-def86682ef6b
           viz: mesures-milieu-ouvert
