@@ -387,14 +387,14 @@ justice:
 
         Le parcours d’une victime mobilise la police et la gendarmerie, les juridictions, les associations d’aide aux victimes, les professionnels du droit et les organismes d’indemnisation.
       sources:
-        - title: "Nombre d'affaires terminées par issue"
-          dataset: ordonnances-de-protection-dans-le-cadre-de-violences-intrafamiliales
-          resource: 409ef0d1-ae87-49ea-9885-7be93d198cfc
-          viz: ordonnances-de-protection-par-issue
-        - title: "Nombre d'affaires nouvelles, terminées et taux d'acceptation"
+        - title: 'Évolution du nombre de demandes d’ordonnance de protection reçues et traitées et de leur taux d’acceptation'
           dataset: ordonnances-de-protection-dans-le-cadre-de-violences-intrafamiliales
           resource: 4d6e37a0-b81a-44ab-b1a0-e305ce6843d3
           viz: ordonnances-de-protection-demandes
+        - title: 'Répartition des demandes d’ordonnance de protection traitées selon la décision rendue'
+          dataset: ordonnances-de-protection-dans-le-cadre-de-violences-intrafamiliales
+          resource: 409ef0d1-ae87-49ea-9885-7be93d198cfc
+          viz: ordonnances-de-protection-par-issue
     - slug: mineurs
       title: 'La justice des mineurs'
       pictogram: avatar
