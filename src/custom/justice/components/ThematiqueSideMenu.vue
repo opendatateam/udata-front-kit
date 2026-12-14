@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { ThematiqueSectionConf } from '@/custom/justice/model/config'
 
-// "Sur cette page": one entry per section, each listing its sub-sections as anchors
+// "Sur cette page": one entry per section, an anchor itself or listing its sub-sections as anchors
 const props = defineProps<{
   sections: ThematiqueSectionConf[]
 }>()
@@ -13,6 +13,15 @@ const isCurrent = (slug: string) => route.hash === `#section-${slug}`
 // reactive: DsfrSideMenuList toggles `expanded` on the item itself; the section holding the url hash is open, the first one otherwise
 const menuItems = props.sections.map((section, index) => {
   const subSections = section.sections ?? []
+  // a section without sub-sections is a link itself
+  if (!subSections.length) {
+    return reactive({
+      id: `sidemenu-${section.slug}`,
+      text: section.menu_title ?? section.title,
+      to: { hash: `#section-${section.slug}` },
+      active: computed(() => isCurrent(section.slug))
+    })
+  }
   return reactive({
     id: `sidemenu-${section.slug}`,
     text: section.title,

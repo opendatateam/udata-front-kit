@@ -401,7 +401,68 @@ justice:
         La justice des mineurs repose sur des règles adaptées à l’âge, à la situation et aux besoins des enfants et des adolescents. Elle protège les mineurs en danger et apporte une réponse éducative et judiciaire aux mineurs ayant commis une infraction.
 
         Ces missions mobilisent les magistrats, la protection judiciaire de la jeunesse, l’aide sociale à l’enfance des départements et les établissements et services éducatifs.
-      sources: []
+      # one level of sections, each a link in the side menu
+      sections:
+        - slug: mineurs-en-danger
+          title: 'Les mineurs en danger'
+          sources:
+            - title: 'Délai moyen de jugement en assistance éducative par année'
+              dataset: statistiques-annuelles-de-la-justice-sur-les-mineurs-en-danger-et-lassistance-educative
+              resource: 85fc298f-4ecb-4e01-95bd-4eba7157490a
+              viz: delais-assistance-educative
+              figure:
+                column: delai_moyen_mois
+                label: 'Délai moyen de jugement en assistance éducative'
+            - title: "Nombre d'affaires d'assistance éducative nouvelles et terminées par année"
+              dataset: statistiques-annuelles-de-la-justice-sur-les-mineurs-en-danger-et-lassistance-educative
+              resource: 85fc298f-4ecb-4e01-95bd-4eba7157490a
+              viz: affaires-assistance-educative
+            - title: "Nombre de mesures d'assistance éducative prononcées par type de mesure et par année"
+              dataset: statistiques-annuelles-de-la-justice-sur-les-mineurs-en-danger-et-lassistance-educative
+              resource: 42d7a14d-878a-4488-9989-211f5492ae44
+              viz: mesures-assistance-educative
+            - title: "Nombre de mineurs suivis et de mesures d'assistance éducative en cours au 31 décembre"
+              dataset: statistiques-annuelles-de-la-justice-sur-les-mineurs-en-danger-et-lassistance-educative
+              resource: d55c6d76-a1de-4105-8370-055b19358217
+              viz: suivis-assistance-educative
+              notes: |
+                - Stock au 31 décembre, montré à part des flux de l'année (affaires, mesures prononcées).
+        - slug: mineurs-mis-en-cause
+          title: 'Les mineurs mis en cause'
+          sources:
+            - title: 'Délai moyen de traitement par le parquet des mineurs mis en cause en {annee}, par orientation'
+              dataset: delais-de-traitement-et-de-jugement-des-affaires-penales-des-mineurs
+              resource: 566bf269-36fe-4385-afc8-6051a5135dbb
+              viz: delais-parquet-mineurs
+              figure:
+                column: delai_total
+                label: 'Délai moyen de traitement par le parquet des mineurs mis en cause'
+              notes: |
+                - Dernière année seulement : huit courbes ne seraient pas lisibles.
+                - Le délai moyen de l'ensemble des poursuites (2,2 mois en 2025) n'est pas montré : c'est un sous-total des deux types de poursuite, il se lirait comme une orientation de plus.
+            - title: 'Délai moyen de jugement en juridiction pour mineurs selon la formation'
+              dataset: delais-de-traitement-et-de-jugement-des-affaires-penales-des-mineurs
+              resource: e2cc1ef3-ac37-432c-98c3-fcb6ce38ec1a
+              viz: delais-jugement-mineurs
+              figure:
+                column: delai_total
+                label: 'Délai moyen de jugement en juridiction pour mineurs'
+              notes: |
+                - Forte baisse en 2022, à documenter : à confirmer avec le producteur.
+            - title: 'Nombre de mesures nouvelles et de mineurs nouvellement pris en charge par la protection judiciaire de la jeunesse par année'
+              dataset: suivi-educatif-par-la-pjj-des-mineurs-mis-en-cause-pour-une-infraction
+              resource: 9b28b9dc-8ce4-44f5-ac3c-ef61113b3e45
+              viz: prises-en-charge-pjj
+              notes: |
+                - Flux de l'année, séparés du stock au 31 décembre (graphique suivant).
+                - Mesures et mineurs sur un même axe plutôt qu'un double axe : les deux comptes sont du même ordre de grandeur.
+            - title: 'Nombre de mineurs mis en cause suivis par la protection judiciaire de la jeunesse au 31 décembre par type de mesure'
+              dataset: suivi-educatif-par-la-pjj-des-mineurs-mis-en-cause-pour-une-infraction
+              resource: 9adfc64e-b356-4d09-9526-ca860759c222
+              viz: suivis-pjj
+              notes: |
+                - Courbes plutôt qu'empilement, sans la ligne « Ensemble » : un mineur peut relever de plusieurs types de mesure, les types ne s'additionnent pas.
+                - Le milieu ouvert écrase l'échelle : placement et accueil de jour paraissent plats.
     - slug: prison
       title: 'La prison en chiffres'
       pictogram: base

@@ -18,55 +18,75 @@ import {
   type TabularRow
 } from '@/custom/justice/utils/tabular'
 
-// shared by the jurisdictions publishing `annee;affaires_nouvelles;affaires_terminees`
-const props = defineProps<{
-  resourceId: string
-  // jurisdiction name, for the accessible label
-  jurisdiction: string
-  // first year shown, all years when omitted
-  fromYear?: number
-  // keeps the rows of one `affaire_type`, for files with one row per year and type
-  affaireType?: string
-  // new cases column and label, when they differ from `affaires_nouvelles`
-  newCases?: { column: string; label: string }
-  // ended cases column and label, when they differ from `affaires_terminees`
-  endedCases?: { column: string; label: string }
-}>()
+// shared by the files with two counts per year, side by side (by default `affaires_nouvelles;affaires_terminees`)
+const props = withDefaults(
+  defineProps<{
+    resourceId: string
+    // jurisdiction name, for the accessible label
+    jurisdiction: string
+    // first year shown, all years when omitted
+    fromYear?: number
+    // year column, an `annee` (2025) or a `date` (2025-12-31)
+    yearColumn?: 'annee' | 'date'
+    // keeps the rows having this value, for files with one row per year and type
+    only?: { column: string; value: string }
+    // the two bar series, in that order
+    bars?: [
+      { column: string; label: string },
+      { column: string; label: string }
+    ]
+    yTitle?: string
+  }>(),
+  {
+    fromYear: undefined,
+    yearColumn: 'annee',
+    only: undefined,
+    bars: () => [
+      { column: 'affaires_nouvelles', label: 'Affaires nouvelles' },
+      { column: 'affaires_terminees', label: 'Affaires terminées' }
+    ],
+    yTitle: "Nombre d'affaires"
+  }
+)
+
+const COLORS = [BLUE, PURPLE]
 
 const rows = ref<TabularRow[]>([])
 
-const years = computed(() => yearsOf(rows.value, 'annee'))
+const years = computed(() => yearsOf(rows.value, props.yearColumn))
 
 // one row per year, one column per measure
 const valuesOf = (column: string) =>
   years.value.map((year) =>
-    asNumber(rows.value.find((row) => Number(row.annee) === year)?.[column])
+    asNumber(
+      rows.value.find(
+        (row) => String(row[props.yearColumn]).slice(0, 4) === String(year)
+      )?.[column]
+    )
   )
 
-const series = computed<ChartSeries[]>(() => [
-  {
-    label: props.newCases?.label ?? 'Affaires nouvelles',
-    color: BLUE,
-    data: valuesOf(props.newCases?.column ?? 'affaires_nouvelles')
-  },
-  {
-    label: props.endedCases?.label ?? 'Affaires terminées',
-    color: PURPLE,
-    data: valuesOf(props.endedCases?.column ?? 'affaires_terminees')
-  }
-])
+const series = computed<ChartSeries[]>(() =>
+  props.bars.map(({ column, label }, index) => ({
+    label,
+    color: COLORS[index],
+    data: valuesOf(column)
+  }))
+)
 
 const { loading, error } = useSectionLoader(async () => {
   const all = await fetchResourceRows(
     props.resourceId,
-    props.fromYear ? { column: 'annee', from: props.fromYear } : undefined
+    props.fromYear
+      ? { column: props.yearColumn, from: props.fromYear }
+      : undefined
   )
   // filtered client-side, so charts on the same resource share one request
-  const type = props.affaireType
-  rows.value = type
+  const only = props.only
+  rows.value = only
     ? all.filter(
         (row) =>
-          normalizeLabel(String(row.affaire_type)) === normalizeLabel(type)
+          normalizeLabel(String(row[only.column])) ===
+          normalizeLabel(only.value)
       )
     : all
 })
@@ -80,8 +100,8 @@ const chartHeight = useChartHeight()
       :labels="years.map(String)"
       :series="series"
       :x-every="years.length > 10 ? 5 : 0"
-      y-title="Nombre d'affaires"
-      :accessible-label="`Histogramme des ${(newCases?.label ?? 'Affaires nouvelles').toLowerCase()} et des ${(endedCases?.label ?? 'Affaires terminées').toLowerCase()} ${jurisdiction}, de ${years[0]} à ${years[years.length - 1]}`"
+      :y-title="yTitle"
+      :accessible-label="`Histogramme des ${bars.map((bar) => bar.label.toLowerCase()).join(' et des ')} ${jurisdiction}, de ${years[0]} à ${years[years.length - 1]}`"
       :height="chartHeight"
     />
   </ChartState>

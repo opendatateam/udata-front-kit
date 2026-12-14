@@ -25,6 +25,7 @@ const CaseDelays = defineAsyncComponent(() => import('./CaseDelays.vue'))
 const StackedCategories = defineAsyncComponent(
   () => import('./StackedCategories.vue')
 )
+const LatestBars = defineAsyncComponent(() => import('./LatestBars.vue'))
 
 // thématique source viz, referenced by a source's `viz` key in the justice config
 export const vizComponents: Record<string, VizEntry> = {
@@ -37,7 +38,73 @@ export const vizComponents: Record<string, VizEntry> = {
     component: defineAsyncComponent(() => import('./RecidivismRates.vue'))
   },
   'mesures-milieu-ouvert': {
-    component: defineAsyncComponent(() => import('./ProbationMeasures.vue'))
+    component: LatestBars,
+    props: {
+      // one row per date and `type_mesure`; labels spell out the acronyms
+      widen: {
+        year: 'date',
+        key: 'type_mesure',
+        value: 'mesures',
+        columns: {
+          'SME / Sursis probatoire': 'sursis_probatoire',
+          'Peine de TIG': 'tig',
+          'Libération conditionnelle': 'liberation_conditionnelle',
+          'Peine de DDSE': 'ddse',
+          'Interdiction de séjour': 'interdiction_sejour',
+          'Autres mesures': 'autres_post_sentencielles',
+          'Suivi socio-judiciaire': 'suivi_socio_judiciaire',
+          'Autres mesures de sûreté': 'autres_surete'
+        }
+      },
+      bars: [
+        {
+          column: 'sursis_probatoire',
+          label: 'Sursis avec mise à l’épreuve (SME) / sursis probatoire',
+          color: BLUE
+        },
+        {
+          column: 'tig',
+          label: 'Travail d’intérêt général (TIG)',
+          color: BLUE
+        },
+        {
+          column: 'liberation_conditionnelle',
+          label: 'Libération conditionnelle',
+          color: BLUE
+        },
+        {
+          column: 'ddse',
+          label: 'Détention à domicile sous surveillance électronique (DDSE)',
+          color: BLUE
+        },
+        {
+          column: 'interdiction_sejour',
+          label: 'Interdiction de séjour',
+          color: BLUE
+        },
+        {
+          column: 'autres_post_sentencielles',
+          label: 'Autres mesures post-sentencielles',
+          color: BLUE
+        },
+        {
+          column: 'suivi_socio_judiciaire',
+          label: 'Suivi socio-judiciaire',
+          color: PURPLE
+        },
+        {
+          column: 'autres_surete',
+          label: 'Autres mesures de sûreté',
+          color: PURPLE
+        }
+      ],
+      legend: [
+        { label: 'Mesures post-sentencielles', color: BLUE },
+        { label: 'Mesures de sûreté', color: PURPLE }
+      ],
+      accessibleLabel:
+        'Mesures suivies en milieu ouvert par les SPIP au 1er janvier {annee}, par type de mesure, en effectifs et en pourcentages'
+    }
   },
   'ordonnances-de-protection-par-issue': {
     component: defineAsyncComponent(
@@ -90,17 +157,20 @@ export const vizComponents: Record<string, VizEntry> = {
     component: CaseFlows,
     props: {
       jurisdiction: 'des cours d’appel, au fond',
-      affaireType: 'Au fond'
+      only: { column: 'affaire_type', value: 'Au fond' }
     }
   },
   'affaires-cour-de-cassation': {
     component: CaseFlows,
     props: {
       jurisdiction: 'de la Cour de cassation',
-      newCases: {
-        column: 'affaires_nouvelles_reinscriptions',
-        label: 'Affaires nouvelles et réinscriptions'
-      }
+      bars: [
+        {
+          column: 'affaires_nouvelles_reinscriptions',
+          label: 'Affaires nouvelles et réinscriptions'
+        },
+        { column: 'affaires_terminees', label: 'Affaires terminées' }
+      ]
     }
   },
   'arrets-cours-criminelles': {
@@ -172,14 +242,47 @@ export const vizComponents: Record<string, VizEntry> = {
     }
   },
   'delais-juridictions-administratives': {
-    component: defineAsyncComponent(() => import('./AdministrativeDelays.vue')),
-    fitContent: true
+    component: LatestBars,
+    fitContent: true,
+    props: {
+      // one row per year and `juridiction`, first instance to the highest court
+      widen: {
+        year: 'annee',
+        key: 'juridiction',
+        value: 'delai_moyen_jours',
+        columns: {
+          'Tribunaux administratifs': 'tribunaux_administratifs',
+          'Cours administratives d’appel': 'cours_administratives_appel',
+          'Conseil d’État': 'conseil_etat'
+        }
+      },
+      bars: [
+        {
+          column: 'tribunaux_administratifs',
+          label: 'Tribunaux administratifs',
+          color: BLUE
+        },
+        {
+          column: 'cours_administratives_appel',
+          label: 'Cours administratives d’appel',
+          color: BLUE
+        },
+        { column: 'conseil_etat', label: 'Conseil d’État', color: BLUE }
+      ],
+      unit: 'jours',
+      noShare: true,
+      accessibleLabel:
+        'Délai moyen de jugement en {annee} par juridiction administrative, en jours'
+    }
   },
   'affaires-cour-de-cassation-penal': {
     component: CaseFlows,
     props: {
       jurisdiction: 'de la Cour de cassation en matière pénale',
-      endedCases: { column: 'decisions', label: 'Décisions rendues' }
+      bars: [
+        { column: 'affaires_nouvelles', label: 'Affaires nouvelles' },
+        { column: 'decisions', label: 'Décisions rendues' }
+      ]
     }
   },
   'delais-cours-d-appel': {
@@ -199,6 +302,158 @@ export const vizComponents: Record<string, VizEntry> = {
           'Autres procédures': 'delai_autres'
         }
       }
+    }
+  },
+  'delais-assistance-educative': {
+    component: CaseDelays,
+    props: {
+      jurisdiction: 'en assistance éducative',
+      columns: ['delai_moyen_mois']
+    }
+  },
+  'affaires-assistance-educative': {
+    component: CaseFlows,
+    props: { jurisdiction: 'en assistance éducative' }
+  },
+  'mesures-assistance-educative': {
+    component: StackedCategories,
+    props: {
+      keyColumn: 'type_mesure',
+      valueColumn: 'mesures',
+      categories: [
+        { key: 'Investigation', color: BLUE },
+        { key: 'Action éducative en milieu ouvert (AEMO)', color: PURPLE },
+        { key: 'Placement', color: TEAL }
+      ],
+      yTitle: 'Nombre de mesures prononcées',
+      subject:
+        'des mesures d’assistance éducative prononcées par type de mesure'
+    }
+  },
+  'suivis-assistance-educative': {
+    component: CaseFlows,
+    props: {
+      jurisdiction: 'en assistance éducative au 31 décembre',
+      yearColumn: 'date',
+      bars: [
+        { column: 'mineurs_suivis', label: 'Mineurs suivis' },
+        { column: 'mesures_en_cours', label: 'Mesures en cours' }
+      ],
+      yTitle: 'Nombre au 31 décembre'
+    }
+  },
+  'delais-parquet-mineurs': {
+    component: LatestBars,
+    fitContent: true,
+    props: {
+      // one row per year and `orientation`; the subtotal "Poursuite - Ensemble" is left out
+      widen: {
+        year: 'annee',
+        key: 'orientation',
+        value: 'delai_moyen_mois',
+        columns: {
+          Ensemble: 'delai_total',
+          'Classement pour affaire non poursuivable': 'non_poursuivable',
+          'Classement pour inopportunité des poursuites': 'inopportunite',
+          'Classement après procédure alternative réussie': 'alternative',
+          'Classement après composition pénale exécutée': 'composition',
+          "Poursuite - Transmission à un juge d'instruction": 'instruction',
+          'Poursuite - Poursuite devant une juridiction pour mineurs':
+            'juridiction'
+        }
+      },
+      bars: [
+        {
+          column: 'non_poursuivable',
+          label: 'Classement pour affaire non poursuivable',
+          color: BLUE
+        },
+        {
+          column: 'inopportunite',
+          label: 'Classement pour inopportunité des poursuites',
+          color: BLUE
+        },
+        {
+          column: 'alternative',
+          label: 'Classement après procédure alternative réussie',
+          color: BLUE
+        },
+        {
+          column: 'composition',
+          label: 'Classement après composition pénale exécutée',
+          color: BLUE
+        },
+        {
+          column: 'instruction',
+          label: 'Transmission à un juge d’instruction',
+          color: PURPLE
+        },
+        {
+          column: 'juridiction',
+          label: 'Poursuite devant une juridiction pour mineurs',
+          color: PURPLE
+        }
+      ],
+      legend: [
+        { label: 'Classements', color: BLUE },
+        { label: 'Poursuites', color: PURPLE }
+      ],
+      months: true,
+      noShare: true,
+      accessibleLabel:
+        'Délai moyen de traitement par le parquet des mineurs mis en cause en {annee}, par orientation, en mois'
+    }
+  },
+  'delais-jugement-mineurs': {
+    component: CaseDelays,
+    props: {
+      jurisdiction: 'des juridictions pour mineurs',
+      columns: ['delai_total', 'delai_cabinet', 'delai_tribunal_enfants'],
+      // one row per year and `formation`
+      widen: {
+        year: 'annee',
+        key: 'formation',
+        value: 'delai_moyen_mois',
+        columns: {
+          Ensemble: 'delai_total',
+          'En audience de cabinet': 'delai_cabinet',
+          'Au tribunal pour enfants': 'delai_tribunal_enfants'
+        }
+      }
+    }
+  },
+  'prises-en-charge-pjj': {
+    component: CaseFlows,
+    props: {
+      jurisdiction: 'par la protection judiciaire de la jeunesse',
+      only: { column: 'type_mesure', value: 'Ensemble' },
+      bars: [
+        { column: 'mesures_nouvelles', label: 'Mesures nouvelles' },
+        {
+          column: 'mineurs_nouvellement_pris_en_charge',
+          label: 'Mineurs nouvellement pris en charge'
+        }
+      ],
+      yTitle: 'Nombre'
+    }
+  },
+  'suivis-pjj': {
+    component: StackedCategories,
+    props: {
+      keyColumn: 'type_mesure',
+      valueColumn: 'mineurs_suivis',
+      yearColumn: 'date',
+      // "Ensemble" left out: a minor can be under several types, the types don't add up to it
+      categories: [
+        { key: 'Milieu ouvert', color: BLUE },
+        { key: 'Investigation', color: PURPLE },
+        { key: 'Placement', color: TEAL },
+        { key: "Mesure éducative d'accueil de jour", color: ORANGE }
+      ],
+      lines: true,
+      yTitle: 'Nombre de mineurs au 31 décembre',
+      subject:
+        'des mineurs mis en cause suivis par la protection judiciaire de la jeunesse au 31 décembre par type de mesure'
     }
   }
 }
