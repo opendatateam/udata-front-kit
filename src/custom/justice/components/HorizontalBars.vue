@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 
 import {
+  formatMonths,
   integerFormat,
   PALETTE,
   type PieSlice
@@ -17,6 +18,8 @@ const props = defineProps<{
   accessibleLabel: string
   // after each value, e.g. "jours"
   unit?: string
+  // values are durations in months, e.g. "8,1 mois"
+  months?: boolean
   // no share of the total, for values that don't add up (e.g. délais)
   noShare?: boolean
 }>()
@@ -47,7 +50,11 @@ const bars = computed(() => {
         </div>
         <p class="figures">
           <span class="value">
-            {{ integerFormat.format(bar.value) }}{{ unit ? ` ${unit}` : '' }}
+            {{
+              months
+                ? formatMonths(bar.value)
+                : `${integerFormat.format(bar.value)}${unit ? ` ${unit}` : ''}`
+            }}
           </span>
           <span v-if="!noShare" class="fr-text-mention--grey">{{
             percentFormat.format(bar.share)

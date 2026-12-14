@@ -46,6 +46,28 @@ const stackedSeries: ChartSeries[] = [
   { label: 'Catégorie 3', color: TEAL, data: [10, 12, null, 14, 15, 15] }
 ]
 
+// the third category starts later: a 0 before, as for a procedure not existing yet
+const areaSeries: ChartSeries[] = [
+  {
+    label: 'Catégorie 1',
+    color: BLUE,
+    kind: 'area',
+    data: [60, 58, 55, 52, 50, 48]
+  },
+  {
+    label: 'Catégorie 2',
+    color: PURPLE,
+    kind: 'area',
+    data: [30, 32, 33, 35, 36, 38]
+  },
+  {
+    label: 'Catégorie 3',
+    color: TEAL,
+    kind: 'area',
+    data: [0, 0, 8, 12, 15, 18]
+  }
+]
+
 const lineSeries: ChartSeries[] = [
   {
     label: 'Série A',
@@ -168,6 +190,17 @@ const { loading: mapsLoading, error: mapsError } = useSectionLoader(
           stack-total
           y-title="Nombre"
           accessible-label="Exemple de barres empilées"
+          :height="VIZ_HEIGHT"
+        />
+      </DesignExample>
+      <DesignExample label="Aires empilées avec total" narrow>
+        <TimeSeriesChart
+          :labels="YEARS"
+          :series="areaSeries"
+          stacked
+          stack-total
+          y-title="Nombre"
+          accessible-label="Exemple d’aires empilées"
           :height="VIZ_HEIGHT"
         />
       </DesignExample>
@@ -324,7 +357,24 @@ const { loading: mapsLoading, error: mapsError } = useSectionLoader(
           />
         </VizCard>
       </DesignExample>
-      <DesignExample label="Avec notes de lecture" narrow>
+      <DesignExample label="Avec texte sous le graphique" narrow>
+        <VizCard
+          title="Titre de la visualisation"
+          source-id="design-viz-card-caption"
+          source="Texte de description de la source."
+          caption="Texte court pour le lecteur, par exemple la définition d’un terme de la légende."
+        >
+          <TimeSeriesChart
+            :labels="YEARS"
+            :series="lineSeries"
+            value-format="month"
+            y-title="Durée moyenne (mois)"
+            accessible-label="Exemple de courbes avec un texte sous le graphique"
+            :height="VIZ_HEIGHT"
+          />
+        </VizCard>
+      </DesignExample>
+      <DesignExample label="Avec notes de développement" narrow>
         <VizCard
           title="Titre de la visualisation"
           source-id="design-viz-card-notes"

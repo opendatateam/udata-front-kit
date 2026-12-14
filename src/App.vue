@@ -122,7 +122,8 @@ onMounted(() => {
 })
 
 const { footer, rf_title, title } = useWebsiteConfig()
-const { logo, phrase, external_links, mandatory_links, link_lists } = footer
+const { logo, phrase, external_links, mandatory_links, link_lists, partners } =
+  footer
 
 const skipLinksComp =
   useTemplateRef<InstanceType<typeof SkipLinks>>('skipLinksComp')
@@ -192,6 +193,13 @@ provide(AccessibilityPropertiesKey, setAccessibilityProperties)
     :desc-text="phrase"
     :ecosystem-links="external_links"
     :mandatory-links="mandatory_links"
+    :partners="
+      partners && {
+        title: partners.title,
+        mainPartner: partners.main,
+        subPartners: partners.sub
+      }
+    "
     :home-title="`Retour à l'accueil du site - ${title}`"
   >
     <!-- only when set: any slot content, even empty, shows the top band -->
@@ -238,5 +246,16 @@ provide(AccessibilityPropertiesKey, setAccessibilityProperties)
 }
 .culture.fr-mt-16w {
   margin-top: 0 !important;
+}
+/* footer partners: no DSFR grey frame, bottom-aligned, sized as the homepage band */
+.justice .fr-footer__partners .fr-footer__logo {
+  box-shadow: none;
+  max-block-size: 80px;
+  max-inline-size: 240px;
+}
+@media (min-width: 36em) {
+  .justice .fr-footer__partners-sub > ul {
+    align-items: flex-end;
+  }
 }
 </style>

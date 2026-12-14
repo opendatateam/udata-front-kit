@@ -17,7 +17,7 @@ import {
   type TabularRow
 } from '@/custom/justice/utils/tabular'
 
-// counts are bars in the main panel, percentages are lines in a lower panel
+// counts are bars or lines in the main panel, percentages are lines in a lower panel
 const ALL_INDICATORS = [
   {
     column: 'places_operationnelles',
@@ -37,6 +37,7 @@ const ALL_INDICATORS = [
     label: 'Établissements pénitentiaires',
     axisTitle: 'Nombre d’établissements au 1er janvier',
     percent: false,
+    line: true,
     color: BLUE
   }
 ]
@@ -67,7 +68,7 @@ const series = computed<ChartSeries[]>(() =>
   INDICATORS.map((item) => ({
     label: item.label,
     color: item.color,
-    kind: item.percent ? 'line' : 'bar',
+    kind: item.percent || item.line ? 'line' : 'bar',
     panel: item.percent ? 'lower' : undefined,
     data: years.value.map((year) =>
       asNumber(
@@ -97,7 +98,7 @@ const chartHeight = useChartHeight()
       :y-title="leftTitle"
       :lower-title="lowerTitle"
       lower-format="percent"
-      :accessible-label="`Histogramme ${INDICATORS.map((item) => item.label.toLowerCase()).join(' et ')} au 1er janvier, de ${years[0]} à ${years[years.length - 1]}`"
+      :accessible-label="`${INDICATORS.some((item) => !item.percent && !item.line) ? 'Histogramme' : 'Courbe'} ${INDICATORS.map((item) => item.label.toLowerCase()).join(' et ')} au 1er janvier, de ${years[0]} à ${years[years.length - 1]}`"
       :height="chartHeight"
     />
   </ChartState>
