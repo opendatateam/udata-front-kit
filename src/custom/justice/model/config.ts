@@ -9,6 +9,8 @@ export interface ThematiqueSourceConf {
   resource?: string
   // key in `vizComponents` (src/custom/justice/viz)
   viz?: string
+  // short text for readers under the chart, e.g. a definition of a legend term
+  caption?: string
   // team notes on the chart's choices, in markdown; shown with `dev_notes`
   notes?: string
   // key figure shown next to the chart: `column`'s value at the latest year, in months (délais)

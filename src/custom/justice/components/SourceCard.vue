@@ -24,6 +24,7 @@ const chartHeight = useChartHeight()
     :dataset-id="source.dataset"
     :resource-id="source.resource"
     :source-id="sourceId"
+    :caption="source.caption"
     :notes="justiceConf.dev_notes ? source.notes : undefined"
   >
     <!-- reserves the chart's height while its code and data load, so anchors and restored scroll positions stay put; not for fitContent charts -->

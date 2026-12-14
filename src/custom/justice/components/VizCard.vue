@@ -25,6 +25,8 @@ const props = defineProps<{
   source?: string
   datasetId?: string
   resourceId?: string
+  // short text for readers under the chart
+  caption?: string
   // team notes on the chart's choices, in markdown
   notes?: string
 }>()
@@ -91,6 +93,9 @@ onMounted(async () => {
       {{ displayedTitle }}
     </component>
     <slot />
+    <p v-if="caption" class="caption fr-text--xs fr-mt-1w fr-mb-0">
+      {{ caption }}
+    </p>
     <div v-if="sourceId" class="sources fr-pt-2w">
       <DsfrAccordion
         v-if="notesHtml"
@@ -136,6 +141,10 @@ onMounted(async () => {
 .viz-title {
   font-size: 1.25rem;
   text-wrap: balance;
+}
+
+.caption {
+  color: var(--text-mention-grey);
 }
 
 .sources {

@@ -302,6 +302,7 @@ justice:
                   dataset: activite-des-tribunaux-correctionnels
                   resource: 29705316-7f12-436a-a5b6-7985dffb5052
                   viz: delais-tribunaux-correctionnels
+                  caption: 'La comparution sur reconnaissance préalable de culpabilité (CRPC) est une procédure qui permet de juger rapidement l’auteur d’une infraction qui reconnaît sa culpabilité. Elle est appelée également plaider-coupable.'
                   figure:
                     column: delai_total
                     label: 'Délai moyen de jugement au tribunal correctionnel'
@@ -353,6 +354,7 @@ justice:
                   dataset: activite-des-tribunaux-correctionnels
                   resource: 8b45cded-b612-4b44-b425-01f55b0ab949
                   viz: decisions-tribunaux-correctionnels
+                  caption: 'La comparution sur reconnaissance préalable de culpabilité (CRPC) est une procédure qui permet de juger rapidement l’auteur d’une infraction qui reconnaît sa culpabilité. Elle est appelée également plaider-coupable.'
                 - title: 'Nombre d’arrêts prononcés par les cours d’assises et les cours criminelles départementales'
                   dataset: activite-des-cours-dassises-de-premier-ressort-et-des-cours-criminelles-departementales
                   resource: e2ada08f-afc5-4ffb-96a4-f846a025f337

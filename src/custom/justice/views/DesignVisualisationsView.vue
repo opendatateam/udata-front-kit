@@ -324,6 +324,23 @@ const { loading: mapsLoading, error: mapsError } = useSectionLoader(
           />
         </VizCard>
       </DesignExample>
+      <DesignExample label="Avec texte sous le graphique" narrow>
+        <VizCard
+          title="Titre de la visualisation"
+          source-id="design-viz-card-caption"
+          source="Texte de description de la source."
+          caption="Texte court pour le lecteur, par exemple la définition d’un terme de la légende."
+        >
+          <TimeSeriesChart
+            :labels="YEARS"
+            :series="lineSeries"
+            value-format="month"
+            y-title="Durée moyenne (mois)"
+            accessible-label="Exemple de courbes avec un texte sous le graphique"
+            :height="VIZ_HEIGHT"
+          />
+        </VizCard>
+      </DesignExample>
       <DesignExample label="Avec notes de développement" narrow>
         <VizCard
           title="Titre de la visualisation"
