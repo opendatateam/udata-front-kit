@@ -82,6 +82,15 @@ website:
         href: 'https://www.data.gouv.fr/fr/suivi/'
       - label: 'Accessibilité : non conforme'
         to: '/accessibility'
+    # same logos as the homepage band, both as sub partners: neither comes first; name is the logo's alt
+    partners:
+      sub:
+        - name: 'Conseil d’État - nouvelle fenêtre'
+          href: 'https://www.conseil-etat.fr'
+          logo: /static/justice/logos/conseil-etat.svg
+        - name: 'Cour de cassation - nouvelle fenêtre'
+          href: 'https://www.courdecassation.fr'
+          logo: /static/justice/logos/cour-de-cassation.svg
   header:
     logo:
     title_image:
@@ -226,6 +235,8 @@ pages:
 
 # justice.data.gouv.fr specific settings
 justice:
+  # shows the sources' `notes` (team notes on the charts' choices) on their cards; off in prod
+  dev_notes: true
   # homepage band "Une plateforme portée par"; logos in public/static/justice/logos, none for the ministry (header's bloc-marque)
   carried_by:
     - name: 'Ministère de la Justice'
@@ -255,13 +266,13 @@ justice:
               title: 'Des affaires civiles'
               menu_title: 'Civile'
               sources:
-                - title: 'Délai moyen de procédure des affaires civiles aux tribunaux judiciaires et de proximité'
+                - title: 'Délai moyen de traitement des affaires civiles aux tribunaux judiciaires et de proximité, au fond et en référé'
                   dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
                   resource: 2cb8c1e5-fbf4-4c65-acb9-8e9862cf00a1
                   viz: delais-tribunaux-judiciaires
                   figure:
                     column: delai_total
-                    label: 'Délai moyen de procédure des affaires civiles en première instance'
+                    label: 'Délai moyen de traitement des affaires civiles aux tribunaux judiciaires et de proximité'
                     explanation: 'Durée moyenne, au fond et en référé, des affaires civiles terminées aux tribunaux judiciaires et de proximité.'
                 - title: 'Délai moyen de procédure des affaires civiles en appel'
                   dataset: activite-civile-des-cours-dappel
@@ -275,22 +286,23 @@ justice:
               title: 'Des affaires prud’homales'
               menu_title: 'Prud’homale'
               sources:
-                - title: 'Délai moyen de procédure des affaires prud’homales'
+                - title: 'Délai moyen de traitement des affaires prud’homales selon le type de contentieux : au fond et en référé'
                   dataset: activite-des-conseils-de-prudhommes
                   resource: 42411a41-a200-491f-88eb-4109791685ee
                   viz: delais-conseils-de-prudhommes
                   figure:
                     column: delai_total
-                    label: 'Délai moyen de procédure des affaires prud’homales'
+                    label: 'Délai moyen de traitement des affaires prud’homales'
                     explanation: 'Durée moyenne, au fond et en référé, des affaires terminées aux conseils de prud’hommes.'
             - slug: delais-penale
               title: 'Des affaires pénales'
               menu_title: 'Pénale'
               sources:
-                - title: 'Délai moyen de jugement au tribunal correctionnel par mode de décision'
+                - title: 'Délai moyen de jugement par type de décision au tribunal correctionnel'
                   dataset: activite-des-tribunaux-correctionnels
                   resource: 29705316-7f12-436a-a5b6-7985dffb5052
                   viz: delais-tribunaux-correctionnels
+                  caption: 'La comparution sur reconnaissance préalable de culpabilité (CRPC) est une procédure qui permet de juger rapidement l’auteur d’une infraction qui reconnaît sa culpabilité. Elle est appelée également plaider-coupable.'
                   figure:
                     column: delai_total
                     label: 'Délai moyen de jugement au tribunal correctionnel'
@@ -299,7 +311,7 @@ justice:
               title: 'Des affaires administratives'
               menu_title: 'Administrative'
               sources:
-                - title: 'Délai moyen de jugement en {annee} par juridiction administrative'
+                - title: 'Délai moyen de jugement selon le degré de juridiction ({annee})'
                   dataset: activite-de-lordre-administratif
                   resource: e060dc94-176f-49c7-8c04-9b2b9bfd27b7
                   viz: delais-juridictions-administratives
@@ -314,15 +326,15 @@ justice:
               title: 'Des affaires civiles'
               menu_title: 'Civiles'
               sources:
-                - title: "Nombre d'affaires civiles nouvelles et terminées par année aux tribunaux judiciaires et de proximité"
+                - title: 'Évolution du nombre d’affaires civiles aux tribunaux judiciaires et de proximité'
                   dataset: activite-civile-des-tribunaux-judiciaires-et-des-tribunaux-de-proximite
                   resource: a7c90a47-20d0-477b-9d29-6b50084bd136
                   viz: affaires-tribunaux-judiciaires
-                - title: "Nombre d'affaires civiles au fond nouvelles et terminées par année aux cours d'appel"
+                - title: 'Évolution du nombre d’affaires civiles au fond aux cours d’appel'
                   dataset: activite-civile-des-cours-dappel
                   resource: 7efd04d1-ddd8-459a-a614-c39d44a6c400
                   viz: affaires-cours-d-appel
-                - title: "Nombre d'affaires nouvelles et réinscriptions et d'affaires terminées à la Cour de cassation par année"
+                - title: 'Évolution du nombre d’affaires devant la Cour de cassation'
                   dataset: activite-civile-de-la-cour-de-cassation
                   resource: 9d4aecc9-1a16-4b2d-8c47-9457e1e52a3e
                   viz: affaires-cour-de-cassation
@@ -330,7 +342,7 @@ justice:
               title: 'Des affaires prud’homales'
               menu_title: 'Prud’homales'
               sources:
-                - title: "Nombre d'affaires nouvelles et terminées par année aux conseils de prud'hommes"
+                - title: 'Évolution du nombre d’affaires aux conseils de prud’hommes'
                   dataset: activite-des-conseils-de-prudhommes
                   resource: 84dcad63-7515-4275-8e50-280df2733583
                   viz: affaires-conseils-de-prudhommes
@@ -338,15 +350,16 @@ justice:
               title: 'Des affaires pénales'
               menu_title: 'Pénales'
               sources:
-                - title: 'Décisions des tribunaux correctionnels par mode de décision et par année'
+                - title: 'Évolution du nombre de décisions des tribunaux correctionnels par type de décision'
                   dataset: activite-des-tribunaux-correctionnels
                   resource: 8b45cded-b612-4b44-b425-01f55b0ab949
                   viz: decisions-tribunaux-correctionnels
-                - title: "Nombre d'arrêts prononcés par les cours d'assises et les cours criminelles départementales par année"
+                  caption: 'La comparution sur reconnaissance préalable de culpabilité (CRPC) est une procédure qui permet de juger rapidement l’auteur d’une infraction qui reconnaît sa culpabilité. Elle est appelée également plaider-coupable.'
+                - title: 'Nombre d’arrêts prononcés par les cours d’assises et les cours criminelles départementales'
                   dataset: activite-des-cours-dassises-de-premier-ressort-et-des-cours-criminelles-departementales
                   resource: e2ada08f-afc5-4ffb-96a4-f846a025f337
                   viz: arrets-cours-criminelles
-                - title: 'Nombre de décisions rendues en appel au pénal par formation et par année'
+                - title: 'Évolution du nombre de décisions rendues en appel au pénal par formation'
                   dataset: activite-penale-en-appel
                   resource: 79fc50ea-bcf2-406d-bd08-fded029906da
                   viz: decisions-appel-penal
@@ -354,7 +367,7 @@ justice:
                     - Seules les décisions sont montrées : les chambres de l'instruction n'ont pas d'affaires nouvelles.
                     - Les cours d'assises d'appel (environ 500 arrêts par an) sont trop peu nombreuses pour être visibles : leur valeur est dans l'infobulle.
                     - Selon la formation, les « décisions » sont des décisions rendues ou des arrêts.
-                - title: 'Nombre d’affaires nouvelles et de décisions rendues à la Cour de cassation en matière pénale par année'
+                - title: 'Évolution du nombre d’affaires et de décisions rendues à la Cour de cassation en matière pénale'
                   dataset: activite-penale-de-la-cour-de-cassation
                   resource: 7b30a10e-3a78-478b-9902-979f92256819
                   viz: affaires-cour-de-cassation-penal
@@ -372,7 +385,7 @@ justice:
 
         Toutes les affaires ne donnent pas lieu à un procès. Selon les faits et les éléments recueillis, l’affaire peut être classée sans suite, faire l’objet d’une mesure alternative aux poursuites ou être portée devant une juridiction.
       sources:
-        - title: 'Nombre de condamnations par nature de peine et par année'
+        - title: 'Évolution du nombre de condamnations par nature de peine'
           dataset: condamnations-selon-la-nature-de-la-peine-principale
           resource: 849da263-c504-4e68-aca0-5af5721af9aa
           viz: condamnations-par-nature-de-peine
@@ -385,14 +398,14 @@ justice:
 
         Le parcours d’une victime mobilise la police et la gendarmerie, les juridictions, les associations d’aide aux victimes, les professionnels du droit et les organismes d’indemnisation.
       sources:
-        - title: "Nombre d'affaires terminées par issue"
-          dataset: ordonnances-de-protection-dans-le-cadre-de-violences-intrafamiliales
-          resource: 409ef0d1-ae87-49ea-9885-7be93d198cfc
-          viz: ordonnances-de-protection-par-issue
-        - title: "Nombre d'affaires nouvelles, terminées et taux d'acceptation"
+        - title: 'Évolution du nombre de demandes d’ordonnance de protection reçues et traitées et de leur taux d’acceptation'
           dataset: ordonnances-de-protection-dans-le-cadre-de-violences-intrafamiliales
           resource: 4d6e37a0-b81a-44ab-b1a0-e305ce6843d3
           viz: ordonnances-de-protection-demandes
+        - title: 'Répartition des demandes d’ordonnance de protection traitées selon la décision rendue'
+          dataset: ordonnances-de-protection-dans-le-cadre-de-violences-intrafamiliales
+          resource: 409ef0d1-ae87-49ea-9885-7be93d198cfc
+          viz: ordonnances-de-protection-par-issue
     - slug: mineurs
       title: 'La justice des mineurs'
       pictogram: avatar
@@ -401,7 +414,68 @@ justice:
         La justice des mineurs repose sur des règles adaptées à l’âge, à la situation et aux besoins des enfants et des adolescents. Elle protège les mineurs en danger et apporte une réponse éducative et judiciaire aux mineurs ayant commis une infraction.
 
         Ces missions mobilisent les magistrats, la protection judiciaire de la jeunesse, l’aide sociale à l’enfance des départements et les établissements et services éducatifs.
-      sources: []
+      # one level of sections, each a link in the side menu
+      sections:
+        - slug: mineurs-en-danger
+          title: 'Les mineurs en danger'
+          sources:
+            - title: 'Délai moyen de jugement en assistance éducative par année'
+              dataset: statistiques-annuelles-de-la-justice-sur-les-mineurs-en-danger-et-lassistance-educative
+              resource: 85fc298f-4ecb-4e01-95bd-4eba7157490a
+              viz: delais-assistance-educative
+              figure:
+                column: delai_moyen_mois
+                label: 'Délai moyen de jugement en assistance éducative'
+            - title: "Nombre d'affaires d'assistance éducative nouvelles et terminées par année"
+              dataset: statistiques-annuelles-de-la-justice-sur-les-mineurs-en-danger-et-lassistance-educative
+              resource: 85fc298f-4ecb-4e01-95bd-4eba7157490a
+              viz: affaires-assistance-educative
+            - title: "Nombre de mesures d'assistance éducative prononcées par type de mesure et par année"
+              dataset: statistiques-annuelles-de-la-justice-sur-les-mineurs-en-danger-et-lassistance-educative
+              resource: 42d7a14d-878a-4488-9989-211f5492ae44
+              viz: mesures-assistance-educative
+            - title: "Nombre de mineurs suivis et de mesures d'assistance éducative en cours au 31 décembre"
+              dataset: statistiques-annuelles-de-la-justice-sur-les-mineurs-en-danger-et-lassistance-educative
+              resource: d55c6d76-a1de-4105-8370-055b19358217
+              viz: suivis-assistance-educative
+              notes: |
+                - Stock au 31 décembre, montré à part des flux de l'année (affaires, mesures prononcées).
+        - slug: mineurs-mis-en-cause
+          title: 'Les mineurs mis en cause'
+          sources:
+            - title: 'Délai moyen de traitement par le parquet des mineurs mis en cause en {annee}, par orientation'
+              dataset: delais-de-traitement-et-de-jugement-des-affaires-penales-des-mineurs
+              resource: 566bf269-36fe-4385-afc8-6051a5135dbb
+              viz: delais-parquet-mineurs
+              figure:
+                column: delai_total
+                label: 'Délai moyen de traitement par le parquet des mineurs mis en cause'
+              notes: |
+                - Dernière année seulement : huit courbes ne seraient pas lisibles.
+                - Le délai moyen de l'ensemble des poursuites (2,2 mois en 2025) n'est pas montré : c'est un sous-total des deux types de poursuite, il se lirait comme une orientation de plus.
+            - title: 'Délai moyen de jugement en juridiction pour mineurs selon la formation'
+              dataset: delais-de-traitement-et-de-jugement-des-affaires-penales-des-mineurs
+              resource: e2cc1ef3-ac37-432c-98c3-fcb6ce38ec1a
+              viz: delais-jugement-mineurs
+              figure:
+                column: delai_total
+                label: 'Délai moyen de jugement en juridiction pour mineurs'
+              notes: |
+                - Forte baisse en 2022, à documenter : à confirmer avec le producteur.
+            - title: 'Nombre de mesures nouvelles et de mineurs nouvellement pris en charge par la protection judiciaire de la jeunesse par année'
+              dataset: suivi-educatif-par-la-pjj-des-mineurs-mis-en-cause-pour-une-infraction
+              resource: 9b28b9dc-8ce4-44f5-ac3c-ef61113b3e45
+              viz: prises-en-charge-pjj
+              notes: |
+                - Flux de l'année, séparés du stock au 31 décembre (graphique suivant).
+                - Mesures et mineurs sur un même axe plutôt qu'un double axe : les deux comptes sont du même ordre de grandeur.
+            - title: 'Nombre de mineurs mis en cause suivis par la protection judiciaire de la jeunesse au 31 décembre par type de mesure'
+              dataset: suivi-educatif-par-la-pjj-des-mineurs-mis-en-cause-pour-une-infraction
+              resource: 9adfc64e-b356-4d09-9526-ca860759c222
+              viz: suivis-pjj
+              notes: |
+                - Courbes plutôt qu'empilement, sans la ligne « Ensemble » : un mineur peut relever de plusieurs types de mesure, les types ne s'additionnent pas.
+                - Le milieu ouvert écrase l'échelle : placement et accueil de jour paraissent plats.
     - slug: prison
       title: 'La prison en chiffres'
       pictogram: base
@@ -411,16 +485,16 @@ justice:
 
         Population carcérale, capacités d’accueil et conditions de détention permettent de comprendre le fonctionnement des prisons et les enjeux auxquels elles font face.
       sources:
-        - title: "Nombre de personnes écrouées par situation d'écrou par année"
+        - title: 'Évolution du nombre de personnes écrouées selon leur situation'
           dataset: statistiques-de-ladministration-penitentiaire-milieu-ferme
           resource: 55da78b1-2f3c-4332-8712-9087743361ac
           viz: personnes-ecrouees-par-situation
-        - title: "Indicateurs annuels de l'administration pénitentiaire : milieu fermé"
+        - title: 'Évolution du nombre de places opérationnelles et de la densité carcérale'
           dataset: statistiques-de-ladministration-penitentiaire-milieu-ferme
           resource: 7995b1d1-09d1-444b-a79d-667e4ab1fd2e
           viz: indicateurs-penitentiaires
         # not in the Grist export: second viz on the same resource
-        - title: 'Établissements pénitentiaires'
+        - title: 'Nombre d’établissements pénitentiaires'
           dataset: statistiques-de-ladministration-penitentiaire-milieu-ferme
           resource: 7995b1d1-09d1-444b-a79d-667e4ab1fd2e
           viz: etablissements-penitentiaires
@@ -433,11 +507,11 @@ justice:
 
         Ces actions reposent sur le suivi des personnes condamnées, l’accès à la formation et à l’emploi et la préparation à la sortie. Elles mobilisent les services pénitentiaires d’insertion et de probation, les juges de l’application des peines et leurs partenaires.
       sources:
-        - title: "Taux de récidivistes légaux et de réitérants, par nature d'infraction et par année"
+        - title: 'Évolution des taux de récidive légale et de réitération selon la nature de l’infraction'
           dataset: evolution-du-taux-de-recidivistes-legaux-et-de-reiterants
           resource: a7010e76-b8ea-4312-8777-ffba3f61ac2f
           viz: recidivistes-et-reiterants
-        - title: 'Mesures suivies en milieu ouvert par les SPIP au 1er janvier {annee}, par catégorie et type de mesure'
+        - title: 'Sanctions et mesures suivies hors de prison au 1er janvier {annee}'
           dataset: mesures-post-sentencielles-suivies-en-milieu-ouvert-par-les-spip
           resource: 70c06661-0bd2-490c-b6ce-def86682ef6b
           viz: mesures-milieu-ouvert

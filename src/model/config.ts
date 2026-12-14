@@ -215,12 +215,24 @@ type FooterLinkList = {
   links: FooterExternalLink[]
 }
 
+// a logo of the footer's partners band (DSFR "partenaires")
+type FooterPartner = {
+  name: string
+  href: string
+  logo: string
+}
+
 export type FooterConf = {
   logo?: FooterLogo
   phrase?: string
   external_links?: FooterExternalLink[]
   mandatory_links?: FooterMandatoryLink[]
   link_lists?: FooterLinkList[]
+  partners?: {
+    title?: string
+    main?: FooterPartner
+    sub?: FooterPartner[]
+  }
 }
 
 export type SurveyConf = {
