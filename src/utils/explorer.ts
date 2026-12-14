@@ -16,14 +16,20 @@ let stored: ReturnType<typeof useStorage<boolean>>
 
 export function useResourceExplorer() {
   stored ??= useStorage('resources_explorer_enabled', false)
+  const forced = computed(
+    () => useDatasetsConf().resources_explorer_forced === true
+  )
   // Whether this site opted into the explorer at all, independent of the user's own toggle.
   const eligible = computed(
-    () => useDatasetsConf().resources_explorer_enabled === true
+    () => forced.value || useDatasetsConf().resources_explorer_enabled === true
   )
-  const enabled = computed(() => eligible.value && stored.value)
+  const enabled = computed(
+    () => forced.value || (eligible.value && stored.value)
+  )
 
   return {
     eligible,
+    forced,
     enabled,
     setEnabled: (value: boolean) => (stored.value = value)
   }

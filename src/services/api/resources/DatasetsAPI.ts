@@ -1,5 +1,6 @@
+import type { CustomParams } from '@/model/api'
 import type { DatasetV2Response } from '@/model/dataset'
-import type { ResourceResponse } from '@/model/resource'
+import type { ResourceResponse, SingleResourceResponse } from '@/model/resource'
 import DatagouvfrAPI from '@/services/api/DatagouvfrAPI'
 
 export default class DatasetsAPI extends DatagouvfrAPI {
@@ -25,6 +26,21 @@ export default class DatasetsAPI extends DatagouvfrAPI {
         type,
         page_size: pageSize
       }
+    })
+  }
+
+  /**
+   * Get a resource and its dataset id, from the resource id only (API v2)
+   */
+  async getResource(
+    resourceId: string,
+    params: CustomParams = {}
+  ): Promise<SingleResourceResponse> {
+    return await this.request({
+      url: `${this.url()}/resources/${resourceId}/`,
+      method: 'get',
+      toasted: true,
+      ...params
     })
   }
 

@@ -22,4 +22,6 @@ export interface EcologieHomepageConf {
   thematic_tags: EcologieHomepageThematicTag[]
   about_text: string
   news: EcologieHomepageNewsItemConf[]
+  // show the territory select next to the hero search bar
+  territory_search_enabled?: boolean
 }

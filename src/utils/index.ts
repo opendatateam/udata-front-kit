@@ -41,7 +41,11 @@ export const fromMarkdown = (value: string | null, inline: boolean = false) => {
   const fn = inline ? marked.parseInline : marked.parse
   const parsed = fn(value, markedOptions)
   // type cast to string because we don't use async mode of marked
-  return { html: DOMPurify.sanitize(parsed as string), headings }
+  // style attributes would be blocked by CSP style-src 'self'
+  return {
+    html: DOMPurify.sanitize(parsed as string, { FORBID_ATTR: ['style'] }),
+    headings
+  }
 }
 
 /**
