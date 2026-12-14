@@ -16,7 +16,7 @@ import {
   type TabularRow
 } from '@/custom/justice/utils/tabular'
 
-// shared by the files with one row per year and category, stacked with their total, or as lines
+// shared by the files with one row per year and category, stacked with their total (bars or areas), or as lines
 const props = withDefaults(
   defineProps<{
     resourceId: string
@@ -29,11 +29,13 @@ const props = withDefaults(
     categories: { key: string; color: string }[]
     // one line per category, for categories that don't add up
     lines?: boolean
+    // stacked areas instead of stacked bars
+    areas?: boolean
     yTitle: string
     // what is shown, for the accessible label (e.g. "des décisions … par mode de décision")
     subject: string
   }>(),
-  { yearColumn: 'annee', lines: false }
+  { yearColumn: 'annee', lines: false, areas: false }
 )
 
 const rows = ref<TabularRow[]>([])
@@ -53,7 +55,7 @@ const series = computed<ChartSeries[]>(() =>
   props.categories.map(({ key, color }) => ({
     label: key,
     color,
-    kind: props.lines ? 'line' : undefined,
+    kind: props.lines ? 'line' : props.areas ? 'area' : undefined,
     data: years.value.map((year) => {
       const perYear = counts.value.get(normalizeLabel(key))
       // lines: a missing year is a gap
@@ -80,7 +82,7 @@ const chartHeight = useChartHeight()
       :stack-total="!lines"
       :x-every="years.length > 10 ? 5 : 0"
       :y-title="yTitle"
-      :accessible-label="`${lines ? 'Courbes' : 'Histogramme empilé'} ${subject}, de ${years[0]} à ${years[years.length - 1]}`"
+      :accessible-label="`${lines ? 'Courbes' : areas ? 'Aires empilées' : 'Histogramme empilé'} ${subject}, de ${years[0]} à ${years[years.length - 1]}`"
       :height="chartHeight"
     />
   </ChartState>

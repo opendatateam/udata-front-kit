@@ -213,6 +213,7 @@ export const vizComponents: Record<string, VizEntry> = {
         { key: 'CRPC', color: PURPLE },
         { key: 'Ordonnances pénales', color: TEAL }
       ],
+      areas: true,
       yTitle: 'Nombre de décisions',
       subject: 'des décisions des tribunaux correctionnels par mode de décision'
     }
