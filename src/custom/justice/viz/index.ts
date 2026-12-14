@@ -130,7 +130,7 @@ export const vizComponents: Record<string, VizEntry> = {
   },
   'affaires-conseils-de-prudhommes': {
     component: CaseFlows,
-    props: { jurisdiction: 'des conseils de prud’hommes' }
+    props: { jurisdiction: 'des conseils de prud’hommes', lines: true }
   },
   'delais-conseils-de-prudhommes': {
     component: CaseDelays,
@@ -157,7 +157,8 @@ export const vizComponents: Record<string, VizEntry> = {
     component: CaseFlows,
     props: {
       jurisdiction: 'des cours d’appel, au fond',
-      only: { column: 'affaire_type', value: 'Au fond' }
+      only: { column: 'affaire_type', value: 'Au fond' },
+      lines: true
     }
   },
   'affaires-cour-de-cassation': {
@@ -314,7 +315,7 @@ export const vizComponents: Record<string, VizEntry> = {
   },
   'affaires-assistance-educative': {
     component: CaseFlows,
-    props: { jurisdiction: 'en assistance éducative' }
+    props: { jurisdiction: 'en assistance éducative', lines: true }
   },
   'mesures-assistance-educative': {
     component: StackedCategories,
@@ -340,7 +341,8 @@ export const vizComponents: Record<string, VizEntry> = {
         { column: 'mineurs_suivis', label: 'Mineurs suivis' },
         { column: 'mesures_en_cours', label: 'Mesures en cours' }
       ],
-      yTitle: 'Nombre au 31 décembre'
+      yTitle: 'Nombre au 31 décembre',
+      lines: true
     }
   },
   'delais-parquet-mineurs': {

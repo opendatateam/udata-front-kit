@@ -18,7 +18,7 @@ import {
   type TabularRow
 } from '@/custom/justice/utils/tabular'
 
-// shared by the files with two counts per year, side by side (by default `affaires_nouvelles;affaires_terminees`)
+// shared by the files with two counts per year, as bars side by side or lines (by default `affaires_nouvelles;affaires_terminees`)
 const props = withDefaults(
   defineProps<{
     resourceId: string
@@ -30,12 +30,14 @@ const props = withDefaults(
     yearColumn?: 'annee' | 'date'
     // keeps the rows having this value, for files with one row per year and type
     only?: { column: string; value: string }
-    // the two bar series, in that order
+    // the two series, in that order
     bars?: [
       { column: string; label: string },
       { column: string; label: string }
     ]
     yTitle?: string
+    // lines instead of bars, for long time spans
+    lines?: boolean
   }>(),
   {
     fromYear: undefined,
@@ -45,7 +47,8 @@ const props = withDefaults(
       { column: 'affaires_nouvelles', label: 'Affaires nouvelles' },
       { column: 'affaires_terminees', label: 'Affaires terminées' }
     ],
-    yTitle: "Nombre d'affaires"
+    yTitle: "Nombre d'affaires",
+    lines: false
   }
 )
 
@@ -69,6 +72,7 @@ const series = computed<ChartSeries[]>(() =>
   props.bars.map(({ column, label }, index) => ({
     label,
     color: COLORS[index],
+    kind: props.lines ? 'line' : undefined,
     data: valuesOf(column)
   }))
 )
@@ -101,7 +105,7 @@ const chartHeight = useChartHeight()
       :series="series"
       :x-every="years.length > 10 ? 5 : 0"
       :y-title="yTitle"
-      :accessible-label="`Histogramme des ${bars.map((bar) => bar.label.toLowerCase()).join(' et des ')} ${jurisdiction}, de ${years[0]} à ${years[years.length - 1]}`"
+      :accessible-label="`${lines ? 'Courbes' : 'Histogramme'} des ${bars.map((bar) => bar.label.toLowerCase()).join(' et des ')} ${jurisdiction}, de ${years[0]} à ${years[years.length - 1]}`"
       :height="chartHeight"
     />
   </ChartState>
