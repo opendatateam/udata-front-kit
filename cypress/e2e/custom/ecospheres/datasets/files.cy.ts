@@ -7,7 +7,7 @@ describe('Dataset Page - Fichiers Tab', () => {
     cy.mockStaticDatagouv()
   })
 
-  it('should display resources with the old navigation', () => {
+  it('should display resources with the resources explorer, without the opt-in banner', () => {
     const dataset = datasetFactory.one()
     const resource = resourceFactory.one({
       overrides: { title: 'Test resource' }
@@ -16,30 +16,11 @@ describe('Dataset Page - Fichiers Tab', () => {
 
     cy.visit(`/datasets/${dataset.slug}`)
     cy.contains('Test resource').should('be.visible')
+    cy.contains('nouvelle navigation dans les ressources').should('not.exist')
   })
 
-  it('should display resources with the new resources explorer enabled', () => {
-    cy.window().then((win) => {
-      win.localStorage.setItem('resources_explorer_enabled', 'true')
-    })
-
-    const dataset = datasetFactory.one()
-    const resource = resourceFactory.one({
-      overrides: { title: 'Test resource' }
-    })
-    cy.mockDatasetAndRelatedObjects(dataset, [resource])
-
-    cy.visit(`/datasets/${dataset.slug}`)
-    // Confirms the new explorer actually mounted, not just that the resource is visible.
-    cy.contains("Revenir sur l'ancienne navigation").should('be.visible')
-    cy.contains('Test resource').should('be.visible')
-  })
-
-  it('should copy the on-site resource link when using the new resources explorer', () => {
-    cy.window().then((win) => {
-      win.localStorage.setItem('resources_explorer_enabled', 'true')
-    })
-
+  // The on-site link is only built by the explorer, so this also confirms it mounted.
+  it('should copy the on-site resource link from the resources explorer', () => {
     const dataset = datasetFactory.one()
     const resource = resourceFactory.one({
       overrides: { title: 'Test resource' }

@@ -59,7 +59,8 @@ export type ChartSeries = {
   label: string
   data: (number | null)[]
   color: string
-  kind?: 'bar' | 'line'
+  // area: a line filled down to the series below, for stacked charts
+  kind?: 'bar' | 'line' | 'area'
   // plots the series in a small panel below the main one (`lowerTitle`, `lowerFormat`)
   panel?: 'lower'
 }
