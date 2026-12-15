@@ -18,6 +18,9 @@ minimumReleaseAgeExclude:
 # Enforce pnpm usage - fail if npm or yarn is used
 engineStrict: true
 
+# Security: fail pnpm run/exec on outdated node_modules instead of auto-installing (pnpm 11 default)
+verifyDepsBeforeRun: error
+
 allowBuilds:
   '@scarf/scarf': false
   '@sentry/cli': false
