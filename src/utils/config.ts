@@ -4,6 +4,7 @@ import type {
   NetworkConf,
   NetworkEntriesConf,
   NetworksConf,
+  PageListConf,
   PagesConf,
   SurveyConf,
   TopicsConf,
@@ -51,6 +52,17 @@ export const useTopicsConf = (): TopicsConf => {
 
 // Get debounce value or set default.
 export const debounceWait: number = config.website.default_debounce_wait ?? 600
+
+// levels/zones restricting geozone suggestions, from the page's geozone filter
+export const geozoneFilterScope = (
+  pageConf: PageListConf
+): { levels?: string[]; zones?: string[] } => {
+  const filter = pageConf.filters.find((f) => f.type === 'geozone')
+  return {
+    ...(filter?.levels?.length ? { levels: filter.levels } : {}),
+    ...(filter?.zones?.length ? { zones: filter.zones } : {})
+  }
+}
 
 export const usePageConf = (pageId: string) => {
   const pagesConf: PagesConf = config.pages
