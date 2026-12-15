@@ -90,11 +90,7 @@ describe('Indicator Viz', () => {
     })
 
     // The chart loads its own resources; it used to rely on the Fichiers tab's mount, which never happens with the explorer enabled.
-    it('should still display the previsualisation when the new resources explorer is enabled', () => {
-      cy.window().then((win) => {
-        win.localStorage.setItem('resources_explorer_enabled', 'true')
-      })
-
+    it('should still display the previsualisation with the resources explorer', () => {
       const indicatorWithViz = createIndicator(
         {},
         { enable_visualization: true }
