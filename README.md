@@ -17,6 +17,12 @@ Chaque verticale est configurée dans un fichier `config.yaml` stocké sous [`co
 La variable d'environnement `VITE_SITE_ID` permet de définir la configuration utilisée au lancement de l'application.
 Cette variable peut être définie dans le fichier [`.env`](.env) ou ses dérivés.
 
+Pour travailler sur une autre verticale que celle par défaut sans modifier `.env`, créer un fichier `.env.local` à la racine du projet (non versionné) :
+
+```sh
+VITE_SITE_ID=meteo-france
+```
+
 Les valeurs propres à un environnement de déploiement (`demo`, `preprod`, `prod`) sont surchargées dans `configs/{site}/env/{env}.yaml` : voir [Configuration par environnement](#configuration-par-environnement).
 
 ## 🚀 Développement
@@ -129,42 +135,6 @@ pnpm run hint
 ```sh
 pnpm run format
 ```
-
-### Développement avec agent-vm
-
-[agent-vm](https://github.com/sylvinus/agent-vm) permet de lancer un agent IA dans une VM Lima isolée avec le serveur de développement prêt à l'emploi.
-
-**Installation (une seule fois) :**
-
-```sh
-git clone https://github.com/sylvinus/agent-vm.git
-cd agent-vm
-echo "source $(pwd)/agent-vm.sh" >> ~/.zshrc   # zsh
-echo "source $(pwd)/agent-vm.sh" >> ~/.bashrc  # bash
-agent-vm setup  # creates a base VM
-```
-
-**Configuration du site (optionnel) :**
-
-Créer un fichier `.env.local` à la racine du projet (non versionné) :
-
-```sh
-VITE_SITE_ID=ecospheres
-```
-
-**Lancement :**
-
-```sh
-agent-vm claude
-agent-vm opencode
-agent-vm codex
-```
-
-:warning: Par défaut, `agent-vm` lance l'agent avec toutes les permissions possibles (e.g. `--dangerously-skip-permissions`).
-
-Au démarrage, la VM installe les dépendances puis lance le serveur de développement via [pm2](https://pm2.keymetrics.io/) (redémarrage automatique en cas de crash) sur le port 5173. Le site est accessible sur <http://localhost:5173> et redémarre automatiquement avec les changements dans le code.
-
-Pour aller plus loin (authentification github, clé ssh...), voir [la documentation du runtime.sh de agent-vm](https://github.com/sylvinus/agent-vm#per-user-runtime-agent-vmruntimesh).
 
 ## 🚢 Déploiement
 
