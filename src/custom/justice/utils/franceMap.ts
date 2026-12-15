@@ -7,6 +7,7 @@ import {
 import 'maplibre-gl/dist/maplibre-gl.css'
 
 import '@/custom/justice/utils/franceMap.css'
+import type { LngLatBounds } from '@/custom/justice/utils/geojson'
 
 import '@/utils/maplibreWorker'
 
@@ -43,24 +44,43 @@ const LOCALE = {
     'Utilisez deux doigts pour déplacer la carte.'
 }
 
-export function mountFranceMap(container: HTMLElement) {
+// `inset`: a small fixed map showing exactly these bounds (its box has their aspect), hover only, attribution left to the main map
+export function mountFranceMap(container: HTMLElement, inset?: LngLatBounds) {
   const map = new MapLibreMap({
     container,
     style: MAP_STYLE,
-    center: [2.5, 46.6],
-    zoom: 5,
-    cooperativeGestures: true,
+    locale: LOCALE,
     dragRotate: false,
     pitchWithRotate: false,
-    attributionControl: { compact: true },
-    locale: LOCALE
+    ...(inset
+      ? {
+          bounds: inset,
+          fitBoundsOptions: { padding: 0 },
+          dragPan: false,
+          scrollZoom: false,
+          boxZoom: false,
+          doubleClickZoom: false,
+          touchZoomRotate: false,
+          keyboard: false,
+          attributionControl: false
+        }
+      : {
+          center: [2.5, 46.6],
+          zoom: 5,
+          cooperativeGestures: true,
+          attributionControl: { compact: true }
+        })
   })
   const popup = new Popup({
     closeButton: false,
     closeOnClick: false,
     offset: 12
   })
-  const resizeObserver = new ResizeObserver(() => map.resize())
+  const resizeObserver = new ResizeObserver(() => {
+    map.resize()
+    // insets keep their whole territory in view at any width
+    if (inset) map.fitBounds(inset, { padding: 0, animate: false })
+  })
   resizeObserver.observe(container)
 
   function destroy() {

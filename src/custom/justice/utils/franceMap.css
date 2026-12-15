@@ -12,3 +12,8 @@
   display: block;
   margin-bottom: 0.15rem;
 }
+
+/* a court name is wider than an inset: its popup may spill over the neighbouring insets */
+.france-map--inset.maplibregl-map {
+  overflow: visible;
+}

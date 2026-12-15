@@ -9,7 +9,7 @@ export type MapFeature = Feature<
   Record<string, string | number | null>
 >
 
-type LngLatBounds = [[number, number], [number, number]]
+export type LngLatBounds = [[number, number], [number, number]]
 
 export async function fetchResourceGeoJson(
   resourceId: string
@@ -77,4 +77,55 @@ export function metroBounds(
     features,
     (lon, lat) => lon >= -12 && lon <= 15 && lat >= 40 && lat <= 52
   )
+}
+
+// the DROM covered by the court data, each on its own map inset; frames with some sea, inside Plan IGN's coverage (white tiles beyond)
+export const OVERSEAS: { id: string; label: string; bounds: LngLatBounds }[] = [
+  {
+    id: 'guadeloupe',
+    label: 'Guadeloupe',
+    bounds: [
+      [-61.9, 15.82],
+      [-60.95, 16.55]
+    ]
+  },
+  {
+    id: 'martinique',
+    label: 'Martinique',
+    bounds: [
+      [-61.3, 14.35],
+      [-60.75, 14.92]
+    ]
+  },
+  {
+    id: 'guyane',
+    label: 'Guyane',
+    bounds: [
+      [-54.6, 2.1],
+      [-51.6, 5.8]
+    ]
+  },
+  {
+    id: 'reunion',
+    label: 'La Réunion',
+    bounds: [
+      [55.15, -21.44],
+      [55.87, -20.82]
+    ]
+  },
+  {
+    id: 'mayotte',
+    label: 'Mayotte',
+    bounds: [
+      [44.93, -13.08],
+      [45.34, -12.56]
+    ]
+  }
+]
+
+// width / height of bounds on a Web Mercator map
+export function mercatorAspect([[west, south], [east, north]]: LngLatBounds) {
+  const y = (lat: number) =>
+    Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360))
+  return ((east - west) * Math.PI) / 180 / (y(north) - y(south))
 }

@@ -1,15 +1,13 @@
 <script lang="ts" setup>
-import { type GeoJSONSource, type MapGeoJSONFeature } from 'maplibre-gl'
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed } from 'vue'
 
-import { BLUE, PURPLE } from '@/custom/justice/utils/chartTheme'
+import CourtsMap from '@/custom/justice/components/CourtsMap.vue'
 import {
-  bindHoverPopup,
-  mountFranceMap,
-  popupLines,
-  type FranceMap
-} from '@/custom/justice/utils/franceMap'
-import { metroBounds, type MapFeature } from '@/custom/justice/utils/geojson'
+  mercatorAspect,
+  metroBounds,
+  OVERSEAS,
+  type MapFeature
+} from '@/custom/justice/utils/geojson'
 
 export type JurisdictionLayer = {
   id: string
@@ -21,106 +19,21 @@ const props = defineProps<{
   layers: JurisdictionLayer[]
 }>()
 
-const container = ref<HTMLDivElement | null>(null)
 const selected = defineModel<string>('selected', { required: true })
-let mapHandle: FranceMap | null = null
-let clearHover = () => {}
+
+// insets share a height, their width follows their territory's shape
+const INSET_HEIGHT = 140
 
 const selectedLayer = computed(
   () =>
     props.layers.find((layer) => layer.id === selected.value) ?? props.layers[0]
 )
 
-function currentFeatures(): MapFeature[] {
-  return selectedLayer.value?.features ?? []
-}
+const features = computed(() => selectedLayer.value?.features ?? [])
 
-function showLayer(animate: boolean) {
-  clearHover()
-  const source = mapHandle?.map.getSource('courts')
-  if (source?.type === 'geojson') {
-    ;(source as GeoJSONSource).setData({
-      type: 'FeatureCollection',
-      features: currentFeatures()
-    })
-  }
-  const bounds = metroBounds(currentFeatures())
-  if (bounds && mapHandle) {
-    mapHandle.map.fitBounds(bounds, { padding: 32, animate })
-  }
-}
-
-function initMap() {
-  if (!mapHandle) return
-  const { map } = mapHandle
-  map.addSource('courts', {
-    type: 'geojson',
-    data: { type: 'FeatureCollection', features: currentFeatures() }
-  })
-  map.addLayer({
-    id: 'courts-fill',
-    type: 'fill',
-    source: 'courts',
-    paint: {
-      'fill-color': [
-        'case',
-        ['boolean', ['feature-state', 'hover'], false],
-        BLUE,
-        PURPLE
-      ],
-      'fill-opacity': [
-        'case',
-        ['boolean', ['feature-state', 'hover'], false],
-        0.92,
-        0.45
-      ]
-    }
-  })
-  map.addLayer({
-    id: 'courts-line',
-    type: 'line',
-    source: 'courts',
-    paint: {
-      'line-color': [
-        'case',
-        ['boolean', ['feature-state', 'hover'], false],
-        BLUE,
-        '#ffffff'
-      ],
-      'line-width': [
-        'case',
-        ['boolean', ['feature-state', 'hover'], false],
-        2.5,
-        0.8
-      ]
-    }
-  })
-  clearHover = bindHoverPopup(mapHandle, 'courts', 'courts-fill', popupContent)
-  const bounds = metroBounds(currentFeatures())
-  if (bounds) map.fitBounds(bounds, { padding: 32, animate: false })
-}
-
-function popupContent(feature: MapGeoJSONFeature): HTMLElement {
-  return popupLines([String(feature.properties?.nom ?? '')])
-}
-
-watch(selected, () => {
-  if (!mapHandle?.map.isStyleLoaded() || !mapHandle.map.getSource('courts')) {
-    return
-  }
-  showLayer(true)
-})
-
-onMounted(() => {
-  if (!container.value || currentFeatures().length === 0) return
-  mapHandle = mountFranceMap(container.value)
-  mapHandle.map.on('load', initMap)
-})
-
-onUnmounted(() => {
-  mapHandle?.destroy()
-  mapHandle = null
-})
+const layerLabel = computed(
+  () => selectedLayer.value?.label.toLowerCase() ?? 'juridictions'
+)
 </script>
 
 <template>
@@ -141,10 +54,63 @@ onUnmounted(() => {
       </button>
     </li>
   </ul>
-  <div
-    ref="container"
-    class="france-map"
-    role="application"
-    :aria-label="`Carte des ${selectedLayer?.label.toLowerCase() ?? 'juridictions'}`"
-  />
+  <!-- wide screens: the Hexagone with the DROM beside it, which would otherwise show half of Europe -->
+  <div v-if="features.length" class="maps">
+    <CourtsMap
+      :features="features"
+      :bounds="metroBounds(features)"
+      :accessible-label="`Carte des ${layerLabel}, Hexagone`"
+    />
+    <div>
+      <!-- each DROM on its own small map, at its own scale -->
+      <ul class="overseas fr-raw-list" role="list">
+        <li v-for="territory in OVERSEAS" :key="territory.id">
+          <p class="fr-text--sm fr-mb-1v">{{ territory.label }}</p>
+          <CourtsMap
+            :features="features"
+            :bounds="territory.bounds"
+            inset
+            :style="{
+              height: `${INSET_HEIGHT}px`,
+              width: `${Math.round(INSET_HEIGHT * mercatorAspect(territory.bounds))}px`
+            }"
+            :accessible-label="`Carte des ${layerLabel}, ${territory.label}`"
+          />
+        </li>
+      </ul>
+      <p class="scale-note fr-text--xs fr-mt-1w fr-mb-0">
+        Outre-mer : chaque territoire à sa propre échelle.
+      </p>
+    </div>
+  </div>
 </template>
+
+<style scoped>
+.maps {
+  display: grid;
+  gap: 1rem 1.5rem;
+}
+
+@media (min-width: 62em) {
+  .maps {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
+
+.scale-note {
+  color: var(--text-mention-grey);
+}
+
+.overseas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+}
+
+/* the hovered inset above its neighbours, for its popup */
+.overseas li:hover {
+  position: relative;
+  z-index: 1;
+}
+</style>
