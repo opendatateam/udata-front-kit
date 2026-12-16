@@ -10,6 +10,11 @@ on:
         description: Print the issues to the job summary instead of opening them
         type: boolean
         default: false
+  # Exercises the workflow end to end, in dry run, when it changes
+  pull_request:
+    paths:
+      - .github/workflows/watch-upstream-advisories.yml
+      - .github/scripts/match-advisory.mjs
 
 permissions:
   contents: read
@@ -21,8 +26,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      # Scheduled runs have no inputs, so they never dry run
-      DRY_RUN: ${{ inputs.dry_run == true }}
+      # Pull requests always dry run, scheduled runs never do (they have no inputs)
+      DRY_RUN: ${{ github.event_name == 'pull_request' || inputs.dry_run == true }}
       LOOKBACK_DAYS: 60
       UPSTREAM_REPOS: |
         vitejs/vite
