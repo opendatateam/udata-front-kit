@@ -1,0 +1,90 @@
+# Catches advisories published by upstream repos before (or without) them reaching the GitHub Advisory Database, which Dependabot relies on
+name: Watch upstream advisories
+
+on:
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      LOOKBACK_DAYS: 60
+      UPSTREAM_REPOS: |
+        vitejs/vite
+        vitejs/vite-plugin-vue
+        vitest-dev/vitest
+        vuejs/core
+        vuejs/router
+        vuejs/pinia
+        axios/axios
+        cure53/DOMPurify
+        markedjs/marked
+        maplibre/maplibre-gl-js
+        datagouv/cdata
+        getsentry/sentry-javascript
+        unjs/unhead
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Open an issue for each recent upstream advisory affecting installed versions and missing from the Advisory Database
+        run: |
+          set -euo pipefail
+          since=$(date -u -d "$LOOKBACK_DAYS days ago" +%Y-%m-%dT%H:%M:%SZ)
+          # Reuse the node-semver bundled with npm instead of installing one
+          export SEMVER_PATH="$(npm root -g)/npm/node_modules/semver"
+
+          for upstream in $UPSTREAM_REPOS; do
+            # Fetch into a variable first so a failed request fails the job instead of yielding an empty list
+            json=$(gh api "repos/$upstream/security-advisories?state=published&sort=published&direction=desc&per_page=100" \
+              --jq ".[] | select(.published_at >= \"$since\") | tojson")
+            mapfile -t advisories < <(printf '%s' "$json")
+            echo "$upstream: ${#advisories[@]} advisories published since $since"
+
+            for advisory in "${advisories[@]}"; do
+              ghsa=$(jq -r .ghsa_id <<< "$advisory")
+
+              # Advisories present in the Advisory Database are already covered by Dependabot
+              if gh api "advisories/$ghsa" --silent 2>/dev/null; then
+                continue
+              fi
+
+              matches=$(node .github/scripts/match-advisory.mjs pnpm-lock.yaml <<< "$advisory")
+              if [ -z "$matches" ]; then
+                continue
+              fi
+
+              # Issue title carries the GHSA id, so an existing issue (open or closed) means already reported
+              existing=$(gh issue list --state all --search "\"$ghsa\" in:title" --json number --jq length)
+              if [ "$existing" -gt 0 ]; then
+                continue
+              fi
+
+              title=$(jq -r --arg upstream "$upstream" '"Upstream advisory \(.ghsa_id) (\(.severity)) in \($upstream): \(.summary)"' <<< "$advisory")
+              body=$(jq -r --arg matches "$matches" '[
+                "\(.html_url)",
+                "",
+                "- Severity: \(.severity)",
+                "- CVE: \(.cve_id // "none")",
+                "- Published: \(.published_at)",
+                "",
+                "Installed versions in `pnpm-lock.yaml` affected by this advisory:",
+                "",
+                "| Package | Installed | Vulnerable | Patched |",
+                "|---|---|---|---|",
+                $matches,
+                "",
+                "This advisory is not in the GitHub Advisory Database yet, so Dependabot does not alert on it."
+              ] | join("\n")' <<< "$advisory")
+
+              gh issue create --title "$title" --body "$body" --label security
+              echo "Opened issue for $ghsa ($upstream)"
+            done
+          done
