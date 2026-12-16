@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: '0 7 * * *'
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print the issues to the job summary instead of opening them
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -16,6 +21,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      # Scheduled runs have no inputs, so they never dry run
+      DRY_RUN: ${{ inputs.dry_run == true }}
       LOOKBACK_DAYS: 60
       UPSTREAM_REPOS: |
         vitejs/vite
@@ -92,6 +99,12 @@ jobs:
                 "",
                 "This advisory is not in the GitHub Advisory Database yet, so Dependabot does not alert on it."
               ] | join("\n")' <<< "$advisory")
+
+              if [ "$DRY_RUN" = true ]; then
+                printf '## %s\n\n%s\n\n' "$title" "$body" >> "$GITHUB_STEP_SUMMARY"
+                echo "Would open issue for $ghsa ($upstream)"
+                continue
+              fi
 
               gh issue create --title "$title" --body "$body" --label security
               echo "Opened issue for $ghsa ($upstream)"
