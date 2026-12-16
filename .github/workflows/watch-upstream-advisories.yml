@@ -72,12 +72,10 @@ jobs:
             for advisory in "${advisories[@]}"; do
               ghsa=$(jq -r .ghsa_id <<< "$advisory")
 
-              # Advisories present in the Advisory Database are already covered by Dependabot; only a 404 means absent, any other error fails the job
-              if lookup_error=$(gh api "advisories/$ghsa" --silent 2>&1); then
+              # Reviewed advisories are already covered by Dependabot; the list endpoint returns [] when absent, so any error fails the job (GET /advisories/{id} answers 403, not 404, to GITHUB_TOKEN)
+              reviewed=$(gh api "advisories?ghsa_id=$ghsa&type=reviewed" --jq length)
+              if [ "$reviewed" -gt 0 ]; then
                 continue
-              elif [[ "$lookup_error" != *"HTTP 404"* ]]; then
-                echo "Advisory Database lookup failed for $ghsa: $lookup_error" >&2
-                exit 1
               fi
 
               matches=$(node .github/scripts/match-advisory.mjs "$RUNNER_TEMP/installed.json" <<< "$advisory")
