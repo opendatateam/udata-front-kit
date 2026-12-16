@@ -34,6 +34,15 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: 22.x
+
+      - name: List installed packages from the lockfile
+        run: |
+          corepack enable
+          pnpm ls --lockfile-only --depth Infinity --json > "$RUNNER_TEMP/installed.json"
+
       - name: Open an issue for each recent upstream advisory affecting installed versions and missing from the Advisory Database
         run: |
           set -euo pipefail
@@ -56,7 +65,7 @@ jobs:
                 continue
               fi
 
-              matches=$(node .github/scripts/match-advisory.mjs pnpm-lock.yaml <<< "$advisory")
+              matches=$(node .github/scripts/match-advisory.mjs "$RUNNER_TEMP/installed.json" <<< "$advisory")
               if [ -z "$matches" ]; then
                 continue
               fi
