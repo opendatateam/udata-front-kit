@@ -54,13 +54,56 @@ jobs:
         run: |
           corepack enable
           pnpm ls --lockfile-only --depth Infinity --json > "$RUNNER_TEMP/installed.json"
+          # Reuse the node-semver bundled with npm instead of installing one
+          echo "SEMVER_PATH=$(npm root -g)/npm/node_modules/semver" >> "$GITHUB_ENV"
+
+      - name: Close advisory issues now covered by Dependabot or no longer affecting installed versions
+        run: |
+          set -euo pipefail
+          json=$(gh issue list --state open --label security --search '"Upstream advisory GHSA-" in:title' --limit 200 \
+            --json number,title --jq '.[] | tojson')
+          mapfile -t issues < <(printf '%s' "$json")
+          echo "${#issues[@]} open upstream advisory issues"
+
+          for issue in "${issues[@]}"; do
+            number=$(jq -r .number <<< "$issue")
+            title=$(jq -r .title <<< "$issue")
+            # Titles look like `Upstream advisory <GHSA id> (<severity>) in <owner/repo>: <summary>`
+            if [[ ! "$title" =~ ^Upstream\ advisory\ (GHSA-[a-z0-9-]+)\ \([a-z]+\)\ in\ ([^:]+): ]]; then
+              continue
+            fi
+            ghsa=${BASH_REMATCH[1]}
+            upstream=${BASH_REMATCH[2]}
+
+            reviewed=$(gh api "advisories?ghsa_id=$ghsa&type=reviewed" --jq length)
+            if [ "$reviewed" -gt 0 ]; then
+              comment="This advisory is now in the GitHub Advisory Database (https://github.com/advisories/$ghsa), so Dependabot covers it from here and alerts if installed versions are affected."
+            else
+              advisory=$(gh api "repos/$upstream/security-advisories/$ghsa")
+              matches=$(node .github/scripts/match-advisory.mjs "$RUNNER_TEMP/installed.json" <<< "$advisory")
+              if [ "$(jq -r .state <<< "$advisory")" = withdrawn ]; then
+                comment="This advisory was withdrawn upstream."
+              elif [ -z "$matches" ]; then
+                comment="Installed versions in \`pnpm-lock.yaml\` are no longer affected by this advisory."
+              else
+                continue
+              fi
+            fi
+
+            if [ "$DRY_RUN" = true ]; then
+              printf -- '- Would close #%s (%s): %s\n' "$number" "$ghsa" "$comment" >> "$GITHUB_STEP_SUMMARY"
+              echo "Would close #$number ($ghsa)"
+              continue
+            fi
+
+            gh issue close "$number" --comment "$comment"
+            echo "Closed #$number ($ghsa)"
+          done
 
       - name: Open an issue for each recent upstream advisory affecting installed versions and missing from the Advisory Database
         run: |
           set -euo pipefail
           since=$(date -u -d "$LOOKBACK_DAYS days ago" +%Y-%m-%dT%H:%M:%SZ)
-          # Reuse the node-semver bundled with npm instead of installing one
-          export SEMVER_PATH="$(npm root -g)/npm/node_modules/semver"
 
           for upstream in $UPSTREAM_REPOS; do
             # Fetch into a variable first so a failed request fails the job instead of yielding an empty list
