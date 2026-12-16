@@ -32,11 +32,17 @@ for (const vulnerability of advisory.vulnerabilities ?? []) {
     /,/g,
     ' '
   )
+  // Free-text (e.g. `before 1.23`) or empty ranges can't be evaluated (semver reads '' as `*`), so report them for manual checking
+  const parsable = range.trim() !== '' && semver.validRange(range) !== null
   for (const version of installed.get(vulnerability.package.name) ?? []) {
-    if (semver.satisfies(version, range, { includePrerelease: true })) {
+    if (
+      !parsable ||
+      semver.satisfies(version, range, { includePrerelease: true })
+    ) {
       const patched = vulnerability.patched_versions || 'none'
+      const note = parsable ? '' : ' (unparsed range, check manually)'
       console.log(
-        `| ${vulnerability.package.name} | ${version} | \`${vulnerability.vulnerable_version_range}\` | \`${patched}\` |`
+        `| ${vulnerability.package.name} | ${version} | \`${vulnerability.vulnerable_version_range || 'not given'}\`${note} | \`${patched}\` |`
       )
     }
   }

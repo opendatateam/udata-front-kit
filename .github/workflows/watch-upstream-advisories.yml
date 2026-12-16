@@ -72,9 +72,12 @@ jobs:
             for advisory in "${advisories[@]}"; do
               ghsa=$(jq -r .ghsa_id <<< "$advisory")
 
-              # Advisories present in the Advisory Database are already covered by Dependabot
-              if gh api "advisories/$ghsa" --silent 2>/dev/null; then
+              # Advisories present in the Advisory Database are already covered by Dependabot; only a 404 means absent, any other error fails the job
+              if lookup_error=$(gh api "advisories/$ghsa" --silent 2>&1); then
                 continue
+              elif [[ "$lookup_error" != *"HTTP 404"* ]]; then
+                echo "Advisory Database lookup failed for $ghsa: $lookup_error" >&2
+                exit 1
               fi
 
               matches=$(node .github/scripts/match-advisory.mjs "$RUNNER_TEMP/installed.json" <<< "$advisory")
@@ -89,6 +92,10 @@ jobs:
               fi
 
               title=$(jq -r --arg upstream "$upstream" '"Upstream advisory \(.ghsa_id) (\(.severity)) in \($upstream): \(.summary)"' <<< "$advisory")
+              # Summaries can reach 1024 chars while issue titles are capped at 256
+              if [ "${#title}" -gt 256 ]; then
+                title="${title:0:255}…"
+              fi
               body=$(jq -r --arg matches "$matches" '[
                 "\(.html_url)",
                 "",
