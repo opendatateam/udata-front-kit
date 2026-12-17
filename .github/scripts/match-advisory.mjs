@@ -32,8 +32,11 @@ for (const vulnerability of advisory.vulnerabilities ?? []) {
     /,/g,
     ' '
   )
-  // Free-text (e.g. `before 1.23`) or empty ranges can't be evaluated (semver reads '' as `*`), so report them for manual checking
-  const parsable = range.trim() !== '' && semver.validRange(range) !== null
+  // Free-text (e.g. `before 1.23`), empty (semver reads '' as `*`) or unsatisfiable ranges (e.g. `>= 10, < 15, >= 16, < 16.3` meant as two ranges) can't be evaluated, so report them for manual checking
+  const parsable =
+    range.trim() !== '' &&
+    semver.validRange(range) !== null &&
+    semver.minVersion(range) !== null
   for (const version of installed.get(vulnerability.package.name) ?? []) {
     if (
       !parsable ||
