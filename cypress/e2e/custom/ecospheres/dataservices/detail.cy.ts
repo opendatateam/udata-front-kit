@@ -391,7 +391,7 @@ describe('Dataservices (API) - Detail Page', () => {
       cy.visit(`/dataservices/${archivedDataservice.slug}`)
       cy.wait(`@get_dataservices_${archivedDataservice.slug}`)
 
-      cy.contains('.fr-badge', 'Archivé').should('be.visible')
+      cy.get('h1').parent().contains('Archivé').should('be.visible')
     })
 
     it('should not display a status badge for a public dataservice', () => {
@@ -399,9 +399,11 @@ describe('Dataservices (API) - Detail Page', () => {
       cy.wait(`@get_dataservices_${testDataservice.slug}`)
 
       cy.get('h1').should('contain', testDataservice.title)
-      cy.contains('.fr-badge', 'Archivé').should('not.exist')
-      cy.contains('.fr-badge', 'Brouillon').should('not.exist')
-      cy.contains('.fr-badge', 'Supprimé').should('not.exist')
+      cy.get('h1')
+        .parent()
+        .should('not.contain', 'Archivé')
+        .and('not.contain', 'Brouillon')
+        .and('not.contain', 'Supprimé')
     })
   })
 
