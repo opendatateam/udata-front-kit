@@ -15,6 +15,7 @@ on:
     paths:
       - .github/workflows/watch-upstream-advisories.yml
       - .github/scripts/match-advisory.mjs
+      - .github/scripts/upstream-repos.mjs
 
 permissions:
   contents: read
@@ -31,20 +32,8 @@ jobs:
       LOOKBACK_DAYS: 60
       # Days an advisory gets to reach the Advisory Database (and Dependabot) before an issue is opened; critical ones are reported right away
       GRACE_DAYS: 7
-      UPSTREAM_REPOS: |
-        vitejs/vite
-        vitejs/vite-plugin-vue
-        vitest-dev/vitest
-        vuejs/core
-        vuejs/router
-        vuejs/pinia
-        axios/axios
-        cure53/DOMPurify
-        markedjs/marked
-        maplibre/maplibre-gl-js
-        datagouv/cdata
-        getsentry/sentry-javascript
-        unjs/unhead
+      # Max open advisory issues fetched when looking for ones to close
+      MAX_OPEN_ISSUES: 200
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
@@ -62,7 +51,7 @@ jobs:
       - name: Close advisory issues now covered by Dependabot or no longer affecting installed versions
         run: |
           set -euo pipefail
-          json=$(gh issue list --state open --label security --search '"Upstream advisory GHSA-" in:title' --limit 200 \
+          json=$(gh issue list --state open --label security --search '"Upstream advisory GHSA-" in:title' --limit "$MAX_OPEN_ISSUES" \
             --json number,title --jq '.[] | tojson')
           mapfile -t issues < <(printf '%s' "$json")
           echo "${#issues[@]} open upstream advisory issues"
@@ -107,8 +96,11 @@ jobs:
           set -euo pipefail
           since=$(date -u -d "$LOOKBACK_DAYS days ago" +%Y-%m-%dT%H:%M:%SZ)
           until=$(date -u -d "$GRACE_DAYS days ago" +%Y-%m-%dT%H:%M:%SZ)
+          # Repos of the direct dependencies; advisories are still matched against the whole lockfile
+          upstream_repos=$(node .github/scripts/upstream-repos.mjs package.json)
+          echo "Watching $(wc -l <<< "$upstream_repos") upstream repos"
 
-          for upstream in $UPSTREAM_REPOS; do
+          for upstream in $upstream_repos; do
             # Fetch into a variable first so a failed request fails the job instead of yielding an empty list
             json=$(gh api "repos/$upstream/security-advisories?state=published&sort=published&direction=desc&per_page=100" \
               --jq ".[] | select(.published_at >= \"$since\" and (.published_at <= \"$until\" or .severity == \"critical\")) | tojson")
