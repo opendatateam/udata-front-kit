@@ -1,46 +1,58 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
-import type { PageListConf, PagesListConf } from '@/model/config'
-import { buildLegacyPathsRedirects } from '../legacy'
+import {
+  useGlobalSearchPageRoutes,
+  useTopicAdminPagesRoutes
+} from '@/router/utils'
 
-const page = (
-  object_type: PageListConf['object_type'],
-  legacy_paths?: string[]
-) => ({ object_type, legacy_paths }) as PageListConf
+vi.mock('@/config', () => {
+  const page = (object_type: string, legacy_paths?: string[]) => ({
+    object_type,
+    legacy_paths,
+    title: object_type,
+    filters: []
+  })
+  return {
+    default: {
+      website: {},
+      pages: {
+        datasets: page('datasets', ['donnees']),
+        services: page('dataservices', ['api', 'apis']),
+        collections: page('topics', ['bouquets']),
+        // topics page without admin routes
+        defis: page('topics', ['challenges']),
+        // detail-only page
+        themes: page('topics', ['old-themes'])
+      }
+    }
+  }
+})
 
-const pagesConf: PagesListConf = {
-  datasets: page('datasets', ['donnees']),
-  services: page('dataservices', ['api', 'apis']),
-  collections: page('topics', ['bouquets']),
-  indicators: page('datasets')
-}
+const topicConf = { displayMetadata: true, enableReadMore: true }
 
-const Stub = { template: '<div />' }
-
-// mirrors the routes built by useGlobalSearchPageRoutes and useTopicAdminPagesRoutes
-const makeRouter = () =>
-  createRouter({
+// resolves without navigating, so lazy view components are not loaded
+const resolve = (path: string) => {
+  const router = createRouter({
     history: createMemoryHistory(),
     routes: [
-      ...Object.keys(pagesConf).flatMap((key) => [
-        { path: `/${key}`, component: Stub },
-        { path: `/${key}/:item_id/:tab?`, component: Stub }
-      ]),
-      { path: '/admin/collections/add', component: Stub },
-      { path: '/admin/collections/drafts', component: Stub },
-      ...buildLegacyPathsRedirects(pagesConf),
-      { path: '/:pathMatch(.*)', name: 'not_found', component: Stub }
+      useGlobalSearchPageRoutes({ pageKey: 'datasets' }),
+      useGlobalSearchPageRoutes({ pageKey: 'services' }),
+      useGlobalSearchPageRoutes({ pageKey: 'collections', topicConf }),
+      ...useTopicAdminPagesRoutes({ pageKey: 'collections', topicConf }),
+      useGlobalSearchPageRoutes({ pageKey: 'defis', topicConf }),
+      useGlobalSearchPageRoutes({
+        pageKey: 'themes',
+        topicConf,
+        renderRootPage: false
+      }),
+      { path: '/:pathMatch(.*)', name: 'not_found', component: {} }
     ]
   })
-
-const navigate = async (path: string) => {
-  const router = makeRouter()
-  await router.push(path)
-  return router.currentRoute.value
+  return router.resolve(path)
 }
 
-describe('buildLegacyPathsRedirects', () => {
+describe('legacy_paths redirects', () => {
   it.each([
     // datasets page
     ['/donnees', '/datasets'],
@@ -64,30 +76,22 @@ describe('buildLegacyPathsRedirects', () => {
       '/admin/bouquets/add?theme=mieux-se-loger',
       '/admin/collections/add?theme=mieux-se-loger'
     ],
-    ['/admin/bouquets/drafts', '/admin/collections/drafts']
-  ])('redirects %s to %s', async (from, to) => {
-    expect((await navigate(from)).fullPath).toBe(to)
+    ['/admin/bouquets/drafts', '/admin/collections/drafts'],
+    // topics page without admin routes
+    ['/challenges/my-slug', '/defis/my-slug'],
+    // detail-only page
+    ['/old-themes/my-slug', '/themes/my-slug']
+  ])('redirects %s to %s', (from, to) => {
+    const route = resolve(from)
+    const redirect = route.matched.at(-1)?.redirect
+    expect(typeof redirect).toBe('function')
+    expect((redirect as (to: typeof route) => string)(route)).toBe(to)
   })
 
-  it('does not redirect admin paths for non-topic pages', async () => {
-    expect(buildLegacyPathsRedirects(pagesConf).map((r) => r.path)).toEqual([
-      '/donnees/:rest(.*)?',
-      '/api/:rest(.*)?',
-      '/apis/:rest(.*)?',
-      '/bouquets/:rest(.*)?',
-      '/admin/bouquets/:rest(.*)?'
-    ])
-  })
-
-  it('does not match paths only sharing the legacy prefix', async () => {
-    const route = await navigate('/bouquetsfoo')
-    expect(route.name).toBe('not_found')
-    expect(route.fullPath).toBe('/bouquetsfoo')
-  })
-
-  it('returns no route when no page has legacy paths', () => {
-    expect(buildLegacyPathsRedirects({ datasets: page('datasets') })).toEqual(
-      []
-    )
-  })
+  it.each(['/admin/challenges/add', '/bouquetsfoo'])(
+    'does not redirect %s',
+    (path) => {
+      expect(resolve(path).name).toBe('not_found')
+    }
+  )
 })
