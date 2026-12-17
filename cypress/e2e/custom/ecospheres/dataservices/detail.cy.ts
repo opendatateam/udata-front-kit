@@ -155,7 +155,11 @@ describe('Dataservices (API) - Detail Page', () => {
 
     it('should display contact points when available', () => {
       cy.contains('Contact').should('be.visible')
-      cy.contains('API Support').should('be.visible')
+      cy.contains('a', 'API Support').should(
+        'have.attr',
+        'href',
+        'mailto:api-support@example.com'
+      )
     })
   })
 
@@ -233,7 +237,7 @@ describe('Dataservices (API) - Detail Page', () => {
       // Informations tab content should be visible
       cy.get('#tab-content-informations').should('be.visible')
       cy.contains('Informations techniques').should('be.visible')
-      cy.contains('ID').should('be.visible')
+      cy.contains('dt', 'Identifiant').should('be.visible')
       cy.contains(testDataservice.id).should('be.visible')
     })
   })
@@ -345,7 +349,7 @@ describe('Dataservices (API) - Detail Page', () => {
   })
 
   describe('Access Type And Availability Variations', () => {
-    it('should display "Ouvert avec compte" badge for open_with_account access', () => {
+    it('should display "Ouvert avec un compte" badge for open_with_account access', () => {
       const restrictedDataservice = createMockedDataservice({
         access_type: 'open_with_account'
       })
@@ -353,10 +357,10 @@ describe('Dataservices (API) - Detail Page', () => {
       cy.visit(`/dataservices/${restrictedDataservice.slug}`)
       cy.wait(`@get_dataservices_${restrictedDataservice.slug}`)
 
-      cy.contains('Ouvert avec compte').should('be.visible')
+      cy.contains('Ouvert avec un compte').should('be.visible')
     })
 
-    it('should display "Restreint" badge for restricted access', () => {
+    it('should display "Accès restreint" badge for restricted access', () => {
       const restrictedDataservice = createMockedDataservice({
         access_type: 'restricted',
         authorization_request_url: 'https://example.com/request-access'
@@ -365,11 +369,13 @@ describe('Dataservices (API) - Detail Page', () => {
       cy.visit(`/dataservices/${restrictedDataservice.slug}`)
       cy.wait(`@get_dataservices_${restrictedDataservice.slug}`)
 
-      cy.contains('Restreint').should('be.visible')
-      cy.contains("Faire une demande d'habilitation").should('be.visible')
+      cy.contains('Accès restreint').should('be.visible')
+      cy.contains('a', "Faire une demande d'habilitation")
+        .should('be.visible')
+        .and('have.attr', 'target', '_blank')
     })
 
-    it('should handle dataservice without availability', () => {
+    it('should hide the availability of a dataservice without one', () => {
       const noAvailabilityDataservice = createMockedDataservice({
         availability: null
       })
@@ -377,8 +383,8 @@ describe('Dataservices (API) - Detail Page', () => {
       cy.visit(`/dataservices/${noAvailabilityDataservice.slug}`)
       cy.wait(`@get_dataservices_${noAvailabilityDataservice.slug}`)
 
-      cy.contains('Taux de disponibilité').should('be.visible')
-      cy.contains('Non communiqué').should('be.visible')
+      cy.get('h1').should('contain', noAvailabilityDataservice.title)
+      cy.contains('Taux de disponibilité').should('not.exist')
     })
   })
 
