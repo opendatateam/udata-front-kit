@@ -35,11 +35,11 @@ overrides:
 
 # geopf's Panoramax control is unused: skip installing the viewer and its vulnerable maplibre-gl 5 (GHSA-jrc7-96c5-q579)
 packageExtensions:
-  geopf-extensions-openlayers@1.0.0-beta.15:
+  geopf-extensions-openlayers@1.0.0-beta.16:
     peerDependenciesMeta:
       '@panoramax/web-viewer':
         optional: true
 
 # Render GetCapabilities strings as text and only link http(s) URLs (ported from datagouv/cdata)
 patchedDependencies:
-  geopf-extensions-openlayers@1.0.0-beta.15: patches/geopf-extensions-openlayers@1.0.0-beta.15.patch
+  geopf-extensions-openlayers@1.0.0-beta.16: patches/geopf-extensions-openlayers@1.0.0-beta.16.patch
