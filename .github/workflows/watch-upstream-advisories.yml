@@ -15,7 +15,6 @@ on:
     paths:
       - .github/workflows/watch-upstream-advisories.yml
       - .github/scripts/match-advisory.mjs
-      - .github/scripts/upstream-repos.mjs
 
 permissions:
   contents: read
@@ -45,9 +44,8 @@ jobs:
         run: |
           corepack enable
           pnpm ls --lockfile-only --depth Infinity --json > "$RUNNER_TEMP/installed.json"
-          # Reuse the node-semver and hosted-git-info bundled with npm instead of installing them
+          # Reuse the node-semver bundled with npm instead of installing one
           echo "SEMVER_PATH=$(npm root -g)/npm/node_modules/semver" >> "$GITHUB_ENV"
-          echo "HOSTED_GIT_INFO_PATH=$(npm root -g)/npm/node_modules/hosted-git-info" >> "$GITHUB_ENV"
 
       - name: Close advisory issues now covered by Dependabot or no longer affecting installed versions
         run: |
@@ -97,8 +95,14 @@ jobs:
           set -euo pipefail
           since=$(date -u -d "$LOOKBACK_DAYS days ago" +%Y-%m-%dT%H:%M:%SZ)
           until=$(date -u -d "$GRACE_DAYS days ago" +%Y-%m-%dT%H:%M:%SZ)
-          # Repos of the direct dependencies; advisories are still matched against the whole lockfile
-          upstream_repos=$(node .github/scripts/upstream-repos.mjs package.json)
+          # Repos of the direct dependencies; advisories are still matched against the whole lockfile. npm repo fails on a package without a repository, and awk on one hosted outside GitHub
+          upstream_repos=$(npm repo --browser=false $(jq -r '(.dependencies // {}) + (.devDependencies // {}) | keys[]' package.json) \
+            | awk -F/ '/^https?:\/\// { if ($3 != "github.com") { print "::error::Repository not on GitHub: " $0 > "/dev/stderr"; failed = 1; next } print $4 "/" $5 } END { exit failed }' \
+            | sort -fu)
+          if [ -z "$upstream_repos" ]; then
+            echo "::error::No upstream repo found, npm repo output may have changed"
+            exit 1
+          fi
           echo "Watching $(wc -l <<< "$upstream_repos") upstream repos"
 
           for upstream in $upstream_repos; do
