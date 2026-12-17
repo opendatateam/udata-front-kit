@@ -31,6 +31,8 @@ describe('Home Page Ecologie', () => {
     )
       this.skip()
     cy.mockListApis('datasets')
+    // the datasets list loads the selected zone to display its name
+    cy.mockSpatialZone()
     cy.visit('/')
 
     cy.get('#big-searchbar').type('eau')
