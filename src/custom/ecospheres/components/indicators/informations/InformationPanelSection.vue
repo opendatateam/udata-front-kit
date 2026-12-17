@@ -1,21 +1,18 @@
 <script setup lang="ts">
-defineProps({
-  title: {
-    type: String,
-    default: undefined
-  }
-})
+import { DescriptionList, MetadataTitle } from '@datagouv/components-next'
+
+defineProps<{ title: string }>()
 </script>
 
 <template>
-  <div class="fr-py-2w">
-    <h3 v-if="title" class="subtitle subtitle--uppercase fr-mb-1v">
-      {{ title }}
-    </h3>
-    <p v-if="$slots.description"><slot name="description" /></p>
-    <dl class="fr-p-0 fr-grid-row fr-grid-row--gutters">
+  <!-- TODO: use MetadataSection from @datagouv/components-next once released (> 1.6.0, datagouv/cdata#1404) -->
+  <section class="grid gap-6 py-8">
+    <MetadataTitle>{{ title }}</MetadataTitle>
+    <div v-if="$slots.description" class="text-sm text-gray-title">
+      <slot name="description" />
+    </div>
+    <DescriptionList>
       <slot />
-    </dl>
-    <slot name="description-below" />
-  </div>
+    </DescriptionList>
+  </section>
 </template>
