@@ -1,5 +1,10 @@
-// Usage: node upstream-repos.mjs <package.json> — prints the sorted, unique GitHub `owner/repo` of each direct dependency, as declared in the npm registry
+// Usage: HOSTED_GIT_INFO_PATH=<hosted-git-info dir> node upstream-repos.mjs <package.json> — prints the sorted, unique GitHub `owner/repo` of each direct dependency, as declared in the npm registry
 import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+
+const hostedGitInfo = createRequire(import.meta.url)(
+  process.env.HOSTED_GIT_INFO_PATH
+)
 
 // Packages whose registry entry lacks a GitHub repository
 const OVERRIDES = {
@@ -13,34 +18,31 @@ const names = Object.keys({
   ...manifest.optionalDependencies
 })
 
-// Matches https/git+https/git+ssh/git@ URLs (optionally followed by a path like `/tree/main/...`) and the `github:owner/repo` shorthand
-const GITHUB_REPO =
-  /^(?:github:|(?:git\+)?(?:https?|ssh|git):\/\/(?:[^@/]+@)?github\.com\/|git@github\.com:)([^/]+)\/([^/#]+?)(?:\.git)?(?:[/#].*)?$/
-
-const resolve = async (name) => {
-  if (OVERRIDES[name]) return OVERRIDES[name]
+const repos = new Set()
+// Sequential on purpose: the registry rate-limits bursts
+for (const name of names) {
+  if (OVERRIDES[name]) {
+    repos.add(OVERRIDES[name])
+    continue
+  }
   const response = await fetch(`https://registry.npmjs.org/${name}/latest`)
   if (!response.ok) {
     throw new Error(`${name}: registry answered ${response.status}`)
   }
   const { repository } = await response.json()
   const url = typeof repository === 'string' ? repository : repository?.url
-  // Bare `owner/repo` is npm's shorthand for GitHub
-  const match = /^[^/:]+\/[^/:]+$/.test(url ?? '')
-    ? [null, ...url.split('/')]
-    : GITHUB_REPO.exec(url ?? '')
-  if (!match) {
+  const info = url ? hostedGitInfo.fromUrl(url) : undefined
+  if (info?.type !== 'github') {
     console.error(
       `::warning::${name} has no GitHub repository in the npm registry (${url ?? 'none'}), add it to OVERRIDES in upstream-repos.mjs`
     )
-    return null
+    continue
   }
-  return `${match[1]}/${match[2]}`
+  repos.add(`${info.user}/${info.project}`)
 }
 
-const repos = await Promise.all(names.map(resolve))
 console.log(
-  [...new Set(repos.filter(Boolean))]
+  [...repos]
     .sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))
     .join('\n')
 )

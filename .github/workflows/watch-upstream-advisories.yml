@@ -45,8 +45,9 @@ jobs:
         run: |
           corepack enable
           pnpm ls --lockfile-only --depth Infinity --json > "$RUNNER_TEMP/installed.json"
-          # Reuse the node-semver bundled with npm instead of installing one
+          # Reuse the node-semver and hosted-git-info bundled with npm instead of installing them
           echo "SEMVER_PATH=$(npm root -g)/npm/node_modules/semver" >> "$GITHUB_ENV"
+          echo "HOSTED_GIT_INFO_PATH=$(npm root -g)/npm/node_modules/hosted-git-info" >> "$GITHUB_ENV"
 
       - name: Close advisory issues now covered by Dependabot or no longer affecting installed versions
         run: |
