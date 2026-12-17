@@ -134,10 +134,48 @@ describe('Topic Elements - Factor List Display', () => {
       cy.contains(referencedTopic.name).click()
 
       // Verify navigation occurred to the referenced topic
-      cy.url().should('include', `/bouquets/${referencedTopic.slug}`)
+      cy.url().should('include', `/collections/${referencedTopic.slug}`)
 
       // Verify we're now on the referenced topic page
       cy.contains('h1', referencedTopic.name).should('be.visible')
+    })
+
+    it('should display TopicCard for factors referencing local topics with a legacy path', () => {
+      setupElementTest()
+
+      const referencedTopic = createTestTopic({
+        slug: 'legacy-referenced-topic',
+        name: 'Legacy Referenced Topic Name'
+      })
+
+      const topicRefFactor = factorFactory.one({
+        traits: ['topic_reference'],
+        overrides: {
+          extras: {
+            ['ecospheres' as SiteId]: {
+              uri: `${Cypress.expose('siteConfig').website.seo.canonical_url}/bouquets/${referencedTopic.slug}`,
+              availability: Availability.LOCAL_AVAILABLE,
+              group: 'Test Group'
+            }
+          }
+        }
+      })
+
+      const mainTopic = createTestTopicWithElements([topicRefFactor])
+      mockTopicAndRelatedObjects(mainTopic, {
+        factors: [topicRefFactor],
+        referencedTopics: [referencedTopic]
+      })
+      mockTopicElementsByClass(mainTopic.id, [], [topicRefFactor], [])
+
+      visitTopic(mainTopic.slug)
+      cy.wait('@getElementsNone')
+      expandDisclosureGroup()
+
+      cy.contains(referencedTopic.name).should('be.visible')
+      cy.get('.fr-badge--mention-grey')
+        .should('be.visible')
+        .and('contain.text', 'collection')
     })
 
     it('should display indicator datasets with the Indicateur badge', () => {

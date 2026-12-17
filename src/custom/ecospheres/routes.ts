@@ -1,6 +1,7 @@
 import {
   useContributorsRoutes,
   useGlobalSearchPageRoutes,
+  useLegacyPathsRedirects,
   useTopicAdminPagesRoutes
 } from '@/router/utils'
 import type { RouteRecordRaw } from 'vue-router'
@@ -45,7 +46,7 @@ export const routes: RouteRecordRaw[] = [
       )
   }),
   useGlobalSearchPageRoutes({
-    pageKey: 'bouquets',
+    pageKey: 'collections',
     topicConf,
     datasetCardComponent: async () =>
       await import(
@@ -53,8 +54,9 @@ export const routes: RouteRecordRaw[] = [
       )
   }),
   ...useTopicAdminPagesRoutes({
-    pageKey: 'bouquets',
+    pageKey: 'collections',
     topicConf
   }),
+  ...useLegacyPathsRedirects('collections'),
   ...useContributorsRoutes()
 ]

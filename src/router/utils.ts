@@ -458,6 +458,23 @@ export const useTopicAdminPagesRoutes = ({
   ]
 }
 
+/**
+ * Redirects the page's `legacy_paths` (public and admin URLs) to its current path,
+ * keeping the rest of the URL (subpath, query, hash).
+ */
+export const useLegacyPathsRedirects = (pageKey: string): RouteRecordRaw[] => {
+  const legacyPaths = usePageConf(pageKey).legacy_paths ?? []
+  return legacyPaths.flatMap((legacy) =>
+    ['', '/admin'].map(
+      (prefix): RouteRecordRaw => ({
+        path: `${prefix}/${legacy}/:rest(.*)?`,
+        redirect: (to) =>
+          `${prefix}/${pageKey}${to.fullPath.slice(`${prefix}/${legacy}`.length)}`
+      })
+    )
+  )
+}
+
 interface OrganizationsRoutesOptions {
   // Owning list page path (e.g. /contributors); nests org routes under it to avoid slug collisions.
   listPath?: string

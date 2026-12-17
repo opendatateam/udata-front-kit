@@ -6,7 +6,7 @@ La planification écologique mobilise l’ensemble des acteurs – État, collec
 
 - Un accès centralisé à des [données](https://ecologie.data.gouv.fr/datasets) actualisées, produites par des acteurs de référence.
 - Une sélection d'[indicateurs territoriaux](https://ecologie.data.gouv.fr/indicators) de planification écologique, validés par des experts métiers, accessibles via une API dédiée.
-- Un espace de [partage des usages](https://ecologie.data.gouv.fr/bouquets), afin de diffuser des actions nationales et territoriales concrètes.
+- Un espace de [partage des usages](https://ecologie.data.gouv.fr/collections), afin de diffuser des actions nationales et territoriales concrètes.
 
 Le catalogue est développé par l’[**Ecolab**](https://greentechinnovation.fr/), le laboratoire d’innovation au service de la transition écologique du Commissariat général au développement durable (CGDD), en collaboration avec l’équipe [ **data.gouv**._fr_](http://data.gouv.fr) de la Direction interministérielle du numérique (DINUM).
 

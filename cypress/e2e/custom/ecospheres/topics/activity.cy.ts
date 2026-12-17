@@ -23,12 +23,12 @@ describe('Topic Activity List', () => {
 
     it('should open the Activity tab from the URL once permissions are known', () => {
       const { testTopic } = setupTopicWithExistingFactors()
-      cy.visit(`/bouquets/${testTopic.slug}/activity`)
+      cy.visit(`/collections/${testTopic.slug}/activity`)
 
       cy.get('[role="tab"][aria-selected="true"]').should('contain', 'Activité')
       cy.location('pathname').should(
         'eq',
-        `/bouquets/${testTopic.slug}/activity`
+        `/collections/${testTopic.slug}/activity`
       )
     })
 
@@ -119,7 +119,7 @@ describe('Topic Activity List', () => {
       cy.contains("a ajouté l'élément").should(
         'have.attr',
         'href',
-        `/bouquets/${testTopic.slug}#factor-${testFactors[0].id}`
+        `/collections/${testTopic.slug}#factor-${testFactors[0].id}`
       )
     })
 
