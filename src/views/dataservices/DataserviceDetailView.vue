@@ -1,21 +1,32 @@
 <script setup lang="ts">
 import type { DatasetV2 } from '@datagouv/components-next'
-import { DatasetCard, ReadMore, SimpleBanner } from '@datagouv/components-next'
+import {
+  AccessTypeBadge,
+  AppLink,
+  DatasetCard,
+  DescriptionList,
+  DescriptionListDetails,
+  DescriptionListTerm,
+  FormattedDate,
+  MetadataSidebar,
+  MetadataTitle,
+  ReadMore,
+  SimpleBanner,
+  TechnicalValue
+} from '@datagouv/components-next'
 import { capitalize } from 'vue'
 
 import ContactPoints from '@/components/datasets/ContactPoints.vue'
 import DiscussionsList from '@/components/DiscussionsList.vue'
 import GenericContainer from '@/components/GenericContainer.vue'
 import MetricsStatBoxes from '@/components/MetricsStatBoxes.vue'
-import SidebarItem from '@/components/SidebarItem.vue'
-import SidebarList from '@/components/SidebarList.vue'
 import SidebarOwner from '@/components/SidebarOwner.vue'
 import TabsWithCounts from '@/components/TabsWithCounts.vue'
 import VIconDsfr from '@/components/VIconDsfr.vue'
 import type { BreadcrumbItem } from '@/model/breadcrumb'
 import { useCurrentPageConf, useRouteItem } from '@/router/utils'
 import { useDataserviceStore } from '@/store/DataserviceStore'
-import { descriptionFromMarkdown, formatDate } from '@/utils'
+import { descriptionFromMarkdown } from '@/utils'
 import { useAsyncComponent } from '@/utils/component'
 import { useLabels } from '@/utils/labels'
 import { getStatusBadge } from '@/utils/objectStatus'
@@ -175,75 +186,64 @@ useMeta({
           <div v-html="description"></div>
         </ReadMore>
       </div>
-      <div class="fr-col-12 fr-col-md-4">
-        <SidebarList>
-          <!-- Producer -->
-          <SidebarItem id="producer" term="Producteur">
-            <SidebarOwner :object="dataservice" />
-          </SidebarItem>
-          <!-- contact points -->
-          <SidebarItem
-            v-if="dataservice.contact_points?.length"
-            id="attributions"
-            term="Contact"
-          >
-            <ContactPoints :contact-points="dataservice.contact_points" />
-          </SidebarItem>
-          <!-- last update -->
-          <SidebarItem term="Dernière mise à jour">
-            {{ formatDate(dataservice.metadata_modified_at, 'short') }}
-          </SidebarItem>
-          <!-- rate limiting -->
-          <SidebarItem v-if="dataservice.rate_limiting" term="Limite d'appels">
-            {{ dataservice.rate_limiting }}
-          </SidebarItem>
-          <!-- availability -->
-          <SidebarItem term="Taux de disponibilité">
-            <template v-if="dataservice.availability">
-              {{ dataservice.availability }}%
-            </template>
-            <template v-else>Non communiqué</template>
-          </SidebarItem>
-          <!-- access_type -->
-          <SidebarItem term="Accès">
-            <DsfrBadge
-              v-if="dataservice.access_type === 'open'"
-              type="success"
-              label="Ouvert"
-              class="fr-mb-1v"
-              :no-icon="true"
-            ></DsfrBadge>
-            <DsfrBadge
-              v-if="dataservice.access_type === 'open_with_account'"
-              type="warning"
-              label="Ouvert avec compte"
-              class="fr-mb-1v"
-              :no-icon="true"
-            ></DsfrBadge>
-            <DsfrBadge
-              v-if="dataservice.access_type === 'restricted'"
-              type="warning"
-              label="Restreint"
-              class="fr-mb-1v"
-              :no-icon="true"
-            ></DsfrBadge>
-            <div v-if="dataservice.authorization_request_url" class="fr-mt-0">
-              <a
-                :href="dataservice.authorization_request_url"
-                rel="ugc nofollow noopener"
+      <!-- Row order follows the dataservice sidebar of datagouv/cdata -->
+      <MetadataSidebar class="fr-col-12 fr-col-md-4">
+        <DescriptionList single-column>
+          <div>
+            <DescriptionListTerm>Producteur</DescriptionListTerm>
+            <DescriptionListDetails>
+              <SidebarOwner :object="dataservice" />
+            </DescriptionListDetails>
+          </div>
+          <div v-if="dataservice.contact_points?.length">
+            <DescriptionListTerm>Contact</DescriptionListTerm>
+            <DescriptionListDetails>
+              <ContactPoints :contact-points="dataservice.contact_points" />
+            </DescriptionListDetails>
+          </div>
+          <div>
+            <DescriptionListTerm>Accès</DescriptionListTerm>
+            <DescriptionListDetails class="space-y-1">
+              <AccessTypeBadge
+                v-if="dataservice.access_type"
+                :access-type="dataservice.access_type"
+              />
+              <template v-else>Non spécifié</template>
+              <AppLink
+                v-if="dataservice.authorization_request_url"
+                :to="dataservice.authorization_request_url"
                 target="_blank"
-                class="fr-text--sm fr-link"
-                >Faire une demande d'habilitation</a
+                rel="ugc nofollow noopener"
+                class="block metadata-link"
               >
-            </div>
-          </SidebarItem>
-        </SidebarList>
-        <!-- metrics -->
+                Faire une demande d'habilitation
+              </AppLink>
+            </DescriptionListDetails>
+          </div>
+          <div v-if="dataservice.rate_limiting">
+            <DescriptionListTerm>Limite d'appels</DescriptionListTerm>
+            <DescriptionListDetails>
+              {{ dataservice.rate_limiting }}
+            </DescriptionListDetails>
+          </div>
+          <div v-if="typeof dataservice.availability === 'number'">
+            <DescriptionListTerm>Taux de disponibilité</DescriptionListTerm>
+            <DescriptionListDetails>
+              {{ dataservice.availability }}%
+            </DescriptionListDetails>
+          </div>
+          <div>
+            <DescriptionListTerm>Dernière mise à jour</DescriptionListTerm>
+            <DescriptionListDetails>
+              <FormattedDate :date="dataservice.metadata_modified_at" />
+            </DescriptionListDetails>
+          </div>
+        </DescriptionList>
         <MetricsStatBoxes
           object-type="dataservice"
           :object-id="dataservice.id"
         />
-      </div>
+      </MetadataSidebar>
     </div>
 
     <div
@@ -352,31 +352,34 @@ useMeta({
 
       <!-- Informations -->
       <DsfrTabContent v-bind="tabIds(Tab.INFORMATIONS)">
-        <div class="fr-pb-3w">
-          <h2 class="fr-mb-3w subtitle subtitle--uppercase">
-            Informations techniques
-          </h2>
-          <div class="metadata-list fr-text--sm fr-m-0">
-            <div class="fr-grid-row">
-              <div class="fr-mb-3w fr-col-12 fr-col-md-6">
-                <h3 class="subtitle fr-mb-2v">Création</h3>
-                <div class="fr-text--sm fr-m-0">
-                  {{ formatDate(dataservice.created_at) }}
-                </div>
-              </div>
-              <div class="fr-mb-3w fr-col-12 fr-col-md-6">
-                <h3 class="subtitle fr-mb-2v">ID</h3>
-                <div class="fr-text--sm fr-m-0">{{ dataservice.id }}</div>
-              </div>
-              <div class="fr-mb-3w fr-col-12 fr-col-md-6">
-                <h3 class="subtitle fr-mb-2v">Dernière mise à jour</h3>
-                <div class="fr-text--sm fr-m-0">
-                  {{ formatDate(dataservice.metadata_modified_at) }}
-                </div>
-              </div>
+        <!-- Same content as the DataserviceTechnicalSection of datagouv/cdata -->
+        <!-- TODO: use MetadataSection from @datagouv/components-next once released (> 1.6.0, datagouv/cdata#1404) -->
+        <section class="grid gap-6 py-8">
+          <MetadataTitle as="h2">Informations techniques</MetadataTitle>
+          <DescriptionList>
+            <div>
+              <DescriptionListTerm>Identifiant</DescriptionListTerm>
+              <DescriptionListDetails>
+                <TechnicalValue
+                  :value="dataservice.id"
+                  description="l'identifiant"
+                />
+              </DescriptionListDetails>
             </div>
-          </div>
-        </div>
+            <div>
+              <DescriptionListTerm>Dernière mise à jour</DescriptionListTerm>
+              <DescriptionListDetails>
+                <FormattedDate :date="dataservice.metadata_modified_at" />
+              </DescriptionListDetails>
+            </div>
+            <div>
+              <DescriptionListTerm>Date de création</DescriptionListTerm>
+              <DescriptionListDetails>
+                <FormattedDate :date="dataservice.created_at" />
+              </DescriptionListDetails>
+            </div>
+          </DescriptionList>
+        </section>
       </DsfrTabContent>
     </TabsWithCounts>
   </GenericContainer>
