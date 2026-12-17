@@ -3,6 +3,7 @@ import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import config from '@/config'
 import type { StaticPageConfig } from '@/model/config'
 import { rewriteDiscussionHash } from '@/router/deeplinks'
+import { buildLegacyPathsRedirects } from '@/router/legacy'
 import LocalStorageService from '@/services/LocalStorageService'
 import { useResourceExplorer } from '@/utils/explorer'
 import NotFoundView from '@/views/NotFoundView.vue'
@@ -156,6 +157,7 @@ const routerPromise = siteRoutesPromise.then((site) => {
   routesMap.get('/_design')?.children?.push(...site.designRoutes)
   const routes = Array.from(routesMap.values())
   routes.push(...pages)
+  routes.push(...buildLegacyPathsRedirects(config.pages))
   // catch all 404 (keep at the end of the list)
   routes.push({
     path: '/:pathMatch(.*)',
