@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import { formatDate } from '@/utils'
 import {
   AppLink,
-  CopyButton,
   DateRangeDetails,
-  DescriptionListDetails,
   ExtraAccordion,
-  Tag
+  FormattedDate,
+  MetadataEmptyValue,
+  Tag,
+  TechnicalValue
 } from '@datagouv/components-next'
 import { computed, toRef } from 'vue'
 import type { Indicator } from '../../model/indicator'
-import { UNFILLED_LABEL, useIndicatorExtras } from '../../utils/indicator'
+import { useIndicatorExtras } from '../../utils/indicator'
 import InformationPanelItem from './informations/InformationPanelItem.vue'
 import InformationPanelSection from './informations/InformationPanelSection.vue'
 
@@ -36,88 +36,71 @@ const { unite, mailles } = useIndicatorExtras(indicator)
         title="Couverture géographique"
         :value="spatialCoverage"
       />
-      <InformationPanelItem
-        v-if="indicator.temporal_coverage"
-        title="Couverture temporelle"
-      >
-        <DateRangeDetails :range="indicator.temporal_coverage" />
+      <InformationPanelItem title="Couverture temporelle">
+        <DateRangeDetails
+          v-if="indicator.temporal_coverage"
+          :range="indicator.temporal_coverage"
+        />
+        <MetadataEmptyValue v-else />
       </InformationPanelItem>
     </InformationPanelSection>
 
-    <!-- Détails techniques -->
+    <!-- Détails techniques: identifier, then license, then the rest (order of @datagouv/components-next) -->
     <InformationPanelSection title="Détails techniques">
-      <InformationPanelItem title="Unité" :value="unite" />
-      <InformationPanelItem
-        title="Mailles"
-        :value="mailles.length ? mailles.join(', ') : UNFILLED_LABEL"
-      />
-      <InformationPanelItem
-        title="Date de création"
-        :value="formatDate(indicator.created_at)"
-      />
-      <InformationPanelItem
-        title="Date de mise à jour"
-        :value="formatDate(indicator.last_update)"
-      />
-      <InformationPanelItem
-        v-if="indicator.frequency"
-        title="Fréquence de mise à jour"
-        :value="indicator.frequency.label"
-      />
-      <InformationPanelItem
-        v-if="
-          indicator.extras['ecospheres-indicateurs']
-            .next_expected_update_quarter
-        "
-        title="Prochaine mise à jour attendue"
-        :value="
-          indicator.extras[
-            'ecospheres-indicateurs'
-          ].next_expected_update_quarter.replace('Q', 'T')
-        "
-      />
       <InformationPanelItem title="Identifiant">
-        {{ indicator.id }}
-        <CopyButton
-          class="!-mt-0.5"
-          label="Copier l'identifiant"
-          copied-label="Identifiant copié"
-          :text="indicator.id"
-          variant="icon"
-        />
+        <TechnicalValue :value="indicator.id" description="l'identifiant" />
       </InformationPanelItem>
-      <InformationPanelItem v-if="indicator.license" title="Licence">
+      <InformationPanelItem title="Licence">
+        <!-- TODO: use LicenseValue from @datagouv/components-next once released (> 1.6.0, datagouv/cdata#1406) -->
         <AppLink
-          v-if="indicator.license.url"
+          v-if="indicator.license?.url"
           :to="indicator.license.url"
           class="metadata-link"
         >
           {{ indicator.license.title }}
         </AppLink>
-        <template v-else>{{ indicator.license.title }}</template>
+        <template v-else-if="indicator.license">
+          {{ indicator.license.title }}
+        </template>
+        <MetadataEmptyValue v-else />
+      </InformationPanelItem>
+      <InformationPanelItem title="Unité" :value="unite" />
+      <InformationPanelItem title="Mailles" :value="mailles.join(', ')" />
+      <InformationPanelItem title="Date de création">
+        <FormattedDate :date="indicator.created_at" />
+      </InformationPanelItem>
+      <InformationPanelItem title="Dernière mise à jour">
+        <FormattedDate :date="indicator.last_update" />
       </InformationPanelItem>
       <InformationPanelItem
-        v-if="indicator.tags && indicator.tags.length"
-        title="Mots-clés"
-        is-row
-      >
-        <DescriptionListDetails class="flex flex-wrap gap-2 items-start">
+        title="Fréquence de mise à jour"
+        :value="indicator.frequency?.label"
+      />
+      <InformationPanelItem
+        title="Prochaine mise à jour attendue"
+        :value="
+          indicator.extras[
+            'ecospheres-indicateurs'
+          ].next_expected_update_quarter?.replace('Q', 'T')
+        "
+      />
+      <InformationPanelItem title="Mots-clés" is-row>
+        <div v-if="indicator.tags?.length" class="flex flex-wrap gap-2">
           <Tag v-for="tag in indicator.tags" :key="tag">
             {{ tag }}
           </Tag>
-        </DescriptionListDetails>
+        </div>
+        <MetadataEmptyValue v-else />
       </InformationPanelItem>
     </InformationPanelSection>
 
-    <!-- Extras -->
-    <div class="pt-6">
-      <ExtraAccordion
-        v-if="indicator.extras && Object.keys(indicator.extras).length"
-        button-text="Voir les extras"
-        title-text="Extras"
-        :extra="indicator.extras"
-        title-level="h3"
-      />
-    </div>
+    <!-- Extras: the accordion hides itself without extras -->
+    <ExtraAccordion
+      class="py-4"
+      button-text="Voir les extras"
+      title-text="Extras"
+      :extra="indicator.extras"
+      title-level="h3"
+    />
   </div>
 </template>

@@ -56,7 +56,8 @@ describe('Indicator Detail View', () => {
       cy.mockDatasetAndRelatedObjects(untaggedIndicator)
       cy.visit(`/indicators/${untaggedIndicator.slug}`)
       cy.contains(untaggedIndicator.title).should('be.visible')
-      cy.contains('Non renseigné').should('not.exist')
+      // The header, not the Informations tab, whose empty keywords row holds a screen-reader "Non renseigné"
+      cy.get('h1').parent().should('not.contain', 'Non renseigné')
     })
   })
 
@@ -106,8 +107,8 @@ describe('Indicator Detail View', () => {
         // Date de création
         cy.contains('dt', 'Date de création').parent().contains('2025')
 
-        // Date de mise à jour
-        cy.contains('dt', 'Date de mise à jour').parent().contains('2025')
+        // Dernière mise à jour
+        cy.contains('dt', 'Dernière mise à jour').parent().contains('2025')
 
         // Identifiant
         cy.contains('Identifiant').should('be.visible')
@@ -155,6 +156,12 @@ describe('Indicator Detail View', () => {
     it('should display source producteur and distributeur', () => {
       cy.contains('Producteur 1').should('be.visible')
       cy.contains('Distributeur 1').should('be.visible')
+    })
+
+    it('should display source temporal range', () => {
+      cy.contains('dt', 'Plage temporelle')
+        .parent()
+        .should('contain', '2020 à 2022')
     })
 
     it('should display source URL', () => {
