@@ -9,6 +9,7 @@ import '@gouvminint/vue-dsfr/styles' // Les styles propres aux composants de Vue
 
 import '@datagouv/components-next/dist/components.css'
 import 'vue-sonner/style.css'
+import './assets/missing-utilities.css'
 
 import * as Sentry from '@sentry/vue'
 import { createHead } from '@unhead/vue/client'

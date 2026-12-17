@@ -1,0 +1,9 @@
+/*
+ * Tailwind utilities this project uses but @datagouv/components-next no longer ships in its
+ * precompiled CSS, copied as the library rendered them. Remove once the project compiles its own
+ * Tailwind (opendatateam/udata-front-kit#1525).
+ */
+:where(.space-y-1 > :not(:last-child)) {
+  margin-block-start: 0 !important;
+  margin-block-end: var(--spacing) !important;
+}
