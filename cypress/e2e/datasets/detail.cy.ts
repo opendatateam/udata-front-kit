@@ -51,7 +51,7 @@ describe('Dataset Page - DOI', () => {
     visitInformations(dataset)
 
     cy.contains('a', DOI).should('have.attr', 'href', `https://doi.org/${DOI}`)
-    cy.get('button[aria-label="Copier le DOI"]').should('exist')
+    cy.get('button[aria-label="Copier le lien du DOI"]').should('exist')
   })
 
   it('should display the DOI from the harvest source', () => {
@@ -79,11 +79,9 @@ describe('Dataset Page - DOI', () => {
     visitInformations(dataset)
 
     cy.contains("Ce jeu de données n'a pas de DOI.").should('be.visible')
-    cy.contains('a', 'Demander un DOI sur data.gouv.fr').should(
-      'have.attr',
-      'href',
-      `${dataset.page}/informations`
-    )
+    cy.contains('a', 'Demander un DOI sur data.gouv.fr')
+      .should('have.attr', 'href', `${dataset.page}/informations`)
+      .and('have.attr', 'target', '_blank')
   })
 
   it('should not display the DOI block for a private dataset', () => {
@@ -92,5 +90,58 @@ describe('Dataset Page - DOI', () => {
 
     cy.contains('dt', 'Identifiant').should('be.visible')
     cy.contains('dt', 'DOI').should('not.exist')
+  })
+})
+
+describe('Dataset Page - Sidebar license', () => {
+  const visit = (dataset: DatasetV2) => {
+    cy.mockDatasetAndRelatedObjects(dataset)
+    cy.visit(`/datasets/${dataset.id}`)
+    cy.wait(`@get_datasets_${dataset.id}`)
+    cy.get('h1').should('contain', dataset.title)
+  }
+
+  beforeEach(() => {
+    cy.mockMatomo()
+    cy.mockStaticDatagouv()
+  })
+
+  it('should display the license of an open dataset', () => {
+    visit(datasetFactory.one())
+
+    cy.get('aside[aria-label="Métadonnées"]')
+      .contains('dt', 'Licence')
+      .should('be.visible')
+  })
+
+  it('should not display the license of a restricted dataset', () => {
+    visit(datasetFactory.one({ overrides: { access_type: 'restricted' } }))
+
+    cy.get('aside[aria-label="Métadonnées"]').should('not.contain', 'Licence')
+  })
+})
+
+describe('Dataset Page - Temporality', () => {
+  beforeEach(() => {
+    cy.mockMatomo()
+    cy.mockStaticDatagouv()
+  })
+
+  it('should hide the source dates a harvested dataset does not have', () => {
+    const dataset = datasetFactory.one({
+      overrides: { harvest: { issued_at: '2019-08-09T00:00:00+00:00' } }
+    })
+    cy.mockDatasetAndRelatedObjects(dataset)
+    cy.visit(`/datasets/${dataset.id}`)
+    cy.wait(`@get_datasets_${dataset.id}`)
+    cy.contains('button', 'Informations').click()
+
+    cy.contains('h2, h3', 'Temporalité')
+      .parent()
+      .within(() => {
+        cy.contains('dt', 'Date de publication').should('be.visible')
+        cy.contains('dt', 'Date de création').should('not.exist')
+        cy.contains('dt', 'Dernière révision').should('not.exist')
+      })
   })
 })

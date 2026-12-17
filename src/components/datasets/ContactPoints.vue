@@ -24,7 +24,7 @@ const getLink = (contactPoint: ContactPoint) => {
   } else if (contactPoint.contact_form) {
     return contactPoint.contact_form
   }
-  return '#'
+  return undefined
 }
 
 onMounted(() => {
@@ -33,21 +33,31 @@ onMounted(() => {
 </script>
 
 <template>
-  <p
-    v-for="contactPoint in contactPoints"
-    :key="contactPoint.id"
-    class="fr-text--sm fr-mt-0 fr-mb-1w fr-grid-row no-wrap fr-grid-row--middle"
-  >
-    <a
-      :href="getLink(contactPoint)"
-      rel="ugc noopener"
-      target="_blank"
-      class="fr-text--sm fr-link text-grey-50 text-overflow-ellipsis overflow-hidden"
+  <!-- TODO: use ContactPoint from @datagouv/components-next once released (> 1.6.0, datagouv/cdata#1405) -->
+  <div class="space-y-1">
+    <div
+      v-for="contactPoint in contactPoints"
+      :key="contactPoint.id"
+      class="flex flex-wrap items-baseline gap-x-2 gap-y-1 min-w-0"
     >
-      {{ contactPoint.name || contactPoint.email || contactPoint.contact_form }}
-    </a>
-    <small class="fr-ml-1w fr-text--xs fr-m-0 text-grey-425 f-italic"
-      >({{ getRoleLabel(contactPoint.role) }})</small
-    >
-  </p>
+      <component
+        :is="getLink(contactPoint) ? 'a' : 'span'"
+        :href="getLink(contactPoint)"
+        :rel="getLink(contactPoint) ? 'ugc nofollow noopener' : undefined"
+        :target="getLink(contactPoint) ? '_blank' : undefined"
+        :class="{ 'metadata-link': getLink(contactPoint) }"
+      >
+        {{
+          contactPoint.name ||
+          contactPoint.email ||
+          contactPoint.contact_form ||
+          'Contact non renseigné'
+        }}
+      </component>
+      <span class="sr-only">, </span>
+      <span class="text-gray-secondary text-xs">
+        {{ getRoleLabel(contactPoint.role) }}
+      </span>
+    </div>
+  </div>
 </template>
