@@ -67,7 +67,7 @@ describe('Home Page Ecologie', () => {
       cy.visit('/')
 
       cy.get('.collection-card').contains('a').first().click()
-      cy.url().should('include', '/bouquets/')
+      cy.url().should('include', '/collections/')
     })
   })
 

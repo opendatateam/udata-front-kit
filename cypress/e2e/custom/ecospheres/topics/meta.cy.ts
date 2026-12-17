@@ -18,7 +18,7 @@ describe('Topic detail page meta', () => {
     visitTopic(topic.slug)
 
     const { pages, website } = Cypress.expose('siteConfig')
-    const singular = pages.bouquets.labels.singular
+    const singular = pages.collections.labels.singular
     const capitalizedSingular =
       singular.charAt(0).toUpperCase() + singular.slice(1)
     cy.title().should(
@@ -34,7 +34,7 @@ describe('Topic detail page meta', () => {
     visitTopic(topic.slug)
 
     const { pages, website } = Cypress.expose('siteConfig')
-    const singular = pages.bouquets.labels.singular
+    const singular = pages.collections.labels.singular
     const capitalizedSingular =
       singular.charAt(0).toUpperCase() + singular.slice(1)
     cy.get('[aria-live="assertive"]')
@@ -113,7 +113,7 @@ describe('Topic detail page meta', () => {
 
       cy.get('head link[rel="canonical"]').should(($link) => {
         const href = $link.attr('href')
-        expect(href).to.include('/bouquets/my-test-topic')
+        expect(href).to.include('/collections/my-test-topic')
       })
     })
 
@@ -153,18 +153,18 @@ describe('Topic list page meta', () => {
     cy.mockSpatialZone()
     cy.mockSpatialZonesSuggest()
     cy.mockListApis('topics', [])
-    cy.visit('/bouquets')
+    cy.visit('/collections')
   })
 
   it('should set window title from page meta config', () => {
     const { pages, website } = Cypress.expose('siteConfig')
-    const title = pages.bouquets.meta?.title
+    const title = pages.collections.meta?.title
     cy.title().should('eq', `${title} | ${website.title}`)
   })
 
   it('should announce page title in live region', () => {
     const { pages, website } = Cypress.expose('siteConfig')
-    const title = pages.bouquets.meta?.title
+    const title = pages.collections.meta?.title
     cy.get('[aria-live="assertive"]')
       .find('li')
       .first()

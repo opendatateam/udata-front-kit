@@ -32,7 +32,7 @@ describe('a11y contrast testing', () => {
     '/': '#main-content',
     '/datasets': 'p[role="status"]',
     '/dataservices': 'p[role="status"]',
-    '/bouquets': 'p[role="status"]',
+    '/collections': 'p[role="status"]',
     '/indicators': 'p[role="status"]'
   }
 

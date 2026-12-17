@@ -45,7 +45,7 @@ export const routes: RouteRecordRaw[] = [
       )
   }),
   useGlobalSearchPageRoutes({
-    pageKey: 'bouquets',
+    pageKey: 'collections',
     topicConf,
     datasetCardComponent: async () =>
       await import(
@@ -53,7 +53,7 @@ export const routes: RouteRecordRaw[] = [
       )
   }),
   ...useTopicAdminPagesRoutes({
-    pageKey: 'bouquets',
+    pageKey: 'collections',
     topicConf
   }),
   ...useContributorsRoutes()

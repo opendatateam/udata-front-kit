@@ -34,7 +34,7 @@ website:
     # sitemap.xml content (consumed by udata-front-kit-seo)
     sitemap_xml:
       topics_pages:
-        - bouquets
+        - collections
       datasets_pages:
         - indicators
       dataservices_pages: []
@@ -136,7 +136,7 @@ website:
     - text: API
       to: /dataservices
     - text: Collections thématiques
-      to: /bouquets
+      to: /collections
     - text: Contributeurs
       to: /contributors
     - text: À propos
@@ -166,7 +166,7 @@ website:
     - name: Accueil
       path: /
     - name: Collections thématiques
-      path: /bouquets
+      path: /collections
     - name: Toutes les données
       path: /datasets
     - name: API
@@ -201,7 +201,7 @@ website:
     # TODO: better place for that?
     add_to_topic:
       enable: true
-      page: bouquets
+      page: collections
     open_in_qgis: true
     # similar to QUALITY_METADATA_BACKEND_IGNORE on data.gouv.fr
     harvest_backends_quality_warning:
@@ -219,7 +219,7 @@ website:
 organizations:
   datasets: https://raw.githubusercontent.com/opendatateam/udata-front-kit-universe/refs/heads/artifacts/dist/ecospheres-demo/organizations-datasets.json
   dataservices: https://raw.githubusercontent.com/opendatateam/udata-front-kit-universe/refs/heads/artifacts/dist/ecospheres-demo/organizations-dataservices.json
-  bouquets: https://raw.githubusercontent.com/opendatateam/udata-front-kit-universe/refs/heads/artifacts/dist/ecospheres-demo/organizations-bouquets.json
+  collections: https://raw.githubusercontent.com/opendatateam/udata-front-kit-universe/refs/heads/artifacts/dist/ecospheres-demo/organizations-bouquets.json
   page: # organizations.page is a special case of config.pages
     breadcrumb_title: Contributeurs
     labels:
@@ -344,6 +344,8 @@ definitions: &definitions
 #
 # pages:
 #   {page_id}:                        # page identifier, acts as a slug /{page_id}/{object_id?}
+#     legacy_paths: {list[string]?}   # former {page_id} slugs, /{legacy}/* and /admin/{legacy}/* redirect to /{page_id}/* and /admin/{page_id}/*
+#                                     # (keeping query and hash) when those routes exist; stored topic references to /{legacy}/{slug} still resolve
 #     list_all: {bool}                # whether to have a list view or not
 #     universe_query: {dict}          # used to define a "universe" on a given {page_id}, through query args
 #     search_params: {dict?}          # static API params added to every list page search, not part of the universe (e.g. include_geozone_ancestors: true)
@@ -625,9 +627,11 @@ pages:
         name: Date de mise à jour
         type: last_update_range
       - *filter_org
-  # BOUQUETS
-  bouquets:
+  # COLLECTIONS
+  collections:
     object_type: topics
+    legacy_paths:
+      - bouquets
     list_all: true
     universe_query:
       tag: univers-ecospheres
