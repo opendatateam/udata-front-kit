@@ -45,7 +45,7 @@ website:
     meta_description: solidarites.data.gouv.fr référence et centralise les données du domaine de la santé.
   footer:
     logo:
-    phrase: 'Ce site est une déclinaison thématique de data.gouv.fr sur les données relatives au domaine de la solidarité, réalisé par le ministère de la Santé'
+    phrase: "Ce site est une déclinaison thématique de data.gouv.fr sur les données relatives au domaine des solidarités, réalisé par le ministère de la santé, des familles, de l'autonomie et des personnes handicapées"
     external_links:
       - label: 'data.gouv.fr'
         href: 'https://data.gouv.fr'
@@ -53,6 +53,8 @@ website:
         href: 'https://numerique.gouv.fr/'
       - label: 'sante.gouv.fr'
         href: 'https://sante.gouv.fr/'
+      - label: 'solidarites.gouv.fr'
+        href: 'https://solidarites.gouv.fr/'
     mandatory_links:
       - label: 'Mentions légales'
         to: '/mentions-legales'
@@ -249,9 +251,9 @@ solidarites:
           url:
           image_url:
           description: |
-            Découvrez Solidarités Data, le nouveau portail qui facilite l’accès, la compréhension
-            et la réutilisation des données publiques du champ des solidarités, ainsi que des
-            ressources et outils pour les explorer.
+            Lancement du portail solidarites.data.gouv.fr : Bienvenue sur solidarites.data.gouv.fr,
+            le nouveau portail qui facilite l’accès, la compréhension et la réutilisation des données publiques
+            du champ des solidarités, ainsi que des ressources et outils pour les explorer.
   # OUTILS
   outils:
     outils:
@@ -312,16 +314,16 @@ solidarites:
       - title: '2eme Rendez-vous des Données de Solidarités : le portail Géofragilité'
         date: 17 décembre 2026, de 9h à 10h
         description: |
-          Le 17 décembre 2026, participez au deuxième Rendez-vous des Données de
-          Solidarités pour découvrir le portail Géofragilité.
-        href: https://www.eventbrite.fr/e/billets-les-rendez-vous-des-donnees-des-solidarites-1998754332012
-        href_title: Lien d'inscription
+          Le 17 décembre 2026, le deuxième Rendez-vous des Données de
+          Solidarités s'est tenu pour découvrir le portail Géofragilité.
+        href: https://fichiers.numerique.gouv.fr/explorer/items/files/1b4bcb14-7ca9-4332-a2ea-a505c0587724
+        href_title: Revisionnez le webinaire
         img: /static/solidarites/assets/webinaires/webinaires-decembre_geofragilite.png
       - title: '1er Rendez-vous des Données de Solidarités : les indicateurs sociaux départementaux'
         date: 19 novembre 2026, de 9h à 10 h
         description: |
-          Le 19 novembre 2026, participez au premier Rendez-vous des Données de
-          Solidarités pour découvrir les indicateurs sociaux départementaux (ISD), les
+          Le 19 novembre 2026, le premier Rendez-vous des Données de
+          Solidarités s'est tenu pour découvrir les indicateurs sociaux départementaux (ISD), les
           nouveaux jeux de données et l’outil de datavisualisation VILAS de la DREES.
         href: https://fichiers.numerique.gouv.fr/explorer/items/files/06ee876a-16ab-485b-8973-344f46e17a59
         href_title: Revisionnez le webinaire
