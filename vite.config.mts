@@ -1,4 +1,5 @@
 import { sentryVitePlugin } from '@sentry/vite-plugin'
+import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'
 import { resolve } from 'path'
@@ -67,6 +68,7 @@ export default defineConfig(({ mode }) => {
       __SITE_CONFIG__: JSON.stringify(config)
     },
     plugins: [
+      tailwindcss(),
       vueDevTools(),
       vue({
         template: {

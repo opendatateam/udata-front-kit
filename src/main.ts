@@ -7,8 +7,8 @@ import '@gouvfr/dsfr/dist/utility/utility.main.min.css' // Classes utilitaires 
 import VueDsfr from '@gouvminint/vue-dsfr'
 import '@gouvminint/vue-dsfr/styles' // Les styles propres aux composants de VueDsfr
 
-import '@datagouv/components-next/dist/components.css'
 import 'vue-sonner/style.css'
+import './assets/tailwind.css'
 
 import * as Sentry from '@sentry/vue'
 import { createHead } from '@unhead/vue/client'
