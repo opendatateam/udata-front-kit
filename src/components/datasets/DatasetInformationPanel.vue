@@ -73,7 +73,7 @@ const goToHarvester = (sourceId: string) => {
             label="Copier le DOI"
             copied-label="DOI copié !"
             :text="doi"
-            :hide-label="true"
+            variant="icon"
           />
         </DescriptionListDetails>
         <DescriptionListDetails
