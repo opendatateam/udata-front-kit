@@ -216,15 +216,19 @@ Cypress.Commands.add('mockTagsSuggest', () => {
 })
 
 Cypress.Commands.add('mockSpatialZone', () => {
+  // the API answers a GeoJSON feature (without geometry)
   cy.intercept('GET', datagouvUrlRegex('spatial/zone/fr:commune:75056'), {
     statusCode: 200,
     body: {
       id: 'fr:commune:75056',
-      name: 'Paris',
-      code: '75056',
-      level: 'fr:commune',
-      population: 2161000,
-      area: 105.4
+      type: 'Feature',
+      properties: {
+        name: 'Paris',
+        code: '75056',
+        level: 'fr:commune',
+        slug: 'paris',
+        uri: 'http://id.insee.fr/geo/commune/75056'
+      }
     }
   }).as('get_spatial_zone')
 })
