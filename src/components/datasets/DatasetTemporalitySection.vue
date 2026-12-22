@@ -7,6 +7,7 @@ import {
   DateRangeDetails,
   DescriptionListDetails,
   DescriptionListTerm,
+  MetadataTitle,
   useFormatDate
 } from '@datagouv/components-next'
 
@@ -24,8 +25,9 @@ const modifiedLabel = harvest ? 'révision' : 'mise à jour'
 </script>
 
 <template>
-  <div class="space-y-1 py-6">
-    <h3 class="uppercase text-gray-plain text-sm font-bold">Temporalité</h3>
+  <!-- same layout as MetadataSection, which @datagouv/components-next 1.6.0 does not export -->
+  <section class="grid gap-6 py-8">
+    <MetadataTitle>Temporalité</MetadataTitle>
     <dl class="grid grid-cols-1 md:grid-cols-3 gap-6 p-0">
       <div v-if="createdAt">
         <DescriptionListTerm>Création</DescriptionListTerm>
@@ -58,5 +60,5 @@ const modifiedLabel = harvest ? 'révision' : 'mise à jour'
         </DescriptionListDetails>
       </div>
     </dl>
-  </div>
+  </section>
 </template>

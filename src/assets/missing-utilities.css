@@ -1,0 +1,14 @@
+/* utilities dropped from the components-next 1.6.0 CSS, until opendatateam/udata-front-kit#1525 */
+/* same layer as the library utilities, or their layered !important would win over these */
+@layer utilities {
+  :where(.space-y-1 > :not(:last-child)) {
+    margin-block-start: 0 !important;
+    margin-block-end: var(--spacing) !important;
+  }
+
+  @media (min-width: 768px) {
+    .md\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+  }
+}

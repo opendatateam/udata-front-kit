@@ -31,6 +31,8 @@ describe('Home Page Ecologie', () => {
     )
       this.skip()
     cy.mockListApis('datasets')
+    // the search page's zone filter loads the selected zone by id
+    cy.mockSpatialZone()
     cy.visit('/')
 
     cy.get('#big-searchbar').type('eau')

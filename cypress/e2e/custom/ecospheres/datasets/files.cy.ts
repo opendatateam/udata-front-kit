@@ -32,7 +32,7 @@ describe('Dataset Page - Fichiers Tab', () => {
     cy.window().then((win) => {
       cy.stub(win.navigator.clipboard, 'writeText').as('writeText')
     })
-    cy.contains('Copier le lien').click()
+    cy.get('button[aria-label="Copier le lien"]:visible').click()
 
     cy.get('@writeText').should(
       'have.been.calledWith',
