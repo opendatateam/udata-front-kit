@@ -167,6 +167,26 @@ describe('Indicator Detail View', () => {
     it('should display source URL', () => {
       cy.contains('https://example.com/source1').should('be.visible')
     })
+
+    it('should show a source URL that is not http(s) as plain text', () => {
+      const [source] = indicator.extras['ecospheres-indicateurs'].sources
+      // eslint-disable-next-line no-script-url -- the URL that must not become a link
+      const urls = ['Confidentiel', 'javascript:alert(1)']
+      const otherIndicator = createIndicator(
+        {},
+        {
+          sources: urls.map((url) => ({ ...source, url })),
+          enable_visualization: false
+        }
+      )
+      cy.mockDatasetAndRelatedObjects(otherIndicator)
+      cy.visit(`/indicators/${otherIndicator.slug}/sources`)
+
+      urls.forEach((url) => {
+        cy.contains('dd', url).should('be.visible')
+        cy.contains('a', url).should('not.exist')
+      })
+    })
   })
 
   describe('Tab counts', () => {

@@ -20,6 +20,9 @@ const props = defineProps({
 const indicator = toRef(props, 'indicator')
 
 const { sources, calcul } = useIndicatorExtras(indicator)
+
+// free text typed by the producer: "Confidentiel" is a real value, and `javascript:` would run on click
+const isWebUrl = (url: string) => /^https?:\/\//i.test(url)
 </script>
 
 <template>
@@ -43,9 +46,11 @@ const { sources, calcul } = useIndicatorExtras(indicator)
       <InformationPanelItem title="URL source">
         <TechnicalValue
           :value="source.url"
-          :href="source.url"
+          :href="isWebUrl(source.url) ? source.url : undefined"
           rel="ugc nofollow noopener"
-          :description="`l'URL de la source ${idx + 1}`"
+          :description="
+            isWebUrl(source.url) ? `l'URL de la source ${idx + 1}` : undefined
+          "
         />
       </InformationPanelItem>
     </InformationPanelSection>
