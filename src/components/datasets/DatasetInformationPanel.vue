@@ -69,7 +69,6 @@ const goToHarvester = (sourceId: string) => {
             >{{ doi }}</a
           >
           <CopyButton
-            class="!-mt-0.5"
             label="Copier le DOI"
             copied-label="DOI copié !"
             :text="doi"
