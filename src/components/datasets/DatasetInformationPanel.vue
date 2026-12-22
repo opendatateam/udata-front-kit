@@ -4,14 +4,14 @@ import {
   AnimatedLoader,
   AppLink,
   BrandedButton,
+  CopyButton,
   DatasetEmbedSection,
   DatasetInformationSection,
   DatasetSchemaSection,
   DatasetSpatialSection,
   DescriptionListDetails,
   DescriptionListTerm,
-  ExtraAccordion,
-  TechnicalValue
+  ExtraAccordion
 } from '@datagouv/components-next'
 
 import { storeToRefs } from 'pinia'
@@ -56,12 +56,22 @@ const tagUrl = hasLocalTagSearch
     <DatasetInformationSection :dataset="dataset" :tag-url="tagUrl">
       <div v-if="doi || canRequestDoi(dataset)">
         <DescriptionListTerm>DOI</DescriptionListTerm>
-        <DescriptionListDetails v-if="doi">
-          <TechnicalValue
-            :value="doi"
-            :href="`https://doi.org/${doi}`"
-            :copy-text="`https://doi.org/${doi}`"
-            description="le lien du DOI"
+        <DescriptionListDetails v-if="doi" class="flex items-center gap-2">
+          <!-- Not a TechnicalValue: its link cannot open in a new tab (1.6.0) -->
+          <AppLink
+            :to="`https://doi.org/${doi}`"
+            target="_blank"
+            rel="noopener noreferrer"
+            :title="`${doi} - nouvelle fenêtre`"
+            class="metadata-link"
+          >
+            {{ doi }}
+          </AppLink>
+          <CopyButton
+            label="Copier le lien du DOI"
+            copied-label="Lien du DOI copié !"
+            :text="`https://doi.org/${doi}`"
+            variant="icon"
           />
         </DescriptionListDetails>
         <DescriptionListDetails

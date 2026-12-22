@@ -50,7 +50,9 @@ describe('Dataset Page - DOI', () => {
     })
     visitInformations(dataset)
 
-    cy.contains('a', DOI).should('have.attr', 'href', `https://doi.org/${DOI}`)
+    cy.contains('a', DOI)
+      .should('have.attr', 'href', `https://doi.org/${DOI}`)
+      .and('have.attr', 'target', '_blank')
     cy.get('button[aria-label="Copier le lien du DOI"]').should('exist')
   })
 
