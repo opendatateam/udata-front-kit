@@ -212,12 +212,12 @@ useMeta({
               <AppLink
                 v-if="dataservice.authorization_request_url"
                 :to="dataservice.authorization_request_url"
+                external
                 target="_blank"
                 rel="ugc nofollow noopener"
                 class="block metadata-link"
+                >Faire une demande d'habilitation</AppLink
               >
-                Faire une demande d'habilitation
-              </AppLink>
             </DescriptionListDetails>
           </div>
           <div v-if="dataservice.rate_limiting">

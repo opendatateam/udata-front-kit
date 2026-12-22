@@ -373,6 +373,23 @@ describe('Dataservices (API) - Detail Page', () => {
       cy.contains('a', "Faire une demande d'habilitation")
         .should('be.visible')
         .and('have.attr', 'target', '_blank')
+        .and('have.attr', 'href', 'https://example.com/request-access')
+    })
+
+    it('should follow an authorization request URL that is not in http', () => {
+      const ftpDataservice = createMockedDataservice({
+        access_type: 'restricted',
+        authorization_request_url: 'ftp://example.com/request-access.pdf'
+      })
+
+      cy.visit(`/dataservices/${ftpDataservice.slug}`)
+      cy.wait(`@get_dataservices_${ftpDataservice.slug}`)
+
+      cy.contains('a', "Faire une demande d'habilitation").should(
+        'have.attr',
+        'href',
+        'ftp://example.com/request-access.pdf'
+      )
     })
 
     it('should hide the availability of a dataservice without one', () => {
