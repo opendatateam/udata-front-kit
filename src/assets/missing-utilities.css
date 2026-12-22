@@ -5,14 +5,4 @@
     margin-block-start: 0 !important;
     margin-block-end: var(--spacing) !important;
   }
-
-  .py-6 {
-    padding-block: calc(var(--spacing) * 6) !important;
-  }
-
-  @media (min-width: 768px) {
-    .md\:grid-cols-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    }
-  }
 }
