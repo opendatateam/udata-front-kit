@@ -1,0 +1,6 @@
+/* Compiled here rather than loading the library's prebuilt components.css, which only holds the
+   classes the library itself uses: any Tailwind class written in this project now works too. */
+@import '@datagouv/components-next/assets/main.css';
+
+/* Tailwind does not scan node_modules: the library components are scanned explicitly. */
+@source '../../node_modules/@datagouv/components-next/src';
