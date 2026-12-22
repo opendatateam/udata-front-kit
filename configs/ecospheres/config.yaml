@@ -437,7 +437,6 @@ pages:
         levels:
           - fr:region
           - fr:departement
-          - fr:collectivite
           - fr:commune
         zones:
           - country:fr
