@@ -186,7 +186,7 @@ useMeta({
           <div v-html="description"></div>
         </ReadMore>
       </div>
-      <!-- Row order follows the dataservice sidebar of datagouv/cdata -->
+      <!-- Row order follows the dataservice sidebar of datagouv/cdata, which has no "Dernière mise à jour" row -->
       <MetadataSidebar class="fr-col-12 fr-col-md-4">
         <DescriptionList single-column>
           <div>
