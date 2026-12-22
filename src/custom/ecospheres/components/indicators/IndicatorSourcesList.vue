@@ -32,7 +32,7 @@ const isWebUrl = (url: string) => /^https?:\/\//i.test(url)
       :key="source.url"
       :title="`Source ${idx + 1} : ${source.nom}`"
     >
-      <template #description>
+      <template v-if="source.description" #description>
         <MarkdownViewer :content="source.description" />
       </template>
       <InformationPanelItem title="Distributeur" :value="source.distributeur" />
