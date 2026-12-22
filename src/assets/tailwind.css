@@ -4,3 +4,12 @@
 
 /* Tailwind does not scan node_modules: the library components are scanned explicitly. */
 @source '../../node_modules/@datagouv/components-next/src';
+
+/* VueDsfr has its own `invisible` class, for labels hidden on screen but read by screen readers:
+   Tailwind's one (visibility: hidden) would leave their inputs unnamed. In the base layer because
+   an !important there wins over the !important of the utilities. */
+@layer base {
+  .fr-label.invisible {
+    visibility: visible !important;
+  }
+}
