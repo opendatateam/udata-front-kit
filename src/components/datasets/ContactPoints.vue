@@ -34,7 +34,7 @@ onMounted(() => {
 
 <template>
   <!-- TODO: use ContactPoint from @datagouv/components-next once released (> 1.6.0, datagouv/cdata#1405) -->
-  <div class="space-y-1">
+  <div class="space-y-1 text-sm/[22px] overflow-wrap-anywhere">
     <div
       v-for="contactPoint in contactPoints"
       :key="contactPoint.id"

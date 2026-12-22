@@ -159,6 +159,41 @@ describe('Dataservices (API) - Detail Page', () => {
     })
   })
 
+  describe('Contact without a name or a link', () => {
+    it('should keep a long contact form URL inside the sidebar', () => {
+      const contactForm = `https://example.com/${'x'.repeat(100)}`
+      const dataservice = createMockedDataservice({
+        contact_points: [
+          {
+            id: 'contact-1',
+            name: '',
+            contact_form: contactForm,
+            role: 'contact'
+          }
+        ]
+      })
+      cy.visit(`/dataservices/${dataservice.slug}`)
+
+      cy.contains('a', contactForm).should(($link) => {
+        const column = $link.closest('dd')[0].getBoundingClientRect()
+        expect($link[0].getBoundingClientRect().right).to.be.at.most(
+          column.right
+        )
+      })
+    })
+
+    it('should not link a contact without email nor contact form', () => {
+      const dataservice = createMockedDataservice({
+        contact_points: [
+          { id: 'contact-1', name: 'Service des données', role: 'contact' }
+        ]
+      })
+      cy.visit(`/dataservices/${dataservice.slug}`)
+
+      cy.contains('dd', 'Service des données').find('a').should('not.exist')
+    })
+  })
+
   describe('Documentation Links', () => {
     beforeEach(() => {
       cy.visit(`/dataservices/${testDataservice.slug}`)
