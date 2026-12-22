@@ -35,7 +35,7 @@ Cypress.Commands.add(
       })
     }
 
-    const alias = `@get_${resourceName}_list`
+    const alias = `@get_${resourceName}_list` as const
 
     if (drain) {
       // Drain one initial call (page load), then trigger the action.
