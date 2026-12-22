@@ -61,6 +61,8 @@ describe('Dataservices (API) - Detail Page', () => {
     testDataservice = createMockedDataservice(
       {
         availability: 99.9,
+        created_at: '2024-01-15T12:00:00+00:00',
+        metadata_modified_at: '2025-07-28T12:00:00+00:00',
         business_documentation_url: 'https://example.com/docs/business',
         machine_documentation_url: 'https://example.com/docs/swagger.json',
         contact_points: [
@@ -128,7 +130,10 @@ describe('Dataservices (API) - Detail Page', () => {
     })
 
     it('should display last update date', () => {
-      cy.contains('Dernière mise à jour').should('be.visible')
+      cy.contains('dt', 'Dernière mise à jour')
+        .next('dd')
+        .should('be.visible')
+        .and('contain', '28 juillet 2025')
     })
 
     it('should display rate limiting information when available', () => {
@@ -142,8 +147,11 @@ describe('Dataservices (API) - Detail Page', () => {
     })
 
     it('should display access type badge', () => {
-      cy.contains('Accès').should('be.visible')
-      cy.contains('Ouvert').should('be.visible')
+      // exact match: "Ouvert avec un compte" also contains "Ouvert"
+      cy.contains('dt', 'Accès')
+        .next('dd')
+        .contains(/^\s*Ouvert\s*$/)
+        .should('be.visible')
     })
   })
 
@@ -239,6 +247,25 @@ describe('Dataservices (API) - Detail Page', () => {
       cy.contains('Informations techniques').should('be.visible')
       cy.contains('dt', 'Identifiant').should('be.visible')
       cy.contains(testDataservice.id).should('be.visible')
+      cy.get('#tab-content-informations').within(() => {
+        cy.contains('dt', 'Dernière mise à jour')
+          .next('dd')
+          .should('contain', '28 juillet 2025')
+        cy.contains('dt', 'Date de création')
+          .next('dd')
+          .should('contain', '15 janvier 2024')
+      })
+    })
+
+    it('should copy the identifier', () => {
+      cy.contains('button', 'Informations').click()
+      cy.window().then((win) => {
+        cy.stub(win.navigator.clipboard, 'writeText').as('writeText').resolves()
+      })
+
+      cy.contains('button', "Copier l'identifiant").click()
+
+      cy.get('@writeText').should('have.been.calledWith', testDataservice.id)
     })
   })
 
