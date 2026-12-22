@@ -1,0 +1,165 @@
+# Catches advisories published by upstream repos before (or without) them reaching the GitHub Advisory Database, which Dependabot relies on
+name: Watch upstream advisories
+
+on:
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print the issues to the job summary instead of opening them
+        type: boolean
+        default: false
+  # Exercises the workflow end to end, in dry run, when it changes
+  pull_request:
+    paths:
+      - .github/workflows/watch-upstream-advisories.yml
+      - .github/scripts/match-advisory.mjs
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      # Pull requests always dry run, scheduled runs never do (they have no inputs)
+      DRY_RUN: ${{ github.event_name == 'pull_request' || inputs.dry_run == true }}
+      LOOKBACK_DAYS: 60
+      # Days an advisory gets to reach the Advisory Database (and Dependabot) before an issue is opened; critical ones are reported right away
+      GRACE_DAYS: 7
+      # Max open advisory issues fetched when looking for ones to close
+      MAX_OPEN_ISSUES: 200
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: 22.x
+
+      - name: List installed packages from the lockfile
+        run: |
+          corepack enable
+          pnpm ls --lockfile-only --depth Infinity --json > "$RUNNER_TEMP/installed.json"
+          # Reuse the node-semver bundled with npm instead of installing one
+          echo "SEMVER_PATH=$(npm root -g)/npm/node_modules/semver" >> "$GITHUB_ENV"
+
+      - name: Close advisory issues now covered by Dependabot or no longer affecting installed versions
+        run: |
+          set -euo pipefail
+          json=$(gh issue list --state open --label security --search '"Upstream advisory GHSA-" in:title' --limit "$MAX_OPEN_ISSUES" \
+            --json number,title --jq '.[] | tojson')
+          mapfile -t issues < <(printf '%s' "$json")
+          echo "${#issues[@]} open upstream advisory issues"
+
+          for issue in "${issues[@]}"; do
+            number=$(jq -r .number <<< "$issue")
+            title=$(jq -r .title <<< "$issue")
+            # Titles look like `Upstream advisory <GHSA id> (<severity>) in <owner/repo>: <summary>`
+            if [[ ! "$title" =~ ^Upstream\ advisory\ (GHSA-[a-z0-9-]+)\ \([a-z]+\)\ in\ ([^:]+): ]]; then
+              continue
+            fi
+            ghsa=${BASH_REMATCH[1]}
+            upstream=${BASH_REMATCH[2]}
+
+            reviewed=$(gh api "advisories?ghsa_id=$ghsa&type=reviewed" --jq length)
+            if [ "$reviewed" -gt 0 ]; then
+              comment="This advisory is now in the GitHub Advisory Database (https://github.com/advisories/$ghsa), so Dependabot covers it from here and alerts if installed versions are affected."
+            else
+              advisory=$(gh api "repos/$upstream/security-advisories/$ghsa")
+              matches=$(node .github/scripts/match-advisory.mjs "$RUNNER_TEMP/installed.json" <<< "$advisory")
+              if [ "$(jq -r .state <<< "$advisory")" = withdrawn ]; then
+                comment="This advisory was withdrawn upstream."
+              elif [ -z "$matches" ]; then
+                comment="Installed versions in \`pnpm-lock.yaml\` are no longer affected by this advisory."
+              else
+                continue
+              fi
+            fi
+
+            if [ "$DRY_RUN" = true ]; then
+              printf -- '- Would close #%s (%s): %s\n' "$number" "$ghsa" "$comment" >> "$GITHUB_STEP_SUMMARY"
+              echo "Would close #$number ($ghsa)"
+              continue
+            fi
+
+            gh issue close "$number" --comment "$comment"
+            echo "Closed #$number ($ghsa)"
+          done
+
+      - name: Open an issue for each recent upstream advisory affecting installed versions and missing from the Advisory Database
+        run: |
+          set -euo pipefail
+          since=$(date -u -d "$LOOKBACK_DAYS days ago" +%Y-%m-%dT%H:%M:%SZ)
+          until=$(date -u -d "$GRACE_DAYS days ago" +%Y-%m-%dT%H:%M:%SZ)
+          # Repos of the direct dependencies; advisories are still matched against the whole lockfile. npm repo fails on a package without a repository, and awk on one hosted outside GitHub
+          upstream_repos=$(npm repo --browser=false $(jq -r '(.dependencies // {}) + (.devDependencies // {}) | keys[]' package.json) \
+            | awk -F/ '/^https?:\/\// { if ($3 != "github.com") { print "::error::Repository not on GitHub: " $0 > "/dev/stderr"; failed = 1; next } print $4 "/" $5 } END { exit failed }' \
+            | sort -fu)
+          if [ -z "$upstream_repos" ]; then
+            echo "::error::No upstream repo found, npm repo output may have changed"
+            exit 1
+          fi
+          echo "Watching $(wc -l <<< "$upstream_repos") upstream repos"
+
+          for upstream in $upstream_repos; do
+            # Fetch into a variable first so a failed request fails the job instead of yielding an empty list
+            json=$(gh api "repos/$upstream/security-advisories?state=published&sort=published&direction=desc&per_page=100" \
+              --jq ".[] | select(.published_at >= \"$since\" and (.published_at <= \"$until\" or .severity == \"critical\")) | tojson")
+            mapfile -t advisories < <(printf '%s' "$json")
+            echo "$upstream: ${#advisories[@]} advisories published between $since and $until (or critical since $since)"
+
+            for advisory in "${advisories[@]}"; do
+              ghsa=$(jq -r .ghsa_id <<< "$advisory")
+
+              # Reviewed advisories are already covered by Dependabot; the list endpoint returns [] when absent, so any error fails the job (GET /advisories/{id} answers 403, not 404, to GITHUB_TOKEN)
+              reviewed=$(gh api "advisories?ghsa_id=$ghsa&type=reviewed" --jq length)
+              if [ "$reviewed" -gt 0 ]; then
+                continue
+              fi
+
+              matches=$(node .github/scripts/match-advisory.mjs "$RUNNER_TEMP/installed.json" <<< "$advisory")
+              if [ -z "$matches" ]; then
+                continue
+              fi
+
+              # Issue title carries the GHSA id, so an existing issue (open or closed) means already reported
+              existing=$(gh issue list --state all --search "\"$ghsa\" in:title" --json number --jq length)
+              if [ "$existing" -gt 0 ]; then
+                continue
+              fi
+
+              title=$(jq -r --arg upstream "$upstream" '"Upstream advisory \(.ghsa_id) (\(.severity)) in \($upstream): \(.summary)"' <<< "$advisory")
+              # Summaries can reach 1024 chars while issue titles are capped at 256
+              if [ "${#title}" -gt 256 ]; then
+                title="${title:0:255}…"
+              fi
+              body=$(jq -r --arg matches "$matches" '[
+                "\(.html_url)",
+                "",
+                "- Severity: \(.severity)",
+                "- CVE: \(.cve_id // "none")",
+                "- Published: \(.published_at)",
+                "",
+                "Installed versions in `pnpm-lock.yaml` affected by this advisory:",
+                "",
+                "| Package | Installed | Vulnerable | Patched |",
+                "|---|---|---|---|",
+                $matches,
+                "",
+                "This advisory is not in the GitHub Advisory Database yet, so Dependabot does not alert on it."
+              ] | join("\n")' <<< "$advisory")
+
+              if [ "$DRY_RUN" = true ]; then
+                printf '## %s\n\n%s\n\n' "$title" "$body" >> "$GITHUB_STEP_SUMMARY"
+                echo "Would open issue for $ghsa ($upstream)"
+                continue
+              fi
+
+              gh issue create --title "$title" --body "$body" --label security
+              echo "Opened issue for $ghsa ($upstream)"
+            done
+          done
