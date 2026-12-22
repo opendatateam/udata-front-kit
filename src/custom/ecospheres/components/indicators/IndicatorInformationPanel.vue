@@ -79,7 +79,6 @@ const { unite, mailles } = useIndicatorExtras(indicator)
       <InformationPanelItem title="Identifiant">
         {{ indicator.id }}
         <CopyButton
-          class="!-mt-0.5"
           label="Copier l'identifiant"
           copied-label="Identifiant copié"
           :text="indicator.id"
