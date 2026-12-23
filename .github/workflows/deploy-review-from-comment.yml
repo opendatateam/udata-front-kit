@@ -11,8 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event.issue.pull_request && startsWith(github.event.comment.body, '/deploy')
     permissions:
-      issues: write
-      pull-requests: read
+      pull-requests: write
     outputs:
       should_deploy: ${{ steps.parse.outputs.should_deploy }}
       site: ${{ steps.parse.outputs.site }}
