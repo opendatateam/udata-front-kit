@@ -5,7 +5,9 @@ import { capitalize, computed, ref, useTemplateRef } from 'vue'
 import DiscussionsList from '@/components/DiscussionsList.vue'
 import GenericContainer from '@/components/GenericContainer.vue'
 import TabsWithCounts from '@/components/TabsWithCounts.vue'
+import VIconDsfr from '@/components/VIconDsfr.vue'
 import DatasetAddToTopicModal from '@/components/datasets/DatasetAddToTopicModal.vue'
+import DatasetChildrenList from '@/components/datasets/DatasetChildrenList.vue'
 import DatasetDataservicesList from '@/components/datasets/DatasetDataservicesList.vue'
 import DatasetInformationPanel from '@/components/datasets/DatasetInformationPanel.vue'
 import DatasetReusesList from '@/components/datasets/DatasetReusesList.vue'
@@ -20,7 +22,7 @@ import { useResourceStore } from '@/store/ResourceStore'
 import { useUserStore } from '@/store/UserStore'
 import { descriptionFromMarkdown } from '@/utils'
 import { useDatasetsConf, usePageConf } from '@/utils/config'
-import { getParentDatasetId } from '@/utils/dataset'
+import { getParentDataset, useVisibleChildrenTotal } from '@/utils/dataset'
 import { useResourceExplorer } from '@/utils/explorer'
 import { useLabels } from '@/utils/labels'
 import { getStatusBadge } from '@/utils/objectStatus'
@@ -69,12 +71,6 @@ const datasetIdOrSlug = useRouteItem(
       computeOgcInfo(loaded.id).catch((err) =>
         console.error('Failed to compute OGC info:', err)
       )
-      const parentId = getParentDatasetId(loaded)
-      if (parentId) {
-        datasetStore
-          .load(parentId, { toasted: false, authenticated: true })
-          .catch((err) => console.error('Failed to load parent dataset:', err))
-      }
     },
     replaceWithSlug: true
   }
@@ -104,10 +100,12 @@ const canAddToTopic = computed(() => {
 
 const dataset = computed(() => datasetStore.get(datasetIdOrSlug.value))
 
-const parentDataset = computed(() => {
-  const parentId = getParentDatasetId(dataset.value)
-  return parentId ? datasetStore.get(parentId) : undefined
-})
+const parentDataset = computed(() => getParentDataset(dataset.value))
+const childrenTotal = useVisibleChildrenTotal(dataset)
+// a dataset without files that only groups children skips the files tab
+const showFiles = computed(
+  () => (dataset.value?.resources.total ?? 0) > 0 || childrenTotal.value === 0
+)
 
 const statusBadge = computed(
   () => dataset.value && getStatusBadge(dataset.value)
@@ -132,7 +130,14 @@ const { tabs, activeIndex } = useRoutedTabs(() => [
   {
     slug: Tab.FILES,
     title: 'Fichiers',
-    count: dataset.value?.resources.total ?? 0
+    count: dataset.value?.resources.total ?? 0,
+    visible: showFiles.value
+  },
+  {
+    slug: Tab.CHILDREN,
+    title: `${capitalize(labels.plural)} enfants`,
+    count: childrenTotal.value,
+    visible: childrenTotal.value > 0
   },
   {
     slug: Tab.REUSES_AND_DATASERVICES,
@@ -253,7 +258,7 @@ useMeta({
             <RouterLink
               :to="{
                 name: `${pageKey}_detail`,
-                params: { item_id: parentDataset.slug }
+                params: { item_id: parentDataset.id }
               }"
               >{{ parentDataset.title }}</RouterLink
             >.
@@ -274,7 +279,7 @@ useMeta({
       :tabs="tabs"
     >
       <!-- Fichiers -->
-      <DsfrTabContent v-bind="tabIds(Tab.FILES)">
+      <DsfrTabContent v-if="showFiles" v-bind="tabIds(Tab.FILES)">
         <ResourcesTabContent :dataset="dataset" />
         <div v-if="ogcLayerInfo.has(dataset.id)" class="fr-mt-2w">
           <DsfrButton
@@ -287,6 +292,26 @@ useMeta({
             Ouvrir dans QGIS (WFS/WMS)
           </DsfrButton>
         </div>
+      </DsfrTabContent>
+
+      <!-- Jeux de données enfants -->
+      <DsfrTabContent v-if="childrenTotal > 0" v-bind="tabIds(Tab.CHILDREN)">
+        <SimpleBanner v-if="!showFiles" type="primary" class="fr-mb-2w">
+          <p class="fr-m-0">
+            <VIconDsfr name="info-line" class="fr-mr-1v" />
+            {{ capitalize(labels.articles.ce) }} {{ labels.singular }} ne
+            contient pas de fichiers : ses données sont disponibles dans
+            {{
+              childrenTotal > 1
+                ? `les ${labels.plural}`
+                : `${labels.articles.le} ${labels.singular}`
+            }}
+            {{
+              childrenTotal > 1 ? 'enfants ci-dessous' : 'enfant ci-dessous'
+            }}.
+          </p>
+        </SimpleBanner>
+        <DatasetChildrenList :dataset-id="dataset.id" />
       </DsfrTabContent>
 
       <!-- Réutilisations et API -->
