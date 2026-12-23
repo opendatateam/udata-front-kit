@@ -151,6 +151,7 @@ describe('Dataset Page - Parent and children', () => {
   }
 
   const childrenTab = () => cy.contains('[role="tab"]', 'enfants')
+  const filesTab = () => cy.contains('[role="tab"]', 'Fichiers')
 
   beforeEach(() => {
     cy.mockMatomo()
@@ -189,7 +190,7 @@ describe('Dataset Page - Parent and children', () => {
     visit(parent, { children })
     cy.wait(`@get_datasets_children_${parent.id}`)
 
-    cy.contains('[role="tab"]', 'Fichiers').should('not.exist')
+    filesTab().should('not.exist')
     childrenTab()
       .should('have.attr', 'aria-selected', 'true')
       .and('contain', '(2)')
@@ -205,11 +206,7 @@ describe('Dataset Page - Parent and children', () => {
     })
     cy.wait(`@get_datasets_children_${parent.id}`)
 
-    cy.contains('[role="tab"]', 'Fichiers').should(
-      'have.attr',
-      'aria-selected',
-      'true'
-    )
+    filesTab().should('have.attr', 'aria-selected', 'true')
     childrenTab().should('contain', '(2)').click()
     cy.contains('Jeu de données enfant 1').should('be.visible')
     cy.contains('ne contient pas de fichiers').should('not.exist')
@@ -228,7 +225,7 @@ describe('Dataset Page - Parent and children', () => {
     visit(parent)
     cy.wait(`@get_datasets_children_${parent.id}`)
 
-    cy.contains('[role="tab"]', 'Fichiers').should('exist')
+    filesTab().should('exist')
     childrenTab().should('not.exist')
   })
 
@@ -236,7 +233,7 @@ describe('Dataset Page - Parent and children', () => {
     const dataset = buildParent(0)
     visit(dataset)
 
-    cy.contains('[role="tab"]', 'Fichiers').should('exist')
+    filesTab().should('exist')
     childrenTab().should('not.exist')
     cy.get(`@get_datasets_children_${dataset.id}.all`).should('have.length', 0)
   })
