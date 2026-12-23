@@ -159,6 +159,22 @@ describe('Dataset Page - Parent and children', () => {
       .and('include', parent.id)
   })
 
+  it('should navigate to the parent dataset', () => {
+    const parent = datasetFactory.one({
+      overrides: { title: 'Catalogue parent' }
+    })
+    const child = { ...datasetFactory.one(), parent: parentRef(parent) }
+    cy.mockDatasetAndRelatedObjects(parent)
+    visit(child)
+
+    cy.get('.fr-callout').contains('a', parent.title).click()
+
+    // the link targets the id, replaced by the slug once loaded
+    cy.location('pathname').should('eq', `/datasets/${parent.slug}`)
+    cy.get('h1').should('contain', parent.title)
+    cy.contains('lié à un jeu de données parent').should('not.exist')
+  })
+
   it('should not display the parent callout without a parent', () => {
     const dataset = { ...datasetFactory.one(), parent: null }
     visit(dataset)
