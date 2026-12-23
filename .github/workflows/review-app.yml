@@ -47,6 +47,7 @@ jobs:
           - solidarites
           - justice
     permissions:
+      contents: read
       deployments: write
       pull-requests: read
     # Run for all PRs including forks and for manual triggers
@@ -81,7 +82,7 @@ jobs:
               echo "Skipping site ${{ matrix.site }} (not selected for manual deployment)"
               exit 0
             fi
-            # Free-text input, later used in shell and ssh scripts
+            # Validate PR number
             if [[ ! "$INPUT_PR_NUMBER" =~ ^[0-9]+$ ]]; then
               echo "::error::Invalid PR number"
               exit 1
