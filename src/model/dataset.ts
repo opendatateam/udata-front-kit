@@ -34,8 +34,24 @@ export type DcatExtras = {
   [key: string]: string | string[] | undefined
   accessRights?: string[]
   provenance?: string[]
-  // data.gouv.fr id of the parent dataset
-  parent?: string
+}
+
+// FIXME: not yet in upstream types
+export interface DatasetParentRef {
+  id: string
+  title: string
+  acronym: string | null
+  page: string
+  // v1 API url, do not use
+  uri: string
+  class: 'Dataset'
+}
+
+export interface DatasetChildrenRef {
+  rel: string
+  href: string
+  type: string
+  total: number
 }
 
 export type ExtendedDatasetV2WithFullObject = DatasetV2WithFullObject & {
@@ -44,4 +60,6 @@ export type ExtendedDatasetV2WithFullObject = DatasetV2WithFullObject & {
     dcat?: DcatExtras
   }
   harvest: TypedHarvest | null
+  parent?: DatasetParentRef | null
+  children?: DatasetChildrenRef
 }

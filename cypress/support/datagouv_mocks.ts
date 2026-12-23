@@ -306,6 +306,18 @@ Cypress.Commands.add('mockSearch', (type, data = []) => {
   }).as(`search_${type}`)
 })
 
+// children list (API v2), as linked by `children.href`
+Cypress.Commands.add('mockDatasetChildren', (parentId, children = []) => {
+  cy.intercept(
+    'GET',
+    new RegExp(`.*data\\.gouv\\.fr/api/2/datasets/\\?.*parent=${parentId}.*`),
+    {
+      statusCode: 200,
+      body: datagouvResponseBuilder(children)
+    }
+  ).as(`get_datasets_children_${parentId}`)
+})
+
 Cypress.Commands.add(
   'mockDatasetAndRelatedObjects',
   (
