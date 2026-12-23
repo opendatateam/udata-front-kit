@@ -10,6 +10,7 @@ import {
   type PageObjectType
 } from '@/model/config'
 import {
+  geozoneFilterScope,
   networkBaseRouteName,
   networkDefaultPage,
   networkRouteName,
@@ -241,8 +242,11 @@ function buildSingleTypeConfig(
       baseArgs as Partial<Omit<DataserviceSearchConfig, 'class'>>
     )
   }
+  const { levels, zones } = geozoneFilterScope(pageConf)
   return getDefaultDatasetConfig({
     ...baseArgs,
+    ...(levels ? { geozoneLevels: levels } : {}),
+    ...(zones ? { geozoneZones: zones } : {}),
     sortOptions: [
       { value: '-created' as const, label: 'Date de création' },
       { value: '-last_update' as const, label: 'Dernière mise à jour' }
