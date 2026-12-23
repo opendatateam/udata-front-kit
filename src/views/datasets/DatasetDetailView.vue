@@ -300,7 +300,7 @@ useMeta({
           <p class="fr-m-0">
             <VIconDsfr name="info-line" class="fr-mr-1v" />
             {{ capitalize(labels.articles.ce) }} {{ labels.singular }} ne
-            contient pas de fichiers : ses données sont réparties dans
+            contient pas de fichiers : ses données sont disponibles dans
             {{
               childrenTotal > 1
                 ? `les ${labels.plural}`
