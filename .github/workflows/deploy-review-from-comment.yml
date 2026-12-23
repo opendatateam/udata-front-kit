@@ -25,13 +25,13 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
-            const username = context.payload.comment.user.login
+            const username = context.payload.comment.user.login;
             const { data } = await github.rest.repos.getCollaboratorPermissionLevel({
               ...context.repo,
               username
-            })
+            });
             if (!['admin', 'write'].includes(data.permission)) {
-              core.setFailed(`${username} has '${data.permission}' permission, write access is required to deploy`)
+              core.setFailed(`${username} has '${data.permission}' permission, write access is required to deploy`);
             }
 
       # Comment body goes through env, never interpolated into the script
@@ -62,16 +62,16 @@ jobs:
             const pr = await github.rest.pulls.get({
               ...context.repo,
               pull_number: context.issue.number
-            })
+            });
 
             // A fork branch does not exist here: dispatching would run a same-named branch of this repo
             if (pr.data.head.repo?.full_name !== context.payload.repository.full_name) {
-              core.setFailed('Review apps cannot be deployed from fork PRs')
-              return
+              core.setFailed('Review apps cannot be deployed from fork PRs');
+              return;
             }
 
-            console.log('PR branch:', pr.data.head.ref)
-            core.setOutput('branch', pr.data.head.ref)
+            console.log('PR branch:', pr.data.head.ref);
+            core.setOutput('branch', pr.data.head.ref);
 
       - name: React to comment
         if: steps.parse.outputs.should_deploy == 'true'
@@ -105,5 +105,5 @@ jobs:
                 site: process.env.SITE,
                 pr_number: process.env.PR_NUMBER
               }
-            })
-            console.log('Workflow dispatch response:', response.status)
+            });
+            console.log('Workflow dispatch response:', response.status);
