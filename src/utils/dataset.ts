@@ -1,10 +1,8 @@
-import type {
-  DatasetParentRef,
-  ExtendedDatasetV2WithFullObject
-} from '@/model/dataset'
+import type { ExtendedDatasetV2WithFullObject } from '@/model/dataset'
 import DatasetsAPI from '@/services/api/resources/DatasetsAPI'
 import { useDatasetStore } from '@/store/OrganizationDatasetStore'
 import type {
+  DatasetReference,
   DatasetV2WithFullObject,
   TranslatedBadge
 } from '@datagouv/components-next'
@@ -13,7 +11,7 @@ const datasetsApiv2 = new DatasetsAPI({ version: 2 })
 
 export const getParentDataset = (
   dataset: DatasetV2WithFullObject | undefined
-): DatasetParentRef | undefined =>
+): DatasetReference | undefined =>
   (dataset as ExtendedDatasetV2WithFullObject | undefined)?.parent ?? undefined
 
 // 0 when the API does not expose children yet
