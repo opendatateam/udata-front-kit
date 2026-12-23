@@ -157,21 +157,7 @@ describe('Dataset Page - Parent and children', () => {
     cy.mockStaticDatagouv()
   })
 
-  it('should link to the parent dataset', () => {
-    const parent = datasetFactory.one({
-      overrides: { title: 'Catalogue parent' }
-    })
-    const child = { ...datasetFactory.one(), parent: parentRef(parent) }
-    visit(child)
-
-    cy.contains('.fr-callout', 'lié à un jeu de données parent')
-      .find('a')
-      .should('contain', parent.title)
-      .and('have.attr', 'href')
-      .and('include', parent.id)
-  })
-
-  it('should navigate to the parent dataset', () => {
+  it('should link and navigate to the parent dataset', () => {
     const parent = datasetFactory.one({
       overrides: { title: 'Catalogue parent' }
     })
@@ -179,7 +165,10 @@ describe('Dataset Page - Parent and children', () => {
     cy.mockDatasetAndRelatedObjects(parent)
     visit(child)
 
-    cy.get('.fr-callout').contains('a', parent.title).click()
+    cy.contains('.fr-callout', 'lié à un jeu de données parent')
+      .contains('a', parent.title)
+      .should('have.attr', 'href', `/datasets/${parent.id}`)
+      .click()
 
     // the link targets the id, replaced by the slug once loaded
     cy.location('pathname').should('eq', `/datasets/${parent.slug}`)
