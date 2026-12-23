@@ -310,7 +310,7 @@ Cypress.Commands.add('mockSearch', (type, data = []) => {
 Cypress.Commands.add('mockDatasetChildren', (parentId, children = []) => {
   cy.intercept(
     'GET',
-    new RegExp(`.*data\\.gouv\\.fr/api/2/datasets/\\?.*parent=${parentId}.*`),
+    datagouvUrlRegex('datasets', null, `parent=${parentId}`),
     {
       statusCode: 200,
       body: datagouvResponseBuilder(children)
