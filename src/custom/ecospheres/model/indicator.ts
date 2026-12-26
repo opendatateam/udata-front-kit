@@ -11,7 +11,7 @@ export interface IndicatorExtrasCalcul {
 export interface IndicatorExtrasSource {
   nom: string
   url: string
-  description: string
+  description: string | null
   producteur: string
   distributeur: string
   plage_temporelle?: {

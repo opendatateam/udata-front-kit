@@ -11,8 +11,6 @@ import type {
 
 const pageConf = usePageConf('indicators')
 
-export const UNFILLED_LABEL = 'Non renseigné'
-
 const EXCLUDE_TAGS = ['usage', 'maille']
 
 // marks an indicator as under review after its publication
