@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ReadMore } from '@datagouv/components-next'
+import { ObjectStatusBadge, ReadMore } from '@datagouv/components-next'
 import { storeToRefs } from 'pinia'
 import type { Ref } from 'vue'
 import { capitalize, computed, nextTick, ref, watch, watchEffect } from 'vue'
@@ -371,7 +371,7 @@ useRouteItem(
         "
       >
         <div v-if="!canEdit && topic.private" class="fr-mb-2w">
-          <DsfrTag label="Brouillon" />
+          <ObjectStatusBadge status="private" />
         </div>
         <SidebarList v-if="props.displayMetadata">
           <SidebarItem id="producer" term="Auteur">

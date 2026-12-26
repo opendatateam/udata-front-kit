@@ -1,3 +1,4 @@
+import { UserFactory } from '@/fixtures/factories/users_factory'
 import {
   createTestTopic,
   mockTopicAndRelatedObjects,
@@ -127,6 +128,20 @@ describe('Topic detail page meta', () => {
       cy.get('head meta[name="robots"][content="noindex, nofollow"]').should(
         'exist'
       )
+    })
+
+    it('should display the draft badge to a user who cannot edit the topic', () => {
+      const draftTopic = createTestTopic({
+        private: true,
+        owner: UserFactory.one({ overrides: { id: 'another-user-id' } })
+      })
+      mockTopicAndRelatedObjects(draftTopic)
+      mockTopicElementsByClass(draftTopic.id, [], [], [])
+
+      visitTopic(draftTopic.slug)
+
+      cy.contains('h1', draftTopic.name).should('be.visible')
+      cy.contains('Brouillon').should('be.visible')
     })
 
     it('should have the global index meta when topic is public', () => {

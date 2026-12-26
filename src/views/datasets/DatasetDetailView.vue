@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { ReadMore, SimpleBanner } from '@datagouv/components-next'
+import {
+  DatasetBadge,
+  getDatasetStatus,
+  ReadMore,
+  SimpleBanner
+} from '@datagouv/components-next'
 import { capitalize, computed, ref, useTemplateRef } from 'vue'
 
 import DiscussionsList from '@/components/DiscussionsList.vue'
@@ -25,7 +30,6 @@ import { useDatasetsConf, usePageConf } from '@/utils/config'
 import { getParentDataset, useVisibleChildrenTotal } from '@/utils/dataset'
 import { useResourceExplorer } from '@/utils/explorer'
 import { useLabels } from '@/utils/labels'
-import { getStatusBadge } from '@/utils/objectStatus'
 import type { OgcLayerInfo } from '@/utils/ogcServices'
 import { fetchAllOgcResources } from '@/utils/ogcServices'
 import { openInQgis } from '@/utils/qgis'
@@ -105,10 +109,6 @@ const childrenTotal = useVisibleChildrenTotal(dataset)
 // a dataset without files that only groups children skips the files tab
 const showFiles = computed(
   () => (dataset.value?.resources.total ?? 0) > 0 || childrenTotal.value === 0
-)
-
-const statusBadge = computed(
-  () => dataset.value && getStatusBadge(dataset.value)
 )
 
 const showAddToTopicModal = ref(false)
@@ -245,11 +245,10 @@ useMeta({
   <GenericContainer v-if="dataset" :key="dataset.id">
     <div class="fr-grid-row fr-grid-row--gutters fr-mt-1w">
       <div class="fr-col-12 fr-col-md-8">
-        <DsfrBadge
-          v-if="statusBadge"
+        <DatasetBadge
+          v-if="getDatasetStatus(dataset) !== 'public'"
           class="fr-mb-2v"
-          :label="statusBadge.label"
-          :type="statusBadge.type"
+          :dataset
         />
         <h1 class="fr-mb-2v">{{ dataset.title }}</h1>
         <DsfrCallout v-if="parentDataset" class="fr-mb-4v">
