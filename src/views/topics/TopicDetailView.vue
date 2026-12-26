@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { ReadMore } from '@datagouv/components-next'
+import {
+  DescriptionList,
+  DescriptionListDetails,
+  DescriptionListTerm,
+  FormattedDate,
+  ReadMore
+} from '@datagouv/components-next'
 import { storeToRefs } from 'pinia'
 import type { Ref } from 'vue'
 import { capitalize, computed, nextTick, ref, watch, watchEffect } from 'vue'
@@ -9,8 +15,6 @@ import { useRouter } from 'vue-router'
 import ContentPlaceholder from '@/components/ContentPlaceholder.vue'
 import DiscussionsList from '@/components/DiscussionsList.vue'
 import GenericContainer from '@/components/GenericContainer.vue'
-import SidebarItem from '@/components/SidebarItem.vue'
-import SidebarList from '@/components/SidebarList.vue'
 import SidebarOwner from '@/components/SidebarOwner.vue'
 import TabsWithCounts from '@/components/TabsWithCounts.vue'
 import TagComponent from '@/components/TagComponent.vue'
@@ -25,7 +29,7 @@ import type { TopicPageRouterConf } from '@/router/model'
 import { useCurrentPageConf, useRouteItem, useRouteMeta } from '@/router/utils'
 import { useTopicStore } from '@/store/TopicStore'
 import { useUserStore } from '@/store/UserStore'
-import { descriptionFromMarkdown, formatDate } from '@/utils'
+import { descriptionFromMarkdown } from '@/utils'
 import { useAsyncComponent } from '@/utils/component'
 import { useLabels } from '@/utils/labels'
 import { useCanonicalUrl, useMeta } from '@/utils/seo'
@@ -373,34 +377,46 @@ useRouteItem(
         <div v-if="!canEdit && topic.private" class="fr-mb-2w">
           <DsfrTag label="Brouillon" />
         </div>
-        <SidebarList v-if="props.displayMetadata">
-          <SidebarItem id="producer" term="Auteur">
-            <SidebarOwner :object="topic" />
-          </SidebarItem>
-          <SidebarItem term="Création">
-            <time :datetime="topic.created_at">{{
-              formatDate(topic.created_at)
-            }}</time>
-          </SidebarItem>
-          <SidebarItem term="Dernière mise à jour">
-            <time :datetime="topic.last_modified">{{
-              formatDate(topic.last_modified)
-            }}</time>
-          </SidebarItem>
-          <SidebarItem v-if="spatialCoverage" term="Couverture territoriale">
-            {{ spatialCoverage.name }}
-          </SidebarItem>
-          <SidebarItem v-if="clonedFrom" term="Cloné depuis">
-            <RouterLink
-              :to="{
-                name: `${pageKey}_detail`,
-                params: { item_id: clonedFrom.slug }
-              }"
-            >
-              {{ clonedFrom.name }}
-            </RouterLink>
-          </SidebarItem>
-        </SidebarList>
+        <DescriptionList v-if="props.displayMetadata" single-column>
+          <div>
+            <DescriptionListTerm>Auteur</DescriptionListTerm>
+            <DescriptionListDetails>
+              <SidebarOwner :object="topic" />
+            </DescriptionListDetails>
+          </div>
+          <div>
+            <DescriptionListTerm>Date de création</DescriptionListTerm>
+            <DescriptionListDetails>
+              <FormattedDate :date="topic.created_at" />
+            </DescriptionListDetails>
+          </div>
+          <div>
+            <DescriptionListTerm>Dernière mise à jour</DescriptionListTerm>
+            <DescriptionListDetails>
+              <FormattedDate :date="topic.last_modified" />
+            </DescriptionListDetails>
+          </div>
+          <div v-if="spatialCoverage">
+            <DescriptionListTerm>Couverture territoriale</DescriptionListTerm>
+            <DescriptionListDetails>
+              {{ spatialCoverage.name }}
+            </DescriptionListDetails>
+          </div>
+          <div v-if="clonedFrom">
+            <DescriptionListTerm>Cloné depuis</DescriptionListTerm>
+            <DescriptionListDetails>
+              <RouterLink
+                class="metadata-link"
+                :to="{
+                  name: `${pageKey}_detail`,
+                  params: { item_id: clonedFrom.slug }
+                }"
+              >
+                {{ clonedFrom.name }}
+              </RouterLink>
+            </DescriptionListDetails>
+          </div>
+        </DescriptionList>
       </div>
     </div>
 
