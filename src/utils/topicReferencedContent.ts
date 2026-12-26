@@ -6,6 +6,7 @@ import type { ResolvedFactor, Topic } from '@/model/topic'
 import { useDataserviceStore } from '@/store/DataserviceStore'
 import { useDatasetStore } from '@/store/OrganizationDatasetStore'
 import { useTopicStore } from '@/store/TopicStore'
+import { usePageConf } from '@/utils/config'
 import { toastHttpError } from '@/utils/error'
 import { isNotFoundError } from '@/utils/http'
 import { getSlugFromUri } from '@/utils/topic'
@@ -81,11 +82,19 @@ export function useTopicReferencedContent(
    * Loads the "local" topics associated to the factors via siteExtras.uri
    */
   const loadTopicsContent = () => {
+    const resourceNames = [
+      pageKey,
+      ...(usePageConf(pageKey).legacy_paths ?? [])
+    ]
     loadURIReferencedContent(
       factors,
       (uri) =>
         // match only current site url
-        getSlugFromUri(uri, pageKey, [config.website.seo?.canonical_url]),
+        resourceNames
+          .map((name) =>
+            getSlugFromUri(uri, name, [config.website.seo?.canonical_url])
+          )
+          .find((slug) => slug !== null) ?? null,
       topicsContent.value,
       topicStore,
       (slug, content) => ({ slug, topic: content as Topic })

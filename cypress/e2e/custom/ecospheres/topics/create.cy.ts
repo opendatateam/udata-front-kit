@@ -6,7 +6,7 @@ import {
 
 describe('Ecospheres - Topic (Collection) Creation', () => {
   const universeTag =
-    Cypress.expose('siteConfig').pages.bouquets.universe_query.tag
+    Cypress.expose('siteConfig').pages.collections.universe_query.tag
 
   beforeEach(() => {
     cy.mockMatomo()
@@ -23,7 +23,7 @@ describe('Ecospheres - Topic (Collection) Creation', () => {
 
   it('should create a collection with correctly formatted tags from filter selection', () => {
     // Visit the collection creation page
-    cy.visit('/admin/bouquets/add')
+    cy.visit('/admin/collections/add')
 
     const createdTopic = createTestTopic({ slug: 'test-bouquet-slug' })
 
@@ -71,12 +71,12 @@ describe('Ecospheres - Topic (Collection) Creation', () => {
     })
 
     // Verify redirect to the detail page (optional but good practice)
-    cy.url().should('match', /\/bouquets\/test-bouquet-slug/)
+    cy.url().should('match', /\/collections\/test-bouquet-slug/)
   })
 
   it('should populate tags from query string filters on initial load', () => {
     // Visit the collection creation page with theme filter in query string
-    cy.visit('/admin/bouquets/add?theme=mieux-se-loger')
+    cy.visit('/admin/collections/add?theme=mieux-se-loger')
 
     // The form should pre-populate with the theme from query string
     cy.get('#input-theme').should('have.value', 'mieux-se-loger')

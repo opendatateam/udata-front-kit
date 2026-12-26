@@ -10,7 +10,7 @@ describe('Topics - Empty List and Reset Filters', () => {
 
   describe('Reset Filters', () => {
     it('should clear all filter values when clicking "Réinitialiser les filtres"', () => {
-      cy.visit('/bouquets')
+      cy.visit('/collections')
       cy.wait('@get_topics_list')
 
       // Verify "Réinitialiser les filtres" button appears when no results
@@ -18,7 +18,7 @@ describe('Topics - Empty List and Reset Filters', () => {
 
       // Navigate away and come back with all filters applied to test the reset
       cy.visit(
-        '/bouquets?theme=ecospheres-theme-mieux-consommer&org=534fff4ca3a7292c64a77c95'
+        '/collections?theme=ecospheres-theme-mieux-consommer&org=534fff4ca3a7292c64a77c95'
       )
       cy.wait('@get_topics_list')
       cy.wait('@get_universe_organizations')

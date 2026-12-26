@@ -60,7 +60,7 @@ export const factorFactory = build<Factor>({
               const canonicalUrl =
                 Cypress.expose('siteConfig').website.seo.canonical_url ||
                 'https://demo.ecologie.data.gouv.fr'
-              return `${canonicalUrl}/bouquets/referenced-topic-${x}`
+              return `${canonicalUrl}/collections/referenced-topic-${x}`
             }),
             availability: Availability.LOCAL_AVAILABLE,
             group: 'Test Group'
@@ -415,5 +415,5 @@ export function setupEmptyTopic(): { testTopic: Topic } {
 
 // Visit topic page - mocks should already be set up in setup functions
 export function visitTopic(routeParam: string) {
-  cy.visit(`/bouquets/${routeParam}`)
+  cy.visit(`/collections/${routeParam}`)
 }

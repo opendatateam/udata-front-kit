@@ -18,7 +18,7 @@ onMounted(() => {
     .list({
       params: {
         page_size: 1,
-        ...useUniverseQuery('bouquets', {}),
+        ...useUniverseQuery('collections', {}),
         private: 'false'
       },
       headers: {
@@ -77,7 +77,7 @@ onMounted(() => {
               <RouterLink
                 v-if="collection.slug"
                 :to="{
-                  name: 'bouquets_detail',
+                  name: 'collections_detail',
                   params: { item_id: collection.slug }
                 }"
                 @click="
@@ -119,7 +119,7 @@ onMounted(() => {
         </article>
 
         <article class="card fr-enlarge-link">
-          <RouterLink :to="{ name: 'bouquets' }" class="summary-link">
+          <RouterLink :to="{ name: 'collections' }" class="summary-link">
             <img
               src="@/custom/ecospheres/assets/collections.png"
               alt=""

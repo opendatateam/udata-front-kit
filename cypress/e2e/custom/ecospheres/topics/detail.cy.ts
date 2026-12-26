@@ -28,7 +28,7 @@ describe('Topic Detail View - Discussion deeplinks', () => {
       body: discussionFactory.one()
     }).as('createDiscussion')
 
-    cy.visit(`/bouquets/${testTopic.slug}/discussions`)
+    cy.visit(`/collections/${testTopic.slug}/discussions`)
     cy.contains('button', 'Démarrer une nouvelle discussion').click()
     cy.get('#discussion-title').type('Titre')
     cy.get('#discussion-message').type('Message')
@@ -36,7 +36,10 @@ describe('Topic Detail View - Discussion deeplinks', () => {
 
     cy.wait('@createDiscussion')
       .its('request.body.extras.notification.external_url')
-      .should('match', new RegExp(`/bouquets/${testTopic.slug}/discussions$`))
+      .should(
+        'match',
+        new RegExp(`/collections/${testTopic.slug}/discussions$`)
+      )
   })
 
   // target is not in the first page of the list: it is fetched on its own
@@ -53,7 +56,7 @@ describe('Topic Detail View - Discussion deeplinks', () => {
   }
 
   const assertSingleDiscussion = (slug: string, targetId: string) => {
-    cy.location('pathname').should('eq', `/bouquets/${slug}/discussions`)
+    cy.location('pathname').should('eq', `/collections/${slug}/discussions`)
     cy.location('search').should('eq', `?discussion_id=${targetId}`)
     cy.location('hash').should('eq', '')
     cy.get('[role="tab"][aria-selected="true"]').should(
@@ -68,7 +71,7 @@ describe('Topic Detail View - Discussion deeplinks', () => {
     const { testTopic, firstPage, target } = setupDeeplinkedDiscussion()
 
     cy.visit(
-      `/bouquets/${testTopic.slug}/discussions?discussion_id=${target.id}`
+      `/collections/${testTopic.slug}/discussions?discussion_id=${target.id}`
     )
 
     assertSingleDiscussion(testTopic.slug, target.id)
@@ -79,14 +82,14 @@ describe('Topic Detail View - Discussion deeplinks', () => {
     const { testTopic, firstPage, target } = setupDeeplinkedDiscussion()
 
     cy.visit(
-      `/bouquets/${testTopic.slug}/discussions?discussion_id=${target.id}`
+      `/collections/${testTopic.slug}/discussions?discussion_id=${target.id}`
     )
     cy.get(`#discussion-${target.id}`).should('be.visible')
     cy.contains('a', 'Voir toutes les discussions').click()
 
     cy.location('pathname').should(
       'eq',
-      `/bouquets/${testTopic.slug}/discussions`
+      `/collections/${testTopic.slug}/discussions`
     )
     cy.location('search').should('eq', '')
     cy.get(`#discussion-${firstPage[0].id}`).should('be.visible')
@@ -99,12 +102,12 @@ describe('Topic Detail View - Discussion deeplinks', () => {
     cy.mockDatagouvObject('discussions', foreign.id, foreign)
 
     cy.visit(
-      `/bouquets/${testTopic.slug}/discussions?discussion_id=${foreign.id}`
+      `/collections/${testTopic.slug}/discussions?discussion_id=${foreign.id}`
     )
 
     cy.location('pathname').should(
       'eq',
-      `/bouquets/${testTopic.slug}/discussions`
+      `/collections/${testTopic.slug}/discussions`
     )
     cy.location('search').should('eq', '')
     cy.get(`#discussion-${firstPage[0].id}`).should('be.visible')
@@ -113,7 +116,7 @@ describe('Topic Detail View - Discussion deeplinks', () => {
   it('should copy a permalink to a discussion', () => {
     const { testTopic, firstPage } = setupDeeplinkedDiscussion()
 
-    cy.visit(`/bouquets/${testTopic.slug}/discussions`, {
+    cy.visit(`/collections/${testTopic.slug}/discussions`, {
       onBeforeLoad(win) {
         cy.stub(win.navigator.clipboard, 'writeText').as('writeText').resolves()
       }
@@ -125,7 +128,7 @@ describe('Topic Detail View - Discussion deeplinks', () => {
 
     cy.get('@writeText').should(
       'have.been.calledWith',
-      `${Cypress.config('baseUrl')}/bouquets/${testTopic.slug}/discussions?discussion_id=${firstPage[0].id}`
+      `${Cypress.config('baseUrl')}/collections/${testTopic.slug}/discussions?discussion_id=${firstPage[0].id}`
     )
   })
 
@@ -136,7 +139,7 @@ describe('Topic Detail View - Discussion deeplinks', () => {
       const { testTopic, target } = setupDeeplinkedDiscussion()
 
       cy.visit(
-        `/bouquets/${testTopic.slug}/discussions#discussion-${target.id}`
+        `/collections/${testTopic.slug}/discussions#discussion-${target.id}`
       )
 
       assertSingleDiscussion(testTopic.slug, target.id)
@@ -146,7 +149,7 @@ describe('Topic Detail View - Discussion deeplinks', () => {
     it('should rewrite a bare #discussion- link', () => {
       const { testTopic, target } = setupDeeplinkedDiscussion()
 
-      cy.visit(`/bouquets/${testTopic.slug}#discussion-${target.id}`)
+      cy.visit(`/collections/${testTopic.slug}#discussion-${target.id}`)
 
       assertSingleDiscussion(testTopic.slug, target.id)
     })

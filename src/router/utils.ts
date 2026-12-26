@@ -383,6 +383,17 @@ function buildListPageRoute({
 }
 
 /**
+ * Redirects the page's `legacy_paths` under `prefix` to its current path,
+ * keeping the rest of the URL (subpath, query, hash).
+ */
+const legacyRedirects = (pageKey: string, prefix = ''): RouteRecordRaw[] =>
+  (usePageConf(pageKey).legacy_paths ?? []).map((legacy) => ({
+    path: `${prefix}/${legacy}/:rest(.*)?`,
+    redirect: (to) =>
+      `${prefix}/${pageKey}${to.fullPath.slice(`${prefix}/${legacy}`.length)}`
+  }))
+
+/**
  * Creates routes for a GlobalSearch-based list page plus its paired detail route.
  * Reads universe_query and filters[].advanced from YAML; only component references are passed as arguments.
  */
@@ -424,10 +435,12 @@ export const useGlobalSearchPageRoutes = ({
     props: () => ({ key: pageKey, ...topicConf })
   }
 
-  if (!renderRootPage) return childrenPages
+  if (!renderRootPage) {
+    return { ...childrenPages, children: legacyRedirects(pageKey) }
+  }
 
   const rootPage = buildListPageRoute({ pageKey, cardComponent })
-  rootPage.children?.push(childrenPages)
+  rootPage.children?.push(childrenPages, ...legacyRedirects(pageKey))
   return rootPage
 }
 
@@ -458,7 +471,8 @@ export const useTopicAdminPagesRoutes = ({
       name: `${pageKey}_drafts`,
       component: async () => await import('@/views/topics/TopicDraftsView.vue'),
       meta: { requiresAuth: true, title: 'Mes brouillons', pageKey }
-    }
+    },
+    ...legacyRedirects(pageKey, '/admin')
   ]
 }
 

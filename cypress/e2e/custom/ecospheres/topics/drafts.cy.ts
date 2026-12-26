@@ -3,7 +3,7 @@ import type { Topic } from '@/model/topic'
 
 describe('Topics - Drafts Page', () => {
   const universeTag =
-    Cypress.expose('siteConfig').pages.bouquets.universe_query.tag
+    Cypress.expose('siteConfig').pages.collections.universe_query.tag
   const pageSize: number =
     Cypress.expose('siteConfig').website.pagination_sizes.topics_drafts_list
 
@@ -37,7 +37,7 @@ describe('Topics - Drafts Page', () => {
     describe('Content', () => {
       it('should display the breadcrumb', () => {
         mockDraftsApi([])
-        cy.visit('/admin/bouquets/drafts')
+        cy.visit('/admin/collections/drafts')
         cy.wait('@get_drafts')
         cy.get('.fr-breadcrumb').contains('Collections').should('be.visible')
         cy.get('.fr-breadcrumb').contains('Mes brouillons').should('be.visible')
@@ -46,7 +46,7 @@ describe('Topics - Drafts Page', () => {
       it('should display draft topic cards', () => {
         const drafts = topicFactory.many(3, { overrides: { private: true } })
         mockDraftsApi(drafts)
-        cy.visit('/admin/bouquets/drafts')
+        cy.visit('/admin/collections/drafts')
         cy.wait('@get_drafts')
         drafts.forEach((draft) => {
           cy.contains(draft.name).should('be.visible')
@@ -56,14 +56,14 @@ describe('Topics - Drafts Page', () => {
       it('should not show the Brouillon badge on topic card', () => {
         const drafts = topicFactory.many(2, { overrides: { private: true } })
         mockDraftsApi(drafts)
-        cy.visit('/admin/bouquets/drafts')
+        cy.visit('/admin/collections/drafts')
         cy.wait('@get_drafts')
         cy.get('.fr-badge').should('not.exist')
       })
 
       it('should send private=true and universe tag to API', () => {
         mockDraftsApi([])
-        cy.visit('/admin/bouquets/drafts')
+        cy.visit('/admin/collections/drafts')
         cy.wait('@get_drafts').then((interception) => {
           expect(interception.request.url).to.match(/[?&]private=true(?:&|$)/)
           expect(interception.request.url).to.match(
@@ -76,7 +76,7 @@ describe('Topics - Drafts Page', () => {
     describe('Empty state', () => {
       it('should show empty message when there are no drafts', () => {
         mockDraftsApi([])
-        cy.visit('/admin/bouquets/drafts')
+        cy.visit('/admin/collections/drafts')
         cy.wait('@get_drafts')
         cy.contains('Aucun brouillon.').should('be.visible')
       })
@@ -86,7 +86,7 @@ describe('Topics - Drafts Page', () => {
       it('should send q param when submitting the search form', () => {
         const drafts = topicFactory.many(2, { overrides: { private: true } })
         mockDraftsApi(drafts)
-        cy.visit('/admin/bouquets/drafts')
+        cy.visit('/admin/collections/drafts')
         cy.wait('@get_drafts')
 
         mockDraftsApi([drafts[0]])
@@ -99,7 +99,7 @@ describe('Topics - Drafts Page', () => {
       it('should auto-search after typing 3 or more characters', () => {
         const drafts = topicFactory.many(2, { overrides: { private: true } })
         mockDraftsApi(drafts)
-        cy.visit('/admin/bouquets/drafts')
+        cy.visit('/admin/collections/drafts')
         cy.wait('@get_drafts')
 
         mockDraftsApi([drafts[0]])
@@ -112,7 +112,7 @@ describe('Topics - Drafts Page', () => {
       it('should not auto-search when typing fewer than 3 characters', () => {
         const drafts = topicFactory.many(2, { overrides: { private: true } })
         mockDraftsApi(drafts)
-        cy.visit('/admin/bouquets/drafts')
+        cy.visit('/admin/collections/drafts')
         cy.wait('@get_drafts')
 
         cy.get('#main-content .fr-search-bar input').type('ab')
@@ -121,7 +121,7 @@ describe('Topics - Drafts Page', () => {
 
       it('should show search-specific empty state when search returns no results', () => {
         mockDraftsApi([])
-        cy.visit('/admin/bouquets/drafts')
+        cy.visit('/admin/collections/drafts')
         cy.wait('@get_drafts')
 
         mockDraftsApi([])
@@ -135,7 +135,7 @@ describe('Topics - Drafts Page', () => {
       it('should reload without q param when search is cleared', () => {
         const drafts = topicFactory.many(2, { overrides: { private: true } })
         mockDraftsApi(drafts)
-        cy.visit('/admin/bouquets/drafts')
+        cy.visit('/admin/collections/drafts')
         cy.wait('@get_drafts')
 
         mockDraftsApi([])
@@ -154,7 +154,7 @@ describe('Topics - Drafts Page', () => {
       it('should not show pagination when total is within page size', () => {
         const drafts = topicFactory.many(3, { overrides: { private: true } })
         mockDraftsApi(drafts, { total: 3 })
-        cy.visit('/admin/bouquets/drafts')
+        cy.visit('/admin/collections/drafts')
         cy.wait('@get_drafts')
         cy.get('.fr-pagination').should('not.exist')
       })
@@ -162,7 +162,7 @@ describe('Topics - Drafts Page', () => {
       it('should show pagination when total exceeds page size', () => {
         const drafts = topicFactory.many(15, { overrides: { private: true } })
         mockDraftsApi(drafts, { total: 30 })
-        cy.visit('/admin/bouquets/drafts')
+        cy.visit('/admin/collections/drafts')
         cy.wait('@get_drafts')
         cy.get('.fr-pagination').should('be.visible')
       })
@@ -171,7 +171,7 @@ describe('Topics - Drafts Page', () => {
         const page1 = topicFactory.many(15, { overrides: { private: true } })
         const page2 = topicFactory.many(5, { overrides: { private: true } })
         mockDraftsApi(page1, { total: 20 })
-        cy.visit('/admin/bouquets/drafts')
+        cy.visit('/admin/collections/drafts')
         cy.wait('@get_drafts')
 
         mockDraftsApi(page2, { total: 20, page: 2 })

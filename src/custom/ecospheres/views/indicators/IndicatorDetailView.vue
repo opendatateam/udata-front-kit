@@ -46,7 +46,7 @@ const tabularApiUrl = config.datagouvfr?.tabular_api_url
 const showAddToTopicModal = ref(false)
 const indicatorConf = usePageConf('indicators')
 const labels = useLabels(indicatorConf.labels)
-const topicConf = usePageConf('bouquets')
+const topicConf = usePageConf('collections')
 const topicsLabels = useLabels(topicConf.labels)
 
 const links = computed(() => [
@@ -125,7 +125,7 @@ useMeta({
       <DatasetAddToTopicModal
         v-if="showAddToTopicModal"
         v-model:show="showAddToTopicModal"
-        topic-page-key="bouquets"
+        topic-page-key="collections"
         :dataset="indicator"
       />
     </div>

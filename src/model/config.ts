@@ -111,6 +111,8 @@ export type PageListConf = {
   search: PageSearchConf
   banner: PageBannerConf | null
   default_sort: string | null
+  // Former path segments of this page, redirected and still recognized in stored URIs
+  legacy_paths?: string[]
   meta?: {
     title?: string
     description?: string
@@ -291,5 +293,6 @@ export type OrganizationsConfig = {
   datasets?: string
   dataservices?: string
   bouquets?: string
+  collections?: string
   page?: OrganizationsPageConf
 }

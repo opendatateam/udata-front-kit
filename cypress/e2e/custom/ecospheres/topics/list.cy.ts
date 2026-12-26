@@ -4,7 +4,7 @@ import type { Topic } from '@/model/topic'
 describe('Topics - List Page', () => {
   let testTopics: Topic[]
   const universeTag =
-    Cypress.expose('siteConfig').pages.bouquets.universe_query.tag
+    Cypress.expose('siteConfig').pages.collections.universe_query.tag
   const universeTagRegex = new RegExp(`[?&]tag=${universeTag}(?:&|$)`)
 
   beforeEach(() => {
@@ -19,7 +19,7 @@ describe('Topics - List Page', () => {
 
   describe('List Display', () => {
     it('should display the list of topics', () => {
-      cy.visit('/bouquets')
+      cy.visit('/collections')
       cy.wait('@get_topics_list').then((interception) => {
         // Verify the API call includes the universe query tag
         expect(interception.request.url).to.match(universeTagRegex)
@@ -32,7 +32,7 @@ describe('Topics - List Page', () => {
     })
 
     it('should filter by organization when ADEME is selected', () => {
-      cy.visit('/bouquets')
+      cy.visit('/collections')
 
       // Wait for the initial API calls to complete
       cy.wait('@get_topics_list')
@@ -53,7 +53,7 @@ describe('Topics - List Page', () => {
     })
 
     it('should filter by theme when a theme is selected', () => {
-      cy.visit('/bouquets')
+      cy.visit('/collections')
 
       // Wait for the initial API calls to complete
       cy.wait('@get_topics_list')
@@ -76,7 +76,7 @@ describe('Topics - List Page', () => {
   // TODO: private filter not yet ported to UnifiedSearchView.vue
   describe.skip('Draft Checkbox', () => {
     it('should not show "Afficher les brouillons" checkbox when disconnected', () => {
-      cy.visit('/bouquets')
+      cy.visit('/collections')
       cy.wait('@get_topics_list')
 
       // Verify the checkbox does not exist
@@ -91,7 +91,7 @@ describe('Topics - List Page', () => {
         last_name: 'User'
       })
 
-      cy.visit('/bouquets')
+      cy.visit('/collections')
       cy.wait('@get_topics_list')
 
       // Verify the checkbox exists and is visible
@@ -105,7 +105,7 @@ describe('Topics - List Page', () => {
         last_name: 'User'
       })
 
-      cy.visit('/bouquets')
+      cy.visit('/collections')
       cy.wait('@get_topics_list')
 
       // Initially, private should not be in URL (default value)
@@ -131,7 +131,7 @@ describe('Topics - List Page', () => {
         last_name: 'User'
       })
 
-      cy.visit('/bouquets')
+      cy.visit('/collections')
       cy.wait('@get_topics_list').then((interception) => {
         // default ON: no private param sent
         expect(interception.request.url).to.not.match(/[?&]private=/)
@@ -161,7 +161,7 @@ describe('Topics - List Page', () => {
         last_name: 'User'
       })
 
-      cy.visit('/bouquets')
+      cy.visit('/collections')
       cy.wait('@get_topics_list').then((interception) => {
         // default ON: include_private=true (compat shim)
         expect(interception.request.url).to.match(
