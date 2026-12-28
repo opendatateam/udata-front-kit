@@ -28,7 +28,6 @@ export const completeDataserviceQuality: Dataservice['quality'] = {
   has_machine_documentation: true,
   has_technical_documentation: true,
   has_business_documentation: true,
-  license: true,
   has_contact_point: true,
   has_base_api_url: true,
   availability_documented: true,

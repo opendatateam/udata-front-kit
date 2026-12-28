@@ -51,7 +51,7 @@ describe('Dataset Page - DOI', () => {
     visitInformations(dataset)
 
     cy.contains('a', DOI).should('have.attr', 'href', `https://doi.org/${DOI}`)
-    cy.contains('button', 'Copier le DOI').should('exist')
+    cy.get('button[aria-label="Copier le DOI"]').should('exist')
   })
 
   it('should display the DOI from the harvest source', () => {

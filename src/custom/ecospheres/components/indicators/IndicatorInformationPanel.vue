@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { formatDate } from '@/utils'
 import {
+  AppLink,
   CopyButton,
   DateRangeDetails,
   DescriptionListDetails,
   ExtraAccordion,
-  LicenseBadge,
   Tag
 } from '@datagouv/components-next'
 import { computed, toRef } from 'vue'
@@ -79,15 +79,21 @@ const { unite, mailles } = useIndicatorExtras(indicator)
       <InformationPanelItem title="Identifiant">
         {{ indicator.id }}
         <CopyButton
-          class="!-mt-0.5"
           label="Copier l'identifiant"
           copied-label="Identifiant copié"
           :text="indicator.id"
-          :hide-label="true"
+          variant="icon"
         />
       </InformationPanelItem>
       <InformationPanelItem v-if="indicator.license" title="Licence">
-        <LicenseBadge :license="indicator.license" />
+        <AppLink
+          v-if="indicator.license.url"
+          :to="indicator.license.url"
+          class="metadata-link"
+        >
+          {{ indicator.license.title }}
+        </AppLink>
+        <template v-else>{{ indicator.license.title }}</template>
       </InformationPanelItem>
       <InformationPanelItem
         v-if="indicator.tags && indicator.tags.length"
@@ -95,7 +101,7 @@ const { unite, mailles } = useIndicatorExtras(indicator)
         is-row
       >
         <DescriptionListDetails class="flex flex-wrap gap-2 items-start">
-          <Tag v-for="tag in indicator.tags" :key="tag" type="secondary">
+          <Tag v-for="tag in indicator.tags" :key="tag">
             {{ tag }}
           </Tag>
         </DescriptionListDetails>
