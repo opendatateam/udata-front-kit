@@ -3,6 +3,14 @@ import type {
   ExtendedDatasetV2WithFullObject,
   TypedHarvest
 } from '@/model/dataset'
+import {
+  DescriptionList,
+  DescriptionListDetails,
+  DescriptionListTerm,
+  MetadataEmptyValue,
+  MetadataTitle,
+  TechnicalValue
+} from '@datagouv/components-next'
 import ExtendedInformationPanelItem from './ExtendedInformationPanelItem.vue'
 
 const props = defineProps({
@@ -15,17 +23,35 @@ const props = defineProps({
 const dcatExtras = props.dataset.extras?.dcat
 const harvest = props.dataset.harvest as TypedHarvest
 const uri = harvest?.uri
+// most URIs are resolvable http(s) URLs: keep them clickable
+const uriHref = uri && /^https?:\/\//.test(uri) ? uri : undefined
+
+// A category with no filled metadata at all is not shown, like the sections of @datagouv/components-next
+const hasValue = Boolean(
+  uri || dcatExtras?.accessRights?.length || dcatExtras?.provenance?.length
+)
 </script>
 
 <template>
-  <div v-if="dataset.harvest" class="fr-pb-3w">
-    <h2 class="fr-sr-only">Informations étendues</h2>
-    <div class="metadata-list fr-text--sm fr-m-0">
-      <ExtendedInformationPanelItem
-        v-if="uri"
-        :items="[uri]"
-        title="Identifiant de ressource unique"
-      />
+  <!-- TODO: use MetadataSection from @datagouv/components-next once released (> 1.6.0, datagouv/cdata#1404) -->
+  <section v-if="dataset.harvest && hasValue" class="grid gap-6 py-8">
+    <MetadataTitle>Informations étendues</MetadataTitle>
+    <DescriptionList>
+      <div>
+        <DescriptionListTerm
+          >Identifiant de ressource unique</DescriptionListTerm
+        >
+        <DescriptionListDetails>
+          <TechnicalValue
+            v-if="uri"
+            :value="uri"
+            :href="uriHref"
+            rel="ugc nofollow noopener"
+            description="l'identifiant de ressource unique"
+          />
+          <MetadataEmptyValue v-else />
+        </DescriptionListDetails>
+      </div>
       <ExtendedInformationPanelItem
         :items="dcatExtras?.accessRights"
         title="Conditions d'accès et d'utilisation"
@@ -34,12 +60,6 @@ const uri = harvest?.uri
         :items="dcatExtras?.provenance"
         title="Généalogie"
       />
-    </div>
-  </div>
+    </DescriptionList>
+  </section>
 </template>
-
-<style scoped>
-.metadata-list > :last-child {
-  margin-bottom: 0 !important;
-}
-</style>

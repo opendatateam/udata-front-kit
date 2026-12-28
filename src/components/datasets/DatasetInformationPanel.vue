@@ -2,6 +2,8 @@
 import type { ExtendedDatasetV2WithFullObject } from '@/model/dataset'
 import {
   AnimatedLoader,
+  AppLink,
+  BrandedButton,
   CopyButton,
   DatasetEmbedSection,
   DatasetInformationSection,
@@ -47,11 +49,6 @@ const hasLocalTagSearch =
 const tagUrl = hasLocalTagSearch
   ? (tag: string) => ({ name: pageKey, query: { tag } })
   : undefined
-
-const goToHarvester = (sourceId: string) => {
-  const url = `${config.datagouvfr.base_url}/admin/harvesters/${sourceId}`
-  window.location.href = url
-}
 </script>
 
 <template>
@@ -60,18 +57,20 @@ const goToHarvester = (sourceId: string) => {
       <div v-if="doi || canRequestDoi(dataset)">
         <DescriptionListTerm>DOI</DescriptionListTerm>
         <DescriptionListDetails v-if="doi" class="flex items-center gap-2">
-          <a
-            :href="`https://doi.org/${doi}`"
-            class="fr-text--sm fr-link"
+          <!-- Not a TechnicalValue: its link cannot open in a new tab (1.6.0) -->
+          <AppLink
+            :to="`https://doi.org/${doi}`"
             target="_blank"
             rel="noopener noreferrer"
             :title="`${doi} - nouvelle fenêtre`"
-            >{{ doi }}</a
+            class="metadata-link"
           >
+            {{ doi }}
+          </AppLink>
           <CopyButton
-            label="Copier le DOI"
-            copied-label="DOI copié !"
-            :text="doi"
+            label="Copier le lien du DOI"
+            copied-label="Lien du DOI copié !"
+            :text="`https://doi.org/${doi}`"
             variant="icon"
           />
         </DescriptionListDetails>
@@ -80,14 +79,14 @@ const goToHarvester = (sourceId: string) => {
           class="flex flex-wrap items-center gap-x-3 gap-y-1"
         >
           <span>Ce jeu de données n'a pas de DOI.</span>
-          <a
-            :href="doiRequestUrl"
-            class="fr-text--sm fr-link"
+          <AppLink
+            :to="doiRequestUrl"
             target="_blank"
-            rel="noopener"
             title="Demander un DOI sur data.gouv.fr - nouvelle fenêtre"
-            >Demander un DOI sur data.gouv.fr</a
+            class="metadata-link"
           >
+            Demander un DOI sur data.gouv.fr
+          </AppLink>
         </DescriptionListDetails>
       </div>
     </DatasetInformationSection>
@@ -116,9 +115,9 @@ const goToHarvester = (sourceId: string) => {
     </Suspense>
     <DatasetEmbedSection :dataset="dataset" />
     <div>
+      <!-- The accordions hide themselves without extras; the `v-if` types `dataset.harvest` for the button -->
       <ExtraAccordion
-        v-if="dataset.extras && Object.keys(dataset.extras).length"
-        class="pt-6"
+        class="border-b border-gray-default py-4"
         button-text="Voir les extras"
         title-text="Extras"
         :extra="dataset.extras"
@@ -126,20 +125,21 @@ const goToHarvester = (sourceId: string) => {
       />
       <ExtraAccordion
         v-if="dataset.harvest"
+        class="border-b border-gray-default py-4"
         button-text="Voir les extras du moissonnage"
         title-text="Moissonnage"
         :extra="dataset.harvest"
         title-level="h3"
       >
         <template #buttons>
-          <DsfrButton
+          <BrandedButton
             v-if="isAdmin && dataset.harvest.source_id"
-            secondary
-            icon="fr-icon-server-line"
-            size="sm"
-            label="Voir la source du moissonnage"
-            @click.prevent="goToHarvester(dataset.harvest.source_id)"
-          />
+            size="xs"
+            color="secondary"
+            :href="`${config.datagouvfr.base_url}/admin/harvesters/${dataset.harvest.source_id}`"
+          >
+            Voir la source du moissonnage
+          </BrandedButton>
         </template>
       </ExtraAccordion>
     </div>

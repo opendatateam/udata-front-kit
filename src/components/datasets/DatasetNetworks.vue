@@ -3,7 +3,6 @@ import { computed, ref, watch } from 'vue'
 
 import LogoBox from '@/components/LogoBox.vue'
 import NameWithCertificates from '@/components/NameWithCertificates.vue'
-import SidebarItem from '@/components/SidebarItem.vue'
 import config from '@/config'
 import { useTopicStore } from '@/store/TopicStore'
 import {
@@ -12,6 +11,10 @@ import {
   useNetworksConf,
   useNetworksEntries
 } from '@/utils/config'
+import {
+  DescriptionListDetails,
+  DescriptionListTerm
+} from '@datagouv/components-next'
 
 const props = defineProps<{
   datasetId: string
@@ -73,29 +76,31 @@ watch(
 </script>
 
 <template>
-  <SidebarItem
-    v-if="networks.length > 0"
-    id="networks"
-    :term="networks.length === 1 ? 'Réseau' : 'Réseaux'"
-  >
-    <div
-      v-for="network in networks"
-      :key="network.slug"
-      class="fr-grid-row fr-grid-row--middle network-row"
-    >
-      <LogoBox v-if="network.logo" :src="network.logo" class="fr-mr-1-5v" />
-      <p class="fr-col fr-m-0 min-width-0">
-        <RouterLink class="fr-link network-link" :to="network.to">
-          <NameWithCertificates
-            public-service
-            certified
-            :certified-by="config.website.title"
-            >{{ network.title }}</NameWithCertificates
-          >
-        </RouterLink>
-      </p>
-    </div>
-  </SidebarItem>
+  <!-- A row of the parent DescriptionList (DatasetSidebar) -->
+  <div v-if="networks.length > 0">
+    <DescriptionListTerm>
+      {{ networks.length === 1 ? 'Réseau' : 'Réseaux' }}
+    </DescriptionListTerm>
+    <DescriptionListDetails>
+      <div
+        v-for="network in networks"
+        :key="network.slug"
+        class="fr-grid-row fr-grid-row--middle network-row"
+      >
+        <LogoBox v-if="network.logo" :src="network.logo" class="fr-mr-1-5v" />
+        <p class="fr-col fr-m-0 min-width-0">
+          <RouterLink class="fr-link network-link" :to="network.to">
+            <NameWithCertificates
+              public-service
+              certified
+              :certified-by="config.website.title"
+              >{{ network.title }}</NameWithCertificates
+            >
+          </RouterLink>
+        </p>
+      </div>
+    </DescriptionListDetails>
+  </div>
 </template>
 
 <style scoped>
