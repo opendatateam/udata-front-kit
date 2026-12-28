@@ -130,6 +130,15 @@ export const exampleDatasets: CardExample<DatasetV2>[] = [
     }
   },
   {
+    label: 'Accès restreint',
+    data: {
+      ...exampleDataset,
+      id: 'demo-dataset-restricted',
+      title: 'Déclarations nominatives des établissements de santé',
+      access_type: 'restricted'
+    }
+  },
+  {
     label: 'Sans description',
     data: { ...exampleDataset, id: 'demo-dataset-compact' },
     showDescription: false

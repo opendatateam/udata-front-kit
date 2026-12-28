@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import atih from '@/custom/solidarites/assets/logos/atih.png'
 import caf from '@/custom/solidarites/assets/logos/caf.png'
 import cnav from '@/custom/solidarites/assets/logos/cnav.png'
 import cnsa from '@/custom/solidarites/assets/logos/cnsa.png'
@@ -10,21 +11,38 @@ const contributors = [
   {
     name: 'Sécurité Sociale',
     logo_url: ss,
-    href: 'https://www.securite-sociale.fr'
+    href: 'https://www.securite-sociale.fr/la-secu-cest-quoi/la-direction-de-la-securite-sociale/presentation'
   },
-  { name: 'CNAV', logo_url: cnav, href: 'https://www.lassuranceretraite.fr' },
+  {
+    name: 'CNAV',
+    logo_url: cnav,
+    href: 'https://www.lassuranceretraite.fr/portail-info/nous-connaitre/nos-missions.html'
+  },
   {
     name: 'DGCS',
     logo_url: dgcs,
     href: 'https://solidarites.gouv.fr/la-direction-generale-de-la-cohesion-sociale-dgcs'
   },
-  { name: 'CNSA', logo_url: cnsa, href: 'https://www.cnsa.fr' },
+  {
+    name: 'CNSA',
+    logo_url: cnsa,
+    href: 'https://www.cnsa.fr/la-cnsa/la-cnsa-branche-autonomie-de-la-securite-sociale/presentation-et-missions-de-la-cnsa'
+  },
   {
     name: 'DREES',
     logo_url: drees,
-    href: 'https://drees.solidarites-sante.gouv.fr'
+    href: 'https://drees.solidarites-sante.gouv.fr/presentation'
   },
-  { name: 'CAF', logo_url: caf, href: 'https://www.caf.fr/' }
+  {
+    name: 'CAF',
+    logo_url: caf,
+    href: 'https://www.caf.fr/professionnels/nous-connaitre/presentation'
+  },
+  {
+    name: 'ATIH',
+    logo_url: atih,
+    href: 'https://www.atih.sante.fr/decouvrir-atih'
+  }
 ]
 </script>
 
@@ -34,7 +52,7 @@ const contributors = [
   >
     <div class="fr-container">
       <h2 class="contributors-title">
-        Les plateformes du réseau des producteurs de données de solidarités
+        Les membres du réseau des producteurs de données de solidarités
       </h2>
       <ul class="contributors-grid" role="list">
         <li v-for="contributor in contributors" :key="contributor.name">

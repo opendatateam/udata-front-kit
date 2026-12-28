@@ -32,7 +32,6 @@ describe('Dataset Page - Fichiers Tab', () => {
     cy.window().then((win) => {
       cy.stub(win.navigator.clipboard, 'writeText').as('writeText')
     })
-    // an icon button: its label is in aria-label, not in its text
     cy.get('button[aria-label="Copier le lien"]:visible').click()
 
     cy.get('@writeText').should(
