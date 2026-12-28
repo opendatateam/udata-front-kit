@@ -10,6 +10,7 @@ export type RoutedTab = TabWithCount & { visible?: boolean }
 // Tab slugs, matching data.gouv.fr where an equivalent exists
 export enum Tab {
   ACTIVITY = 'activity',
+  CHILDREN = 'children',
   DATASETS = 'datasets',
   // stored by udata in notification links: do not rename
   DISCUSSIONS = 'discussions',

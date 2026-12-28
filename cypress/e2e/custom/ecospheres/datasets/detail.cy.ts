@@ -108,56 +108,134 @@ describe('Dataset Page - Keywords', () => {
   })
 })
 
-describe('Dataset Page - Parent dataset', () => {
+describe('Dataset Page - Parent and children', () => {
+  const parentRef = (dataset: DatasetV2) => ({
+    id: dataset.id,
+    title: dataset.title,
+    acronym: null,
+    page: dataset.page,
+    uri: `https://www.data.gouv.fr/api/1/datasets/${dataset.id}/`,
+    class: 'Dataset'
+  })
+
+  const childrenRef = (dataset: DatasetV2, total: number) => ({
+    rel: 'subsection',
+    href: `https://www.data.gouv.fr/api/2/datasets/?parent=${dataset.id}&page=1&page_size=50`,
+    type: 'GET',
+    total
+  })
+
+  // `children.total` counts hidden children too, the list only returns visible ones
+  const buildParent = (childrenTotal: number) => {
+    const parent = datasetFactory.one({
+      overrides: { title: 'Catalogue parent' }
+    })
+    return { ...parent, children: childrenRef(parent, childrenTotal) }
+  }
+
+  const buildChildren = (count: number) =>
+    datasetFactory.many(count).map((child, index) => ({
+      ...child,
+      title: `Jeu de données enfant ${index + 1}`
+    }))
+
+  const visit = (
+    dataset: DatasetV2,
+    { resources = [] as object[], children = [] as object[] } = {}
+  ) => {
+    cy.mockDatasetAndRelatedObjects(dataset, resources)
+    cy.mockDatasetChildren(dataset.id, children)
+    cy.visit(`/datasets/${dataset.id}`)
+    cy.wait(`@get_datasets_${dataset.id}`)
+    cy.get('h1').should('contain', dataset.title)
+  }
+
+  const childrenTab = () => cy.contains('[role="tab"]', 'enfants')
+  const filesTab = () => cy.contains('[role="tab"]', 'Fichiers')
+
   beforeEach(() => {
     cy.mockMatomo()
     cy.mockStaticDatagouv()
   })
 
-  it('should display a callout linking to the parent dataset', () => {
+  it('should link and navigate to the parent dataset', () => {
     const parent = datasetFactory.one({
-      overrides: { title: 'Jeu de données parent de test' }
+      overrides: { title: 'Catalogue parent' }
     })
-    const child = datasetFactory.one({
-      overrides: { extras: { dcat: { parent: parent.id } } }
-    })
-    cy.mockDatasetAndRelatedObjects(child)
-    cy.mockDatagouvObject('datasets', parent.id, parent)
-
-    cy.visit(`/datasets/${child.slug}`)
-    cy.wait(`@get_datasets_${parent.id}`)
-
-    cy.get('.fr-callout')
-      .contains('a', parent.title)
-      .should('have.attr', 'href', `/datasets/${parent.slug}`)
-  })
-
-  it('should navigate to the parent dataset', () => {
-    const parent = datasetFactory.one({
-      overrides: { title: 'Jeu de données parent de test' }
-    })
-    const child = datasetFactory.one({
-      overrides: { extras: { dcat: { parent: parent.id } } }
-    })
-    cy.mockDatasetAndRelatedObjects(child)
+    const child = { ...datasetFactory.one(), parent: parentRef(parent) }
     cy.mockDatasetAndRelatedObjects(parent)
+    visit(child)
 
-    cy.visit(`/datasets/${child.slug}`)
-    cy.get('.fr-callout').contains('a', parent.title).click()
+    cy.contains('.fr-callout', 'lié à un jeu de données parent')
+      .contains('a', parent.title)
+      .should('have.attr', 'href', `/datasets/${parent.id}`)
+      .click()
 
+    // the link targets the id, replaced by the slug once loaded
     cy.location('pathname').should('eq', `/datasets/${parent.slug}`)
     cy.get('h1').should('contain', parent.title)
-    cy.get('.fr-callout').should('not.exist')
+    cy.contains('lié à un jeu de données parent').should('not.exist')
   })
 
-  it('should not display the callout without a parent dataset', () => {
-    const dataset = datasetFactory.one()
-    cy.mockDatasetAndRelatedObjects(dataset)
+  it('should not display the parent callout without a parent', () => {
+    const dataset = { ...datasetFactory.one(), parent: null }
+    visit(dataset)
 
-    cy.visit(`/datasets/${dataset.slug}`)
-    cy.wait(`@get_datasets_${dataset.slug}`)
+    cy.contains('lié à un jeu de données parent').should('not.exist')
+  })
 
-    cy.get('.fr-callout').should('not.exist')
+  it('should open on the children tab when the dataset has no files', () => {
+    const parent = buildParent(2)
+    const children = buildChildren(2)
+    visit(parent, { children })
+    cy.wait(`@get_datasets_children_${parent.id}`)
+
+    filesTab().should('not.exist')
+    childrenTab()
+      .should('have.attr', 'aria-selected', 'true')
+      .and('contain', '(2)')
+    cy.contains('ne contient pas de fichiers').should('be.visible')
+    children.forEach((child) => cy.contains(child.title).should('be.visible'))
+  })
+
+  it('should keep the files tab first when the dataset has files', () => {
+    const parent = buildParent(2)
+    visit(parent, {
+      resources: resourceFactory.many(1),
+      children: buildChildren(2)
+    })
+    cy.wait(`@get_datasets_children_${parent.id}`)
+
+    filesTab().should('have.attr', 'aria-selected', 'true')
+    childrenTab().should('contain', '(2)').click()
+    cy.contains('Jeu de données enfant 1').should('be.visible')
+    cy.contains('ne contient pas de fichiers').should('not.exist')
+  })
+
+  it('should count only the children visible in the list', () => {
+    const parent = buildParent(3)
+    visit(parent, { children: buildChildren(1) })
+    cy.wait(`@get_datasets_children_${parent.id}`)
+
+    childrenTab().should('contain', '(1)')
+  })
+
+  it('should hide the children tab when no child is visible', () => {
+    const parent = buildParent(2)
+    visit(parent)
+    cy.wait(`@get_datasets_children_${parent.id}`)
+
+    filesTab().should('exist')
+    childrenTab().should('not.exist')
+  })
+
+  it('should not request children when the dataset has none', () => {
+    const dataset = buildParent(0)
+    visit(dataset)
+
+    filesTab().should('exist')
+    childrenTab().should('not.exist')
+    cy.get(`@get_datasets_children_${dataset.id}.all`).should('have.length', 0)
   })
 })
 

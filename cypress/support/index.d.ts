@@ -17,6 +17,7 @@ declare global {
       mockDataserviceMetricsApi(dataserviceId: string): Chainable<void>
       mockDatasetAndRelatedObjects(dataset: DatasetV2 | DatasetV2WithFullObject, resources?: object[], dataservices?: object[], reuses?: object[]): Chainable<void>
       mockDatasetBadges(): Chainable<void>
+      mockDatasetChildren(parentId: string, children?: object[]): Chainable<void>
       mockDatasetFrequencies(): Chainable<void>
       mockDatasetLicenses(): Chainable<void>
       mockDatasetNetworks(datasetId: string, topics?: object[]): Chainable<void>

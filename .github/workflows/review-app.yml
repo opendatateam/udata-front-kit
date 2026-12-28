@@ -47,6 +47,7 @@ jobs:
           - solidarites
           - justice
     permissions:
+      contents: read
       deployments: write
       pull-requests: read
     # Run for all PRs including forks and for manual triggers
@@ -72,6 +73,8 @@ jobs:
           fi
 
       - name: Determine deployment strategy
+        env:
+          INPUT_PR_NUMBER: ${{ github.event.inputs.pr_number }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             # For manual deployment, only process the selected site
@@ -79,8 +82,13 @@ jobs:
               echo "Skipping site ${{ matrix.site }} (not selected for manual deployment)"
               exit 0
             fi
+            # Validate PR number
+            if [[ ! "$INPUT_PR_NUMBER" =~ ^[0-9]+$ ]]; then
+              echo "::error::Invalid PR number"
+              exit 1
+            fi
             echo "SITE=${{ github.event.inputs.site }}" >> $GITHUB_ENV
-            echo "PR_NUMBER=${{ github.event.inputs.pr_number }}" >> $GITHUB_ENV
+            echo "PR_NUMBER=$INPUT_PR_NUMBER" >> $GITHUB_ENV
             echo "EVENT_ACTION=manual" >> $GITHUB_ENV
             echo "SHOULD_DEPLOY=true" >> $GITHUB_ENV
             echo "SHOULD_CREATE=true" >> $GITHUB_ENV

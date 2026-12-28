@@ -19,7 +19,12 @@ const activeTab = defineModel<number>({ required: true })
 </script>
 
 <template>
-  <DsfrTabs v-model="activeTab" :tab-list-name="tabListName">
+  <!-- DsfrTabs indexes panels in mount order: remount when the tab set changes -->
+  <DsfrTabs
+    :key="tabs.map((t) => t.slug).join()"
+    v-model="activeTab"
+    :tab-list-name="tabListName"
+  >
     <template #tab-items>
       <DsfrTabItem
         v-for="(tab, index) in tabs"

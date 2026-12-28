@@ -30,11 +30,14 @@ const LEVEL_LABELS: Record<string, string> = {
   'fr:collectivite': 'Collectivité'
 }
 
-defineProps<{
+const props = defineProps<{
   id: string
   label: string
   hint?: string
   placeholder?: string
+  // restrict suggestions to these levels, OR-ed with these zone ids
+  levels?: string[]
+  zones?: string[]
 }>()
 
 const zone = defineModel<SpatialCoverage | null>({ default: null })
@@ -62,7 +65,11 @@ const fetchSuggestions = useDebounceFn(
     // superseded or cancelled while waiting for the debounce
     if (!isLatest()) return
     try {
-      const zones = await api.suggestZones(q, { size: MAX_RESULTS })
+      const zones = await api.suggestZones(q, {
+        size: MAX_RESULTS,
+        level: props.levels,
+        zone: props.zones
+      })
       if (isLatest()) results.value = zones
     } catch (error) {
       console.error('Territory suggest error', error)

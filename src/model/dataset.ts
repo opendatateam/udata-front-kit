@@ -1,7 +1,9 @@
 import type {
+  DatasetReference,
   DatasetV2,
   DatasetV2WithFullObject,
-  Harvest
+  Harvest,
+  Rel
 } from '@datagouv/components-next'
 
 import type { GenericResponse } from './api'
@@ -34,8 +36,6 @@ export type DcatExtras = {
   [key: string]: string | string[] | undefined
   accessRights?: string[]
   provenance?: string[]
-  // data.gouv.fr id of the parent dataset
-  parent?: string
 }
 
 export type ExtendedDatasetV2WithFullObject = DatasetV2WithFullObject & {
@@ -44,4 +44,7 @@ export type ExtendedDatasetV2WithFullObject = DatasetV2WithFullObject & {
     dcat?: DcatExtras
   }
   harvest: TypedHarvest | null
+  // FIXME: not yet in upstream types
+  parent?: DatasetReference | null
+  children?: Rel
 }

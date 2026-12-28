@@ -45,6 +45,27 @@ export default class DatasetsAPI extends DatagouvfrAPI {
   }
 
   /**
+   * Get children of a dataset (API v2)
+   */
+  async getChildrenForDataset(
+    parentId: string,
+    page: number = 1,
+    pageSize: number = 10,
+    params: CustomParams = {}
+  ): Promise<DatasetV2Response> {
+    return await this.request({
+      url: `${this.url()}/`,
+      method: 'get',
+      params: {
+        parent: parentId,
+        page,
+        page_size: pageSize
+      },
+      ...params
+    })
+  }
+
+  /**
    * Get datasets for an organization
    */
   async getDatasetsForOrganization(
