@@ -101,7 +101,7 @@ watchEffect(() => {
     <!-- eslint-disable-next-line vue/no-v-html -->
     <div v-html="description"></div>
 
-    <div class="w-100 fr-grid-row fr-grid-row--middle fr-mt-5v justify-end">
+    <div class="fr-grid-row fr-grid-row--middle fr-mt-5v justify-end">
       <div class="fr-col-auto fr-grid-row fr-grid-row--middle">
         <label
           for="sort-search"
